@@ -26,8 +26,9 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--panel);padding:4px;border-radius:999px}
 .seg button{border:0;font-family:Archivo,sans-serif;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity}
-.cats{gap:6px;padding-bottom:8px}
+.cats{display:grid;gap:6px;padding:2px 0 10px}
+.crow{display:flex;gap:6px;overflow-x:auto;align-items:center;scroll-snap-type:x proximity;padding:2px}
+.clab{flex:none;font:700 11px Archivo,sans-serif;color:var(--mute);width:52px}
 .cats button{flex:none;scroll-snap-align:start;border-radius:999px;border:0;background:var(--panel);padding:0 11px;min-height:32px;display:flex;align-items:center;gap:5px}
 .cats button b{font:700 13px Archivo,sans-serif}
 .cats button span{font-size:11px;color:var(--mute);font-weight:500}
@@ -120,8 +121,11 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .libBtn{width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--panel);display:grid;place-items:center}
 .libBtn svg{width:24px;height:24px}
 .libBtn[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
-.cats button.mine{box-shadow:inset 0 0 0 1.5px var(--ink)}
-.fab{position:fixed;right:max(4vw,16px);bottom:max(20px,env(safe-area-inset-bottom));width:56px;height:56px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--bg);font:500 32px/1 Archivo,sans-serif;box-shadow:0 10px 24px -8px #0009;z-index:5}
+.cats button.person{-webkit-touch-callout:none;user-select:none}
+.cats button.me{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cats button.sub b::before{content:"✓ ";color:var(--das)}
+.cats button.pending{opacity:.55;box-shadow:inset 0 0 0 1.5px var(--gY)}
+.fab{position:fixed;right:max(4vw,16px);bottom:max(20px,env(safe-area-inset-bottom));width:56px;height:56px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--bg);font:500 32px/1 Archivo,sans-serif;box-shadow:0 10px 24px -8px #0009;z-index:5;display:grid;place-items:center;line-height:0}
 .modal{position:fixed;inset:0;background:#0007;display:grid;place-items:center;padding:16px;z-index:10}
 .sheet{background:var(--paper);border-radius:18px;padding:22px;width:min(420px,100%);display:grid;gap:12px;box-shadow:0 20px 50px #0006}
 .sheet h2{font:800 24px Archivo,sans-serif;margin:0}
@@ -215,7 +219,7 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
   <p class="qnote">Your green nouns from the topic and levels chosen above · keys: 1 der, 2 die, 3 das, Enter next</p>
   </div>
 </section>
-<button class="fab" id="addBtn" aria-label="Add your own word">+</button>
+<button class="fab" id="addBtn" aria-label="Add your own word"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <div class="modal" id="modal" hidden>
   <form class="sheet" id="addForm" autocomplete="off">
     <h2 id="fTitle">Neues Wort</h2>
@@ -3257,9 +3261,12 @@ let lvls=new Set(Array.isArray(st.lvls)&&st.lvls.length?st.lvls:['A1','A2','B1',
 let slots=[],recent=[],filt='';
 let me=typeof st.me==='string'?st.me:'';
 let fb=null;   /* Firebase connection, set further down when it loads */
-const save=()=>{try{localStorage.setItem('wortkarten3',JSON.stringify({cat,lvls:[...lvls],s:S,mine:MINE,ed:ED,hide:[...HIDE],me}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('wortkarten3',JSON.stringify({cat,lvls:[...lvls],s:S,mine:MINE,ed:ED,hide:[...HIDE],me,subs:[...SUBS]}))}catch(e){}};
 const inLv=x=>x.lv==='mine'||lvls.has(x.lv);
-const pool=()=>uniq(W.filter(x=>(cat==='all'||x.cat===cat)&&inLv(x)));
+const SUBS=new Set(Array.isArray(st.subs)?st.subs:[]);
+const lc=n=>String(n).trim().toLowerCase();
+const inAll=x=>x.lv!=='mine'||lc(x.cat.slice(2))===lc(me)||SUBS.has(lc(x.cat.slice(2)));
+const pool=()=>uniq(W.filter(x=>(cat==='all'?inAll(x):x.cat===cat)&&inLv(x)));
 const avail=()=>pool().filter(x=>filt?(S[x.k]||'n')===filt:S[x.k]!=='g');
 const view=()=>({'#quiz':'quiz','#bibliothek':'lib','#verben':'verbs'})[location.hash]||'cards';
 const full=x=>(['v','adj','-'].includes(x.a)?'':x.a+' ')+x.w;
@@ -3289,8 +3296,15 @@ function fill(){
   renderCats();renderGrid();
 }
 function renderCats(){
-  const n=id=>uniq(W.filter(x=>(id==='all'||x.cat===id)&&inLv(x)&&S[x.k]!=='g')).length;
-  $('cats').innerHTML=[{id:'all',de:'Alle'},...UC,...C.filter(c=>!c.hidden)].map(c=>`<button data-c="${esc(c.id)}" aria-pressed="${c.id===cat}"${c.mine?' class="mine"':''}><b>${esc(c.de)}</b><span>${n(c.id)}</span></button>`).join('');
+  const n=id=>uniq(W.filter(x=>(id==='all'?inAll(x):x.cat===id)&&inLv(x)&&S[x.k]!=='g')).length;
+  const btn=(c,cls,extra)=>`<button data-c="${esc(c.id)}" aria-pressed="${c.id===cat}"${cls?` class="${cls}"`:''}${extra||''}><b>${esc(c.de)}</b><span>${n(c.id)}</span></button>`;
+  /* people: registered players + anyone who already has words */
+  const ppl=new Map();
+  for(const c of UC)ppl.set(lc(c.de),{id:c.id,de:c.de});
+  for(const [id,p] of Object.entries(PL)){if(!ppl.has(id))ppl.set(id,{id:'u:'+p.name,de:p.name});ppl.get(id).pl=p}
+  const people=[...ppl.entries()].sort((a,b)=>(b[0]===lc(me))-(a[0]===lc(me))||a[1].de.localeCompare(b[1].de,'de'));
+  $('cats').innerHTML=`<div class="crow"><span class="clab">Themen</span>${[{id:'all',de:'Alle'},...C.filter(c=>!c.hidden)].map(c=>btn(c)).join('')}</div>`+
+    (people.length?`<div class="crow"><span class="clab">Leute</span>${people.map(([id,c])=>btn(c,['person',id===lc(me)?'me':'',SUBS.has(id)?'sub':'',c.pl&&!c.pl.approved?'pending':''].filter(Boolean).join(' '),` data-p="${esc(id)}" data-name="${esc(c.de)}" title="${esc(c.de)}${id===lc(me)?' (du)':SUBS.has(id)?' – in deinem Alle':''}"`)).join('')}</div>`:'');
   for(const b of $('lvls').children)b.setAttribute('aria-pressed',lvls.has(b.dataset.l));
   const p=pool(),cnt={r:0,y:0,g:0,n:0};for(const x of p)cnt[S[x.k]||'n']++;
   const T=[['','Alle',null,cnt.r+cnt.y+cnt.n],['r','lernen','dR',cnt.r],['y','unsicher','dY',cnt.y],['g','gelernt','dG',cnt.g]];
@@ -3344,7 +3358,40 @@ function rate(i,s){
 }
 function redrawSlot(i){const el=$('grid').querySelector(`.card[data-i="${i}"]`);if(!el||!slots[i])return;const t=document.createElement('div');t.innerHTML=cardHTML(slots[i],i,true);el.replaceWith(t.firstElementChild)}
 
-$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;save();fill()});
+let plp=null,pNoClick=0;
+$('cats').addEventListener('click',e=>{if(Date.now()<pNoClick)return;const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;save();fill()});
+$('cats').addEventListener('contextmenu',e=>{const b=e.target.closest('button.person');if(!b)return;e.preventDefault();personMenu(b.dataset.p,b.dataset.name,e.clientX,e.clientY)});
+$('cats').addEventListener('pointerdown',e=>{const b=e.target.closest('button.person');if(!b||e.button>0)return;const x0=e.clientX,y0=e.clientY;
+  plp={x0,y0,t:setTimeout(()=>{plp=null;pNoClick=Date.now()+800;personMenu(b.dataset.p,b.dataset.name,x0,y0)},550)}});
+$('cats').addEventListener('pointermove',e=>{if(plp&&Math.hypot(e.clientX-plp.x0,e.clientY-plp.y0)>10){clearTimeout(plp.t);plp=null}});
+for(const ev of ['pointerup','pointercancel','pointerleave'])$('cats').addEventListener(ev,()=>{if(plp){clearTimeout(plp.t);plp=null}});
+let menuP=null;
+function placeMenu(x,y){const m=$('menu');m.hidden=false;const W_=m.offsetWidth,H_=m.offsetHeight;
+  m.style.left=Math.max(8,Math.min(x,innerWidth-W_-8))+'px';m.style.top=Math.max(8,Math.min(y,innerHeight-H_-8))+'px';const f=m.querySelector('button');if(f)f.focus()}
+function personMenu(id,name,x,y){
+  if(Date.now()-menuAt<600&&menuP&&menuP.id===id)return;
+  menuAt=Date.now();menuIdx=-1;menuP={id,name};
+  const self=id===lc(me),adm=isAdmin()&&fb,p=PL[id];let h=`<p class="mh">${esc(name)}${self?' (du)':''}</p>`;
+  if(!self)h+=SUBS.has(id)?`<button data-p="unsub">Wörter von ${esc(name)} aus Alle entfernen</button>`:`<button data-p="sub">Wörter von ${esc(name)} zu Alle hinzufügen</button>`;
+  else h+=`<button data-p="none" disabled>Your own words are always in Alle</button>`;
+  if(adm&&p)h+=p.approved?`<button data-p="block">Sperren</button>`:`<button data-p="ok">Freigeben</button>`;
+  if(adm&&!self)h+=`<button data-p="del" class="del">${esc(name)} löschen</button>`;
+  $('menu').innerHTML=h;placeMenu(x,y);
+}
+function personAction(a){
+  const {id,name}=menuP||{};if(!id)return;
+  const words=W.filter(x=>x.lv==='mine'&&lc(x.cat.slice(2))===id);
+  if(a==='sub'){SUBS.add(id);save();closeMenu();toast(words.length+' Wörter von '+name+' sind jetzt in deinem Alle.');fill();return}
+  if(a==='unsub'){SUBS.delete(id);save();closeMenu();toast('Wörter von '+name+' sind nicht mehr in deinem Alle.');fill();return}
+  if(a==='ok'||a==='block'){closeMenu();fb.approve(id,a==='ok').catch(()=>toast('Could not change it. Update the Firebase rules (see chat).',true));return}
+  if(a==='del'){$('menu').innerHTML=`<p class="mh">${esc(name)} löschen?</p><button data-p="delname" class="del">Nur den Namen löschen</button>${words.some(x=>x.src==='r')?`<button data-p="delall" class="del">Namen und alle ${words.filter(x=>x.src==='r').length} Wörter löschen</button>`:''}<button data-p="cancel">Abbrechen</button>`;$('menu').querySelector('button').focus();return}
+  if(a==='delname'||a==='delall'){closeMenu();
+    const jobs=[];if(PL[id])jobs.push(fb.unregister(id));
+    if(a==='delall')for(const x of words)if(x.src==='r')jobs.push(fb.del(x.ref));
+    SUBS.delete(id);save();
+    Promise.all(jobs).then(()=>toast(name+' gelöscht.')).catch(()=>toast('Could not delete everything. Update the Firebase rules (see chat).',true));return}
+  closeMenu();
+}
 $('lvls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;
   if(lvls.has(l)&&lvls.size>1)lvls.delete(l);else lvls.add(l);save();fill()});
 $('trays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;fill()});
@@ -3373,16 +3420,17 @@ grid.addEventListener('keydown',e=>{const card=e.target.closest('.card');if(!car
 function openMenu(i,x,y){
   if(Date.now()-menuAt<600&&menuIdx===i)return;
   if(!slots[i])return;
-  menuAt=Date.now();menuIdx=i;
+  menuAt=Date.now();menuIdx=i;menuP=null;
   const m=$('menu');m.innerHTML=`<p class="mh">${esc(full(slots[i]))}</p><button data-m="edit">Bearbeiten</button><button data-m="del" class="del">Löschen</button>`;
   m.hidden=false;
   const W_=m.offsetWidth,H_=m.offsetHeight;
   m.style.left=Math.max(8,Math.min(x,innerWidth-W_-8))+'px';m.style.top=Math.max(8,Math.min(y,innerHeight-H_-8))+'px';
   m.querySelector('button').focus();
 }
-const closeMenu=()=>{$('menu').hidden=true;menuIdx=-1};
+const closeMenu=()=>{$('menu').hidden=true;menuIdx=-1;menuP=null};
 $('menu').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;const x=slots[menuIdx],i=menuIdx;if(!x){closeMenu();return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.p){personAction(b.dataset.p);return}const x=slots[menuIdx],i=menuIdx;if(!x){closeMenu();return}
   if(b.dataset.m==='edit'){closeMenu();openForm(x)}
   else if(b.dataset.m==='del'){$('menu').innerHTML=`<p class="mh">${esc(full(x))} löschen?</p><button data-m="yes" class="del">Ja, löschen</button><button data-m="no">Abbrechen</button>`;$('menu').querySelector('button').focus()}
   else if(b.dataset.m==='yes'){closeMenu();delWord(x,i)}
