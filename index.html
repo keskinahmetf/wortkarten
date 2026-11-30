@@ -28,7 +28,8 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .seg button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
 .cats{display:grid;gap:6px;padding:2px 0 10px}
 .crow{display:flex;gap:8px;align-items:center}
-.cscroll{display:flex;gap:6px;overflow-x:auto;align-items:center;padding:2px;flex:1}
+.cscroll{display:flex;gap:6px;overflow-x:auto;align-items:center;padding:2px;flex:1;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain}
+.cscroll::-webkit-scrollbar{display:none}
 .clab{flex:none;font:700 15px Archivo,sans-serif;color:var(--mute)}
 @media(max-width:600px){.clab{font-size:14px}}
 .cats button{flex:none;scroll-snap-align:start;border-radius:999px;border:0;background:var(--panel);padding:0 11px;min-height:32px;display:flex;align-items:center;gap:5px}
@@ -211,7 +212,7 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
   <div id="qPlay">
   <div class="score"><span>Richtig <b id="sOk">0</b> / <b id="sAll">0</b></span><span>Serie <b id="sStreak">0</b></span><button class="tool" id="sReset">Neu starten</button></div>
   <div class="qcard">
-    <div class="qtop"><span id="qLv">A1</span><span id="qCat"></span></div>
+    <div class="qtop"></div>
     <div class="qbody">
       <div class="qart" id="qArt">?</div>
       <div class="qword" id="qWord" lang="de"></div>
@@ -220,7 +221,7 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
   </div>
   <div class="qbtns" id="qBtns"><button class="der" data-g="der">der</button><button class="die" data-g="die">die</button><button class="das" data-g="das">das</button></div>
   <button class="qnext" id="qNext" hidden>Weiter →</button>
-  <p class="qnote">Your green nouns from the topic and levels chosen above · keys: 1 der, 2 die, 3 das, Enter next</p>
+  <p class="qnote">All your green (✓) nouns · keys: 1 der, 2 die, 3 das, Enter next</p>
   </div>
 </section>
 <button class="fab" id="addBtn" aria-label="Add your own word"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -3265,7 +3266,47 @@ let lvls=new Set(Array.isArray(st.lvls)&&st.lvls.length?st.lvls:['A1','A2','B1',
 let slots=[],recent=[],filt='';
 let me=typeof st.me==='string'?st.me:'';
 let fb=null;   /* Firebase connection, set further down when it loads */
-const save=()=>{try{localStorage.setItem('wortkarten3',JSON.stringify({cat,lvls:[...lvls],s:S,mine:MINE,ed:ED,hide:[...HIDE],me,subs:[...SUBS]}))}catch(e){}};
+const saveLocal=()=>{try{localStorage.setItem('wortkarten3',JSON.stringify({cat,lvls:[...lvls],s:S,mine:MINE,ed:ED,hide:[...HIDE],me,subs:[...SUBS]}))}catch(e){}};
+const save=()=>{saveLocal();pushSync()};
+/* ---------- progress sync: ✓ ? ✕ and chosen people are stored per player name in Firebase ---------- */
+let synced=null,syncSubs=null,syncT=null,unsubProg=null,syncFor='';
+function startSync(){
+  if(!fb||!me)return;
+  if(syncFor===pid(me)&&unsubProg)return;
+  if(unsubProg)unsubProg();
+  synced=null;syncSubs=null;syncFor=pid(me);
+  unsubProg=fb.watchProgress(syncFor,data=>{
+    const rs=data&&data.s&&typeof data.s==='object'?data.s:{},rsub=Array.isArray(data&&data.subs)?data.subs:null;
+    if(synced===null){                       /* first contact: merge this device into the saved progress */
+      for(const k in rs)if(['r','y','g'].includes(rs[k]))S[k]=rs[k];
+      if(rsub)rsub.forEach(x=>SUBS.add(x));
+      synced={...rs};syncSubs=rsub?rsub.slice():[];
+      saveLocal();pushSync(true);refreshViews();return;
+    }
+    let ch=false;                            /* later: a change made on another device */
+    for(const k in rs)if(S[k]!==rs[k]&&['r','y','g'].includes(rs[k])){S[k]=rs[k];ch=true}
+    for(const k in synced)if(!(k in rs)&&S[k]===synced[k]){delete S[k];ch=true}
+    synced={...rs};
+    if(rsub&&rsub.join('|')!==[...SUBS].join('|')){SUBS.clear();rsub.forEach(x=>SUBS.add(x));ch=true}
+    syncSubs=rsub?rsub.slice():syncSubs;
+    if(ch){saveLocal();refreshViews()}
+  });
+}
+function pushSync(now){
+  if(!fb||!me||synced===null||syncFor!==pid(me))return;
+  clearTimeout(syncT);
+  syncT=setTimeout(()=>{
+    const patch={};let n=0;
+    for(const k in S)if(synced[k]!==S[k]){patch[k]=S[k];n++}
+    for(const k in synced)if(!(k in S)){patch[k]=null;n++}
+    const subs=[...SUBS],subCh=subs.join('|')!==(syncSubs||[]).join('|');
+    if(!n&&!subCh)return;
+    for(const k in patch){if(patch[k]===null)delete synced[k];else synced[k]=patch[k]}
+    syncSubs=subs;
+    fb.pushProgress(syncFor,me,patch,subs).catch(()=>{});
+  },now?0:700);
+}
+function refreshViews(){const v=view();renderCats();if(v==='lib')renderLib();if(v==='verbs')renderVerbs()}
 const inLv=x=>x.lv==='mine'||lvls.has(x.lv);
 const SUBS=new Set(Array.isArray(st.subs)?st.subs:[]);
 const lc=n=>String(n).trim().toLowerCase();
@@ -3319,6 +3360,9 @@ function renderCats(){
   const ppl=new Map();
   for(const c of UC)ppl.set(lc(c.de),{id:c.id,de:c.de});
   for(const [id,p] of Object.entries(PL)){if(!ppl.has(id))ppl.set(id,{id:'u:'+p.name,de:p.name});ppl.get(id).pl=p}
+  if(me&&!ppl.has(lc(me)))ppl.set(lc(me),{id:'u:'+me,de:me});
+  try{if(ppl.size>1||Object.keys(PL).length)localStorage.setItem('wk_ppl',JSON.stringify([...ppl.entries()].map(([k,v])=>[k,v.de])));
+    else for(const [k,de] of JSON.parse(localStorage.getItem('wk_ppl')||'[]'))if(!ppl.has(k)&&typeof de==='string')ppl.set(k,{id:'u:'+de,de})}catch(e){}
   const people=[...ppl.entries()].sort((a,b)=>(b[0]===lc(me))-(a[0]===lc(me))||a[1].de.localeCompare(b[1].de,'de'));
   $('cats').innerHTML=`<div class="crow"><span class="clab">Kategorien:</span><div class="cscroll">${[{id:'all',de:'Alle'},...C.filter(c=>!c.hidden)].map(c=>btn(c)).join('')}</div></div>`+
     (people.length?`<div class="crow"><span class="clab">Leute:</span><div class="cscroll">${people.map(([id,c])=>btn(c,['person',id===lc(me)?'me':'',SUBS.has(id)?'sub':'',c.pl&&!c.pl.approved?'pending':''].filter(Boolean).join(' '),` data-p="${esc(id)}" data-name="${esc(c.de)}" title="${esc(c.de)}${id===lc(me)?' (du)':SUBS.has(id)?' – in deinem Alle':''}"`)).join('')}</div></div>`:'');
@@ -3376,6 +3420,9 @@ function rate(i,s){
 function redrawSlot(i){const el=$('grid').querySelector(`.card[data-i="${i}"]`);if(!el||!slots[i])return;const t=document.createElement('div');t.innerHTML=cardHTML(slots[i],i,true);el.replaceWith(t.firstElementChild)}
 
 let plp=null,pNoClick=0;
+$('cats').addEventListener('wheel',e=>{const r=e.target.closest('.cscroll');if(!r||r.scrollWidth<=r.clientWidth||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  const max=r.scrollWidth-r.clientWidth;if((e.deltaY<0&&r.scrollLeft<=0)||(e.deltaY>0&&r.scrollLeft>=max))return;
+  e.preventDefault();r.scrollLeft+=e.deltaY},{passive:false});
 $('cats').addEventListener('click',e=>{if(Date.now()<pNoClick)return;const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;save();fill()});
 $('cats').addEventListener('contextmenu',e=>{const b=e.target.closest('button.person');if(!b)return;e.preventDefault();personMenu(b.dataset.p,b.dataset.name,e.clientX,e.clientY)});
 $('cats').addEventListener('pointerdown',e=>{const b=e.target.closest('button.person');if(!b||e.button>0)return;const x0=e.clientX,y0=e.clientY;
@@ -3627,12 +3674,12 @@ $('vq').addEventListener('input',renderVerbs);
 /* ---------- article quiz ---------- */
 let q=null,ok=0,all=0,streak=0,answered=false,qOrder=[],qi=0;
 const isN=x=>(x.a==='der'||x.a==='die'||x.a==='das')&&S[x.k]==='g';
-function nouns(){const n=pool().filter(isN);return n.length?n:uniq(W.filter(isN))}
+function nouns(){return uniq(W.filter(isN))}
 function newQ(reshuffle){
   if(reshuffle||qi>=qOrder.length){qOrder=nouns().slice();for(let k=qOrder.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[qOrder[k],qOrder[j]]=[qOrder[j],qOrder[k]]}qi=0}
   const none=!qOrder.length;$('qEmpty').hidden=!none;$('qPlay').hidden=none;if(none){q=null;return}
   q=qOrder[qi++];answered=false;
-  $('qLv').textContent=q.lv==='mine'?'':q.lv;$('qCat').textContent=catName(q);
+
   $('qArt').textContent='?';$('qArt').className='qart';
   $('qWord').textContent=q.w;$('qWord').style.setProperty('--n',Math.max(q.w.length,6));
   $('qMean').textContent='';$('qNext').hidden=true;
@@ -3655,10 +3702,10 @@ $('sReset').onclick=()=>{ok=all=streak=0;$('sOk').textContent=$('sAll').textCont
 function route(){
   const v=view();closeMenu();
   $('vCards').hidden=v!=='cards';$('vQuiz').hidden=v!=='quiz';$('vLib').hidden=v!=='lib';$('vVerbs').hidden=v!=='verbs';
-  $('cats').hidden=$('bar').hidden=v==='lib'||v==='verbs';
+  $('cats').hidden=$('bar').hidden=v!=='cards';
   $('trays').hidden=v!=='cards';
   $('navCards').setAttribute('aria-pressed',v==='cards');$('navQuiz').setAttribute('aria-pressed',v==='quiz');$('navVerbs').setAttribute('aria-pressed',v==='verbs');$('navLib').setAttribute('aria-pressed',v==='lib');
-  if(v==='quiz'){renderCats();newQ(true)}
+  if(v==='quiz')newQ(true);
   if(v==='lib')renderLib();
   if(v==='verbs')renderVerbs();
   if(v==='cards')fill();
@@ -3689,7 +3736,7 @@ function setMe(n){
   const ex=PL[pid(n)];me=ex?ex.name:n;save();
   if(fb&&!PL[pid(me)])fb.register(me).catch(()=>{});
   if(fb&&isAdmin()&&PL[pid(me)]&&!PL[pid(me)].approved)fb.approve(pid(me),true).catch(()=>{});
-  renderMe();
+  renderMe();startSync();
 }
 function showWait(){
   $('dupTitle').textContent='Noch nicht freigegeben';
@@ -3765,6 +3812,8 @@ const FB_CFG={apiKey:"AIzaSyCYvx_g1OYIRcln1qMOzGDVnpwAJ6w7ytA",authDomain:"germa
     unregister:id=>F.deleteDoc(F.doc(db,'players',id)),
     request:(type,word,m)=>F.addDoc(F.collection(db,'requests'),{type,word,by:me,created:F.serverTimestamp(),...(m?{data:data(m)}:{})}),
     closeRequest:id=>F.deleteDoc(F.doc(db,'requests',id)),
+    watchProgress:(id,cb)=>F.onSnapshot(F.doc(db,'progress',id),d=>cb(d.exists()?d.data():null),()=>{}),
+    pushProgress:(id,name,patch,subs)=>{const s={};for(const k in patch)s[k]=patch[k]===null?F.deleteField():patch[k];return F.setDoc(F.doc(db,'progress',id),{name,s,subs},{merge:true})},
     setAdmin:h=>F.setDoc(F.doc(db,'config','admin'),{hash:h})
   };
   F.onSnapshot(F.collection(db,'requests'),snap=>{
@@ -3776,8 +3825,8 @@ const FB_CFG={apiKey:"AIzaSyCYvx_g1OYIRcln1qMOzGDVnpwAJ6w7ytA",authDomain:"germa
   F.onSnapshot(F.collection(db,'players'),snap=>{
     for(const k of Object.keys(PL))delete PL[k];
     snap.forEach(d=>{const p=d.data();if(p&&typeof p.name==='string')PL[d.id]={name:p.name,approved:p.approved===true}});
-    if(first){first=false;if(me&&!PL[pid(me)])fb.register(me).catch(()=>{})}
-    renderMe();
+    if(first){first=false;if(me&&!PL[pid(me)])fb.register(me).catch(()=>{});startSync()}
+    renderMe();if(view()==='cards')renderCats();
   },()=>{});
   const clean=d=>{if(!d||typeof d.name!=='string'||typeof d.w!=='string'||!d.name.trim()||!d.w.trim()||!ARTS.includes(d.a))return null;
     return {name:d.name.trim(),a:d.a,w:d.w.trim(),tr:d.tr,en:d.en,p:typeof d.p==='string'?d.p:''}};
