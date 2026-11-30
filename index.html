@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wortkarten A1–B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, studious, calm; quick to use on a phone or a laptop
+   IDEA: a learner's card box with three trays — gelernt (green), unsicher (grey), lernen (red)
+   PICTURE: a table of 12 clean white cards; each flips and carries three small tray buttons
+   COLOUR and TYPE: dictionary-yellow ground, white cards, der blue / die red / das green; Archivo + Inter
+   LAYOUT: title + page tabs, scrolling topic tabs, level filter + tray counts, 12-card grid; library and quiz pages */
+:root{color-scheme:light dark;--bg:light-dark(#f6c915,#16150f);--ink:light-dark(#1b1a14,#f3efe2);--mute:light-dark(#5c5540,#aaa38e);--paper:light-dark(#ffffff,#24221c);--panel:light-dark(#fbe27a,#1f1d16);--line:light-dark(#1b1a1424,#f3efe21f);--der:light-dark(#1f5fd6,#80abff);--die:light-dark(#d42f43,#ff7d89);--das:light-dark(#11845a,#52d49c);--v:light-dark(#7a4bc4,#c3a2ff);--adj:light-dark(#b2620b,#ffb766);--gG:#1f9d61;--gY:#8a8d93;--gR:#e0384b;--acc:light-dark(#1b1a14,#f6c915);--accInk:light-dark(#f6c915,#16150f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:999px;border:2px solid var(--ink);background:transparent;padding:0 16px;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 48px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing:-.02em}
+.sub{margin:4px 0 0;color:var(--mute);font-weight:500}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--panel);padding:4px;border-radius:999px}
+.seg button{border:0;font-family:Archivo,sans-serif;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity}
+.cats button{flex:none;scroll-snap-align:start;border-radius:999px;border:0;background:var(--panel);padding:0 16px;min-height:44px;display:flex;align-items:center;gap:8px}
+.cats button b{font:700 15px Archivo,sans-serif}
+.cats button span{font-size:12.5px;color:var(--mute);font-weight:500}
+.cats button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+.cats button[aria-pressed=true] span{color:inherit;opacity:.8}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:6px 0 16px}
+.bar .seg button{min-height:38px;padding:0 13px;font-size:14px}
+.tool{min-height:40px;font-size:14px;border-width:1.5px}
+.trays{display:flex;flex-wrap:wrap;gap:6px;margin-inline-start:auto}
+.trays button{display:flex;align-items:center;gap:7px;white-space:nowrap;min-height:38px;padding:0 13px;font-size:14px;border:1.5px solid var(--line);background:var(--panel)}
+.trays button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.dG{background:var(--gG)}.dY{background:var(--gY)}.dR{background:var(--gR)}.dN{background:transparent;border:2px solid var(--mute)}
+.grid{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,44vw),1fr));gap:clamp(10px,1.6vw,18px)}
+.card{position:relative;aspect-ratio:6/5;perspective:1000px;cursor:pointer;container-type:inline-size;border-radius:16px}
+.card:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.card.flip .in{transform:rotateY(180deg)}
+.card.enter{animation:pop .3s cubic-bezier(.2,.9,.3,1.2) both;z-index:1}
+@keyframes pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+.card.leave{animation:toss .28s ease-in both;pointer-events:none;z-index:0}
+@keyframes toss{to{opacity:0;transform:translateY(-36px) scale(.82)}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;background:var(--paper);box-shadow:0 10px 24px -14px #0008,0 1px 3px #0002;display:flex;flex-direction:column;padding:10px 12px}
+.back{transform:rotateY(180deg)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:6px;font:700 12px Archivo,sans-serif;color:var(--mute);min-height:20px}
+.st{display:flex;align-items:center;gap:5px;font-size:11.5px}
+.body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding:2px 0}
+.art{font:700 clamp(15px,9cqi,22px)/1.1 Archivo,sans-serif}
+.der{color:var(--der)}.die{color:var(--die)}.das{color:var(--das)}.v{color:var(--v)}.adj{color:var(--adj)}
+.tag{font:700 11.5px Archivo,sans-serif;border:1.5px solid currentColor;border-radius:6px;padding:1px 6px}
+.word{font:800 clamp(15px,calc(185cqi / var(--n)),30px)/1.1 Archivo,sans-serif;hyphens:auto;overflow-wrap:anywhere}
+.pl{color:var(--mute);font-size:13px;margin-top:2px}
+.tr{font:800 clamp(16px,11cqi,26px)/1.15 Archivo,sans-serif}
+.en{font-weight:600;font-size:clamp(13px,7.5cqi,17px);color:var(--mute);margin-top:6px}
+.rate{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.rate button{width:22px;height:22px;min-height:0;padding:0;border:0;border-radius:50%;position:relative;transition:transform .15s;display:grid;place-items:center;color:#fff}
+.rate button svg{width:12px;height:12px}
+.rate button::after{content:"";position:absolute;inset:-8px}
+.rate button:hover{transform:scale(1.15)}
+.rate .g{background:var(--gG)}.rate .y{background:var(--gY)}.rate .r{background:var(--gR)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;margin-top:18px;color:var(--mute);justify-content:center}
+.legend span{display:flex;align-items:center;gap:6px}
+.empty{grid-column:1/-1;background:var(--panel);border-radius:16px;padding:28px;text-align:center;font-weight:600}
+.slot{border:2px dashed var(--line);border-radius:16px;aspect-ratio:6/5}
+/* library */
+.lib{background:var(--panel);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.lib h2{font:800 24px Archivo,sans-serif;margin:0}
+.lib input{width:100%;max-width:420px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--paper);padding:0 12px;font-size:16px}
+.rows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:8px}
+.rows li{background:var(--paper);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.rows .w{font-weight:700}
+.rows .d{grid-column:1;font-size:13px;color:var(--mute)}
+.rows .act{grid-row:1/3;grid-column:2;display:flex;gap:8px}
+.rows .act button{width:28px;height:28px;min-height:0;padding:0;border:0;border-radius:50%;position:relative}
+.rows .act button::after{content:"";position:absolute;inset:-6px}
+.rows .act .y{background:var(--gY)}.rows .act .r{background:var(--gR)}
+.note{font-size:13.5px;color:var(--mute);margin:0}
+/* quiz page */
+.quiz{max-width:640px;margin:8px auto 0}
+.qcard{background:var(--paper);border-radius:18px;box-shadow:0 16px 36px -18px #0009,0 2px 6px #0002;min-height:320px;display:flex;flex-direction:column}
+.qtop{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 14px Archivo,sans-serif;color:var(--mute)}
+.qbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 20px 28px;text-align:center}
+.qart{font:700 26px/1 Archivo,sans-serif;min-height:26px;color:var(--mute)}
+.qword{font:800 clamp(30px,calc(110vw / var(--n)),58px)/1.08 Archivo,sans-serif;overflow-wrap:anywhere;hyphens:auto}
+.qmean{color:var(--mute);font-weight:600;min-height:1.5em}
+.qbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.qbtns button{min-height:64px;font:800 24px Archivo,sans-serif;border-width:3px;background:var(--paper);border-radius:14px}
+.qbtns .der{border-color:var(--der)}.qbtns .die{border-color:var(--die)}.qbtns .das{border-color:var(--das)}
+.qbtns button:disabled{opacity:.35;cursor:default}
+.qbtns button.ok{opacity:1;background:var(--das);color:#fff;border-color:var(--das)}
+.qbtns button.bad{opacity:1;background:var(--die);color:#fff;border-color:var(--die)}
+.score{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px;font-weight:600}
+.score b{font:800 22px Archivo,sans-serif}
+.qnext{width:100%;margin-top:12px;background:var(--ink);color:var(--bg)}
+.qnote{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
+[hidden]{display:none!important}
+.cats button.mine{border:2px solid var(--ink)}
+.fab{position:fixed;right:max(4vw,16px);bottom:max(20px,env(safe-area-inset-bottom));width:56px;height:56px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--bg);font:500 32px/1 Archivo,sans-serif;box-shadow:0 10px 24px -8px #0009;z-index:5}
+.modal{position:fixed;inset:0;background:#0007;display:grid;place-items:center;padding:16px;z-index:10}
+.sheet{background:var(--paper);border-radius:18px;padding:22px;width:min(420px,100%);display:grid;gap:12px;box-shadow:0 20px 50px #0006}
+.sheet h2{font:800 24px Archivo,sans-serif;margin:0}
+.sheet label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.sheet input,.sheet select{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:0 12px;font:16px Inter,sans-serif}
+.msg{margin:0;font-size:14px;font-weight:600;color:var(--das);min-height:1.4em}
+.fbtns{display:flex;justify-content:flex-end;gap:10px}
+.fbtns .save{background:var(--ink);color:var(--bg)}
+.wrap{padding-bottom:96px}
+@media(prefers-reduced-motion:reduce){.in{transition:none}.card.enter,.card.leave{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Wortkarten</h1>
+    <p class="sub">German vocabulary A1–B2 · Türkçe &amp; English</p>
+  </div>
+  <nav class="seg" aria-label="Pages"><button id="navCards">Karten</button><button id="navLib">Bibliothek</button><button id="navQuiz">der · die · das Quiz</button></nav>
+</header>
+
+<div class="cats" id="cats" role="group" aria-label="Topics"></div>
+<div class="bar">
+  <div class="seg" id="lvls" role="group" aria-label="Levels"><button data-l="A1">A1</button><button data-l="A2">A2</button><button data-l="B1">B1</button><button data-l="B2">B2</button></div>
+  <div class="trays" id="trays"></div>
+</div>
+
+<section id="vCards">
+  <div class="grid" id="grid"></div>
+  <div class="legend">
+    <span>Tap a card to flip it, then on the back:</span>
+    <span><i class="dot dG"></i>✓ Kenne ich → Bibliothek</span>
+    <span><i class="dot dY"></i>? Unsicher → less often</span>
+    <span><i class="dot dR"></i>✕ Lerne ich noch → often, shown first</span>
+  </div>
+</section>
+
+<section id="vLib" hidden>
+  <div class="lib">
+    <h2>Bibliothek</h2>
+    <p class="note">Words you marked green. They stay here and don't come back as cards. Move one back with grey or red.</p>
+    <input id="q" type="search" placeholder="Search German, Türkçe or English" aria-label="Search the library">
+    <ul class="rows" id="rows"></ul>
+  </div>
+</section>
+
+<section id="vQuiz" class="quiz" hidden>
+  <div class="empty" id="qEmpty" hidden>The quiz uses your green (✓ Kenne ich) nouns. Mark some nouns green on the Karten page, then come back.</div>
+  <div id="qPlay">
+  <div class="score"><span>Richtig <b id="sOk">0</b> / <b id="sAll">0</b></span><span>Serie <b id="sStreak">0</b></span><button class="tool" id="sReset">Neu starten</button></div>
+  <div class="qcard">
+    <div class="qtop"><span id="qLv">A1</span><span id="qCat"></span></div>
+    <div class="qbody">
+      <div class="qart" id="qArt">?</div>
+      <div class="qword" id="qWord" lang="de"></div>
+      <div class="qmean" id="qMean"></div>
+    </div>
+  </div>
+  <div class="qbtns" id="qBtns"><button class="der" data-g="der">der</button><button class="die" data-g="die">die</button><button class="das" data-g="das">das</button></div>
+  <button class="qnext" id="qNext" hidden>Weiter →</button>
+  <p class="qnote">Your green nouns from the topic and levels chosen above · keys: 1 der, 2 die, 3 das, Enter next</p>
+  </div>
+</section>
+<button class="fab" id="addBtn" aria-label="Add your own word">+</button>
+<div class="modal" id="modal" hidden>
+  <form class="sheet" id="addForm" autocomplete="off">
+    <h2>Neues Wort</h2>
+    <label>Artikel<select id="fA"><option value="der">der</option><option value="die">die</option><option value="das">das</option><option value="v">Verb</option><option value="adj">Adjektiv</option><option value="-">ohne Artikel</option></select></label>
+    <label>Wort<input id="fW" required lang="de" placeholder="z. B. Schreibtisch"></label>
+    <label>English<input id="fEn" required lang="en" placeholder="e.g. desk"></label>
+    <label>Türkçe<input id="fTr" required lang="tr" placeholder="ör. çalışma masası"></label>
+    <label>Name<input id="fN" required list="names" placeholder="e.g. Ahmet"><datalist id="names"></datalist></label>
+    <p class="msg" id="fMsg" aria-live="polite"></p>
+    <div class="fbtns"><button type="button" id="fClose">Schließen</button><button type="submit" class="save">Speichern</button></div>
+  </form>
+</div>
+</div>
+<script>
+{
+const C=[
+{id:'tiere',de:'Tiere',tr:'Hayvanlar',en:'Animals',d:`A1|der|Hund|Hunde|köpek|dog
+A1|die|Katze|Katzen|kedi|cat
+A1|der|Vogel|Vögel|kuş|bird
+A1|der|Fisch|Fische|balık|fish
+A1|das|Pferd|Pferde|at|horse
+A1|die|Kuh|Kühe|inek|cow
+A2|das|Schwein|Schweine|domuz|pig
+A2|das|Schaf|Schafe|koyun|sheep
+A2|die|Ziege|Ziegen|keçi|goat
+A2|das|Huhn|Hühner|tavuk|chicken
+A2|die|Maus|Mäuse|fare|mouse
+A2|der|Hase|Hasen|tavşan|hare, rabbit
+A2|der|Bär|Bären|ayı|bear
+A2|der|Löwe|Löwen|aslan|lion
+A2|der|Affe|Affen|maymun|monkey
+A2|der|Elefant|Elefanten|fil|elephant
+A2|die|Schlange|Schlangen|yılan|snake
+B1|der|Esel|Esel|eşek|donkey
+B1|der|Wolf|Wölfe|kurt|wolf
+B1|der|Fuchs|Füchse|tilki|fox
+B1|die|Ente|Enten|ördek|duck
+B1|die|Biene|Bienen|arı|bee
+B1|der|Schmetterling|Schmetterlinge|kelebek|butterfly
+B1|die|Spinne|Spinnen|örümcek|spider
+B2|das|Haustier|Haustiere|evcil hayvan|pet
+B2|der|Käfig|Käfige|kafes|cage`},
+{id:'gemuese',de:'Gemüse',tr:'Sebzeler',en:'Vegetables',d:`A1|die|Kartoffel|Kartoffeln|patates|potato
+A1|die|Tomate|Tomaten|domates|tomato
+A1|die|Zwiebel|Zwiebeln|soğan|onion
+A1|die|Karotte|Karotten|havuç|carrot
+A1|der|Salat|Salate|marul; salata|lettuce; salad
+A2|die|Gurke|Gurken|salatalık|cucumber
+A2|der|Knoblauch|–|sarımsak|garlic
+A2|die|Paprika|Paprikas|biber|(bell) pepper
+A2|der|Kohl|Kohle|lahana|cabbage
+A2|die|Bohne|Bohnen|fasulye|bean
+A2|die|Erbse|Erbsen|bezelye|pea
+A2|der|Pilz|Pilze|mantar|mushroom
+B1|die|Aubergine|Auberginen|patlıcan|aubergine, eggplant
+B1|die|Zucchini|Zucchini|kabak|courgette, zucchini
+B1|der|Spinat|–|ıspanak|spinach
+B1|der|Brokkoli|Brokkolis|brokoli|broccoli
+B1|der|Mais|–|mısır|corn
+B1|der|Lauch|Lauche|pırasa|leek
+B1|die|Linse|Linsen|mercimek|lentil
+B2|der|Blumenkohl|Blumenkohle|karnabahar|cauliflower
+B2|der|Kürbis|Kürbisse|balkabağı|pumpkin
+B2|die|Petersilie|–|maydanoz|parsley`},
+{id:'obst',de:'Obst',tr:'Meyveler',en:'Fruit',d:`A1|der|Apfel|Äpfel|elma|apple
+A1|die|Banane|Bananen|muz|banana
+A1|die|Orange|Orangen|portakal|orange
+A1|die|Birne|Birnen|armut|pear
+A1|die|Zitrone|Zitronen|limon|lemon
+A2|die|Erdbeere|Erdbeeren|çilek|strawberry
+A2|die|Traube|Trauben|üzüm|grape
+A2|die|Kirsche|Kirschen|kiraz|cherry
+A2|die|Wassermelone|Wassermelonen|karpuz|watermelon
+A2|der|Pfirsich|Pfirsiche|şeftali|peach
+B1|die|Aprikose|Aprikosen|kayısı|apricot
+B1|die|Pflaume|Pflaumen|erik|plum
+B1|die|Feige|Feigen|incir|fig
+B1|die|Ananas|Ananas|ananas|pineapple
+B1|die|Himbeere|Himbeeren|ahududu|raspberry
+B1|die|Melone|Melonen|kavun|melon
+B2|der|Granatapfel|Granatäpfel|nar|pomegranate
+B2|die|Nuss|Nüsse|ceviz, kuruyemiş|nut
+B2|die|Mandarine|Mandarinen|mandalina|mandarin`},
+{id:'essen',de:'Essen',tr:'Yiyecekler',en:'Food',d:`A1|das|Brot|Brote|ekmek|bread
+A1|das|Brötchen|Brötchen|küçük ekmek|bread roll
+A1|der|Käse|Käse|peynir|cheese
+A1|das|Ei|Eier|yumurta|egg
+A1|das|Fleisch|–|et|meat
+A1|der|Reis|–|pirinç|rice
+A1|die|Butter|–|tereyağı|butter
+A1|der|Kuchen|Kuchen|kek, pasta|cake
+A1|das|Frühstück|Frühstücke|kahvaltı|breakfast
+A1|das|Mittagessen|Mittagessen|öğle yemeği|lunch
+A1|das|Abendessen|Abendessen|akşam yemeği|dinner
+A2|die|Suppe|Suppen|çorba|soup
+A2|die|Nudel|Nudeln|makarna|noodle, pasta
+A2|die|Wurst|Würste|sucuk, sosis|sausage
+A2|das|Hähnchen|Hähnchen|tavuk (yemek)|chicken (food)
+A2|der|Zucker|–|şeker|sugar
+A2|das|Salz|–|tuz|salt
+A2|der|Pfeffer|–|karabiber|pepper (spice)
+A2|das|Öl|Öle|yağ|oil
+A2|der|Joghurt|Joghurts|yoğurt|yogurt
+A2|der|Honig|–|bal|honey
+B1|das|Mehl|–|un|flour
+B1|die|Marmelade|Marmeladen|reçel|jam
+B1|der|Nachtisch|Nachtische|tatlı|dessert
+B1|die|Mahlzeit|Mahlzeiten|öğün|meal
+B1|das|Gewürz|Gewürze|baharat|spice
+B2|die|Zutat|Zutaten|malzeme|ingredient
+B2|die|Ernährung|–|beslenme|nutrition, diet`},
+{id:'getraenke',de:'Getränke',tr:'İçecekler',en:'Drinks',d:`A1|das|Wasser|–|su|water
+A1|der|Kaffee|Kaffees|kahve|coffee
+A1|der|Tee|Tees|çay|tea
+A1|die|Milch|–|süt|milk
+A1|der|Saft|Säfte|meyve suyu|juice
+A1|das|Bier|Biere|bira|beer
+A1|der|Wein|Weine|şarap|wine
+A2|der|Kakao|–|kakao, sıcak çikolata|cocoa, hot chocolate
+A2|die|Limonade|Limonaden|limonata|lemonade
+A2|das|Mineralwasser|Mineralwässer|maden suyu|mineral water
+A2|die|Cola|Colas|kola|cola
+A2|das|Getränk|Getränke|içecek|drink
+A2|die|Flasche|Flaschen|şişe|bottle
+A2|das|Glas|Gläser|bardak|glass
+A2|die|Tasse|Tassen|fincan|cup
+B1|der|Sprudel|–|gazlı maden suyu|sparkling water
+B1|der|Durst|–|susuzluk|thirst
+B1|der|Schnaps|Schnäpse|sert içki|schnapps, spirits
+B1|die|Dose|Dosen|kutu|can, tin
+B2|der|Alkohol|–|alkol|alcohol
+B2|das|Leitungswasser|–|musluk suyu|tap water
+B2|der|Strohhalm|Strohhalme|pipet|straw`},
+{id:'familie',de:'Familie',tr:'Aile ve akrabalar',en:'Family & relatives',d:`A1|die|Familie|Familien|aile|family
+A1|der|Vater|Väter|baba|father
+A1|die|Mutter|Mütter|anne|mother
+A1|die|Eltern|Pl|anne baba, ebeveyn|parents
+A1|das|Kind|Kinder|çocuk|child
+A1|der|Sohn|Söhne|oğul|son
+A1|die|Tochter|Töchter|kız evlat|daughter
+A1|der|Bruder|Brüder|erkek kardeş|brother
+A1|die|Schwester|Schwestern|kız kardeş|sister
+A1|die|Geschwister|Pl|kardeşler|siblings
+A1|der|Mann|Männer|adam; koca|man; husband
+A1|die|Frau|Frauen|kadın; eş|woman; wife
+A1|die|Oma|Omas|nine, babaanne/anneanne|grandma
+A1|der|Opa|Opas|dede|grandpa
+A2|die|Großmutter|Großmütter|büyükanne|grandmother
+A2|der|Großvater|Großväter|büyükbaba|grandfather
+A2|der|Onkel|Onkel|amca, dayı|uncle
+A2|die|Tante|Tanten|teyze, hala|aunt
+A2|der|Cousin|Cousins|kuzen (erkek)|cousin (male)
+A2|die|Cousine|Cousinen|kuzen (kız)|cousin (female)
+A2|der|Enkel|Enkel|torun (erkek)|grandson
+A2|die|Enkelin|Enkelinnen|torun (kız)|granddaughter
+A2|das|Baby|Babys|bebek|baby
+B1|der|Neffe|Neffen|erkek yeğen|nephew
+B1|die|Nichte|Nichten|kız yeğen|niece
+B1|der|Schwiegervater|Schwiegerväter|kayınpeder|father-in-law
+B1|die|Schwiegermutter|Schwiegermütter|kayınvalide|mother-in-law
+B1|der|Verwandte|Verwandten|akraba (erkek)|relative (male)
+B2|die|Schwägerin|Schwägerinnen|görümce, baldız, yenge|sister-in-law
+B2|der|Schwager|Schwager|kayınbirader, enişte|brother-in-law
+B2|die|Generation|Generationen|kuşak, nesil|generation`},
+{id:'zuhause',de:'Zuhause',tr:'Ev',en:'Home',d:`A1|das|Haus|Häuser|ev|house
+A1|die|Wohnung|Wohnungen|daire|flat, apartment
+A1|das|Zimmer|Zimmer|oda|room
+A1|die|Küche|Küchen|mutfak|kitchen
+A1|das|Bad|Bäder|banyo|bathroom
+A1|das|Schlafzimmer|Schlafzimmer|yatak odası|bedroom
+A1|das|Wohnzimmer|Wohnzimmer|oturma odası|living room
+A1|der|Tisch|Tische|masa|table
+A1|der|Stuhl|Stühle|sandalye|chair
+A1|das|Bett|Betten|yatak|bed
+A1|die|Tür|Türen|kapı|door
+A1|das|Fenster|Fenster|pencere|window
+A1|der|Schlüssel|Schlüssel|anahtar|key
+A2|der|Schrank|Schränke|dolap|cupboard, wardrobe
+A2|das|Sofa|Sofas|kanepe|sofa
+A2|der|Teppich|Teppiche|halı|carpet
+A2|die|Lampe|Lampen|lamba|lamp
+A2|der|Kühlschrank|Kühlschränke|buzdolabı|fridge
+A2|die|Waschmaschine|Waschmaschinen|çamaşır makinesi|washing machine
+A2|der|Herd|Herde|ocak|stove, cooker
+A2|die|Heizung|Heizungen|kalorifer|heating
+A2|der|Balkon|Balkone|balkon|balcony
+A2|der|Garten|Gärten|bahçe|garden
+A2|die|Treppe|Treppen|merdiven|stairs
+A2|die|Miete|Mieten|kira|rent
+B1|der|Vermieter|Vermieter|ev sahibi|landlord
+B1|der|Keller|Keller|bodrum|cellar, basement
+B1|der|Spiegel|Spiegel|ayna|mirror
+B1|das|Regal|Regale|raf|shelf
+B1|der|Müll|–|çöp|rubbish, garbage
+B2|die|Nebenkosten|Pl|yan giderler (aidat vb.)|additional costs, utilities
+B2|die|Einrichtung|Einrichtungen|mobilya, döşeme; kurum|furnishings; institution
+B2|der|Umzug|Umzüge|taşınma|move (house)`},
+{id:'schule',de:'Schule & Studium',tr:'Okul',en:'School & study',d:`A1|die|Schule|Schulen|okul|school
+A1|der|Lehrer|Lehrer|öğretmen (erkek)|teacher (male)
+A1|die|Lehrerin|Lehrerinnen|öğretmen (kadın)|teacher (female)
+A1|der|Schüler|Schüler|öğrenci (erkek)|pupil (male)
+A1|das|Buch|Bücher|kitap|book
+A1|der|Stift|Stifte|kalem|pen
+A1|das|Heft|Hefte|defter|exercise book
+A1|die|Tafel|Tafeln|yazı tahtası|board
+A1|die|Frage|Fragen|soru|question
+A1|die|Antwort|Antworten|cevap|answer
+A1|das|Wort|Wörter|kelime|word
+A1|die|Sprache|Sprachen|dil|language
+A2|der|Kurs|Kurse|kurs|course
+A2|die|Klasse|Klassen|sınıf|class, grade
+A2|die|Hausaufgabe|Hausaufgaben|ev ödevi|homework
+A2|die|Prüfung|Prüfungen|sınav|exam
+A2|die|Note|Noten|not|grade, mark
+A2|der|Radiergummi|Radiergummis|silgi|eraser
+A2|das|Wörterbuch|Wörterbücher|sözlük|dictionary
+B1|die|Universität|Universitäten|üniversite|university
+B1|das|Studium|Studien|üniversite eğitimi|university studies
+B1|der|Student|Studenten|üniversite öğrencisi (erkek)|student (male)
+B1|das|Fach|Fächer|ders, branş|subject
+B1|das|Zeugnis|Zeugnisse|karne; belge|report card; certificate
+B1|die|Kenntnis|Kenntnisse|bilgi|knowledge
+B2|die|Vorlesung|Vorlesungen|ders (üniversitede)|lecture
+B2|die|Abschlussarbeit|Abschlussarbeiten|bitirme tezi|thesis
+B2|das|Stipendium|Stipendien|burs|scholarship
+B2|die|Forschung|Forschungen|araştırma|research`},
+{id:'arbeit',de:'Arbeit & Beruf',tr:'İş ve meslek',en:'Work & jobs',d:`A1|die|Arbeit|Arbeiten|iş|work
+A1|der|Arzt|Ärzte|doktor (erkek)|doctor (male)
+A1|die|Ärztin|Ärztinnen|doktor (kadın)|doctor (female)
+A1|das|Büro|Büros|ofis|office
+A1|das|Geld|–|para|money
+A2|der|Beruf|Berufe|meslek|profession
+A2|die|Firma|Firmen|firma, şirket|company
+A2|der|Kollege|Kollegen|iş arkadaşı (erkek)|colleague (male)
+A2|die|Kollegin|Kolleginnen|iş arkadaşı (kadın)|colleague (female)
+A2|der|Chef|Chefs|patron, şef|boss
+A2|das|Gehalt|Gehälter|maaş|salary
+A2|der|Termin|Termine|randevu|appointment
+A2|die|Ausbildung|Ausbildungen|meslek eğitimi|vocational training
+A2|der|Koch|Köche|aşçı|cook, chef
+A2|der|Verkäufer|Verkäufer|satış elemanı|shop assistant
+A2|der|Polizist|Polizisten|polis memuru|police officer
+B1|die|Bewerbung|Bewerbungen|iş başvurusu|job application
+B1|der|Lebenslauf|Lebensläufe|özgeçmiş|CV, résumé
+B1|das|Vorstellungsgespräch|Vorstellungsgespräche|iş görüşmesi|job interview
+B1|der|Vertrag|Verträge|sözleşme|contract
+B1|die|Stelle|Stellen|pozisyon|position, job
+B1|die|Aufgabe|Aufgaben|görev; ödev|task; exercise
+B1|die|Erfahrung|Erfahrungen|deneyim|experience
+B1|die|Besprechung|Besprechungen|toplantı|meeting
+B2|das|Unternehmen|Unternehmen|şirket, işletme|company, enterprise
+B2|die|Branche|Branchen|sektör|industry, sector
+B2|die|Kündigung|Kündigungen|fesih; işten çıkarılma|notice, termination
+B2|die|Verhandlung|Verhandlungen|müzakere|negotiation
+B2|die|Anforderung|Anforderungen|gereksinim|requirement
+B2|die|Rente|Renten|emekli maaşı|pension
+B2|der|Umsatz|Umsätze|ciro|turnover, sales`},
+{id:'verkehr',de:'Fahrzeuge & Verkehr',tr:'Taşıtlar ve trafik',en:'Vehicles & traffic',d:`A1|das|Auto|Autos|araba|car
+A1|der|Bus|Busse|otobüs|bus
+A1|der|Zug|Züge|tren|train
+A1|das|Fahrrad|Fahrräder|bisiklet|bicycle
+A1|das|Taxi|Taxis|taksi|taxi
+A1|das|Flugzeug|Flugzeuge|uçak|aeroplane
+A1|das|Schiff|Schiffe|gemi|ship
+A1|die|U-Bahn|U-Bahnen|metro|underground, subway
+A1|der|Bahnhof|Bahnhöfe|tren istasyonu|train station
+A2|die|Straßenbahn|Straßenbahnen|tramvay|tram
+A2|das|Motorrad|Motorräder|motosiklet|motorbike
+A2|der|Lastwagen|Lastwagen|kamyon|lorry, truck
+A2|das|Boot|Boote|tekne|boat
+A2|der|Flughafen|Flughäfen|havalimanı|airport
+A2|die|Haltestelle|Haltestellen|durak|stop (bus, tram)
+A2|die|Fahrkarte|Fahrkarten|bilet|ticket
+A2|die|Verspätung|Verspätungen|gecikme, rötar|delay
+B1|der|Verkehr|–|trafik|traffic
+B1|die|Ampel|Ampeln|trafik lambası|traffic light
+B1|der|Führerschein|Führerscheine|ehliyet|driving licence
+B1|die|Umleitung|Umleitungen|yol değişikliği|diversion, detour
+B1|der|Unfall|Unfälle|kaza|accident
+B1|die|Tankstelle|Tankstellen|benzin istasyonu|petrol station
+B1|der|Stau|Staus|trafik sıkışıklığı|traffic jam
+B2|das|Fahrzeug|Fahrzeuge|taşıt, araç|vehicle
+B2|der|Krankenwagen|Krankenwagen|ambulans|ambulance
+B2|die|Autobahn|Autobahnen|otoyol|motorway`},
+{id:'koerper',de:'Körper & Gesundheit',tr:'Vücut ve sağlık',en:'Body & health',d:`A1|der|Kopf|Köpfe|baş, kafa|head
+A1|die|Hand|Hände|el|hand
+A1|das|Auge|Augen|göz|eye
+A1|das|Ohr|Ohren|kulak|ear
+A1|die|Nase|Nasen|burun|nose
+A1|der|Mund|Münder|ağız|mouth
+A1|das|Bein|Beine|bacak|leg
+A1|der|Fuß|Füße|ayak|foot
+A1|der|Arm|Arme|kol|arm
+A2|das|Haar|Haare|saç|hair
+A2|der|Bauch|Bäuche|karın|belly, stomach
+A2|der|Rücken|Rücken|sırt|back
+A2|der|Zahn|Zähne|diş|tooth
+A2|der|Finger|Finger|parmak|finger
+A2|das|Gesicht|Gesichter|yüz|face
+A2|das|Krankenhaus|Krankenhäuser|hastane|hospital
+A2|die|Apotheke|Apotheken|eczane|pharmacy
+A2|das|Medikament|Medikamente|ilaç|medicine
+A2|der|Schmerz|Schmerzen|ağrı|pain
+A2|das|Fieber|–|ateş|fever
+B1|das|Herz|Herzen|kalp|heart
+B1|der|Hals|Hälse|boğaz; boyun|throat; neck
+B1|die|Krankheit|Krankheiten|hastalık|illness
+B1|die|Erkältung|Erkältungen|soğuk algınlığı|cold
+B1|die|Verletzung|Verletzungen|yaralanma|injury
+B1|die|Versicherung|Versicherungen|sigorta|insurance
+B2|die|Untersuchung|Untersuchungen|muayene; inceleme|examination; investigation
+B2|die|Behandlung|Behandlungen|tedavi|treatment
+B2|die|Haut|Häute|cilt, deri|skin`},
+{id:'kleidung',de:'Kleidung',tr:'Giysiler',en:'Clothes',d:`A1|das|Kleid|Kleider|elbise|dress
+A1|die|Hose|Hosen|pantolon|trousers
+A1|der|Schuh|Schuhe|ayakkabı|shoe
+A1|die|Jacke|Jacken|ceket, mont|jacket
+A1|das|T-Shirt|T-Shirts|tişört|T-shirt
+A1|der|Rock|Röcke|etek|skirt
+A2|das|Hemd|Hemden|gömlek|shirt
+A2|der|Pullover|Pullover|kazak|jumper, sweater
+A2|der|Mantel|Mäntel|palto|coat
+A2|die|Mütze|Mützen|bere|woolly hat
+A2|der|Hut|Hüte|şapka|hat
+A2|die|Socke|Socken|çorap|sock
+A2|der|Schal|Schals|atkı|scarf
+A2|die|Tasche|Taschen|çanta; cep|bag; pocket
+A2|die|Größe|Größen|beden|size
+B1|der|Anzug|Anzüge|takım elbise|suit
+B1|der|Handschuh|Handschuhe|eldiven|glove
+B1|der|Gürtel|Gürtel|kemer|belt
+B1|die|Krawatte|Krawatten|kravat|tie
+B1|der|Stiefel|Stiefel|bot, çizme|boot
+B1|die|Brille|Brillen|gözlük|glasses
+B2|der|Stoff|Stoffe|kumaş|fabric
+B2|die|Mode|Moden|moda|fashion
+B2|der|Schmuck|–|takı, mücevher|jewellery`},
+{id:'stadt',de:'Stadt & Orte',tr:'Şehir ve yerler',en:'City & places',d:`A1|die|Stadt|Städte|şehir|city, town
+A1|die|Straße|Straßen|cadde, sokak|street
+A1|das|Land|Länder|ülke|country
+A1|der|Supermarkt|Supermärkte|süpermarket|supermarket
+A1|das|Restaurant|Restaurants|restoran|restaurant
+A1|das|Café|Cafés|kafe|café
+A1|die|Bank|Banken|banka|bank
+A1|die|Post|–|postane|post office
+A2|das|Hotel|Hotels|otel|hotel
+A2|das|Gebäude|Gebäude|bina|building
+A2|die|Kirche|Kirchen|kilise|church
+A2|die|Moschee|Moscheen|cami|mosque
+A2|das|Museum|Museen|müze|museum
+A2|das|Kino|Kinos|sinema|cinema
+A2|der|Markt|Märkte|pazar|market
+A2|der|Park|Parks|park|park
+A2|die|Brücke|Brücken|köprü|bridge
+A2|der|Platz|Plätze|meydan; yer|square; place, seat
+B1|das|Rathaus|Rathäuser|belediye binası|town hall
+B1|die|Behörde|Behörden|resmi daire|public authority
+B1|die|Bibliothek|Bibliotheken|kütüphane|library
+B1|das|Viertel|Viertel|semt; çeyrek|district; quarter
+B1|die|Ecke|Ecken|köşe|corner
+B1|die|Unterkunft|Unterkünfte|konaklama yeri|accommodation
+B2|die|Umgebung|Umgebungen|çevre, etraf|surroundings
+B2|die|Innenstadt|Innenstädte|şehir merkezi|city centre
+B2|der|Vorort|Vororte|banliyö|suburb`},
+{id:'natur',de:'Natur & Wetter',tr:'Doğa ve hava',en:'Nature & weather',d:`A1|das|Wetter|–|hava (durumu)|weather
+A1|die|Sonne|Sonnen|güneş|sun
+A1|der|Regen|–|yağmur|rain
+A1|der|Schnee|–|kar|snow
+A1|der|Wind|Winde|rüzgâr|wind
+A2|die|Wolke|Wolken|bulut|cloud
+A2|das|Gewitter|Gewitter|gök gürültülü fırtına|thunderstorm
+A2|der|Himmel|Himmel|gökyüzü|sky
+A2|das|Meer|Meere|deniz|sea
+A2|der|Strand|Strände|plaj, sahil|beach
+A2|der|Berg|Berge|dağ|mountain
+A2|der|See|Seen|göl|lake
+A2|der|Fluss|Flüsse|nehir|river
+A2|der|Wald|Wälder|orman|forest
+A2|der|Baum|Bäume|ağaç|tree
+A2|die|Blume|Blumen|çiçek|flower
+B1|die|Umwelt|–|çevre|environment
+B1|die|Insel|Inseln|ada|island
+B1|die|Temperatur|Temperaturen|sıcaklık|temperature
+B1|der|Nebel|Nebel|sis|fog
+B1|der|Mond|Monde|ay (gökte)|moon
+B1|der|Stern|Sterne|yıldız|star
+B1|die|Energie|Energien|enerji|energy
+B2|der|Klimawandel|–|iklim değişikliği|climate change
+B2|die|Nachhaltigkeit|–|sürdürülebilirlik|sustainability
+B2|die|Ressource|Ressourcen|kaynak|resource
+B2|die|Landschaft|Landschaften|manzara, peyzaj|landscape`},
+{id:'zeit',de:'Zeit',tr:'Zaman',en:'Time',d:`A1|die|Zeit|Zeiten|zaman|time
+A1|der|Tag|Tage|gün|day
+A1|die|Woche|Wochen|hafta|week
+A1|der|Monat|Monate|ay|month
+A1|das|Jahr|Jahre|yıl|year
+A1|die|Uhr|Uhren|saat|clock; o'clock
+A1|die|Stunde|Stunden|saat (süre)|hour
+A1|die|Minute|Minuten|dakika|minute
+A1|der|Morgen|Morgen|sabah|morning
+A1|der|Mittag|Mittage|öğle|midday
+A1|der|Abend|Abende|akşam|evening
+A1|die|Nacht|Nächte|gece|night
+A1|das|Wochenende|Wochenenden|hafta sonu|weekend
+A2|die|Jahreszeit|Jahreszeiten|mevsim|season
+A2|der|Frühling|Frühlinge|ilkbahar|spring
+A2|der|Sommer|Sommer|yaz|summer
+A2|der|Herbst|Herbste|sonbahar|autumn
+A2|der|Winter|Winter|kış|winter
+A2|der|Feiertag|Feiertage|resmi tatil|public holiday
+A2|der|Kalender|Kalender|takvim|calendar
+B1|die|Sekunde|Sekunden|saniye|second
+B1|das|Jahrhundert|Jahrhunderte|yüzyıl|century
+B1|die|Vergangenheit|–|geçmiş|past
+B1|die|Zukunft|–|gelecek|future
+B1|die|Gegenwart|–|şimdiki zaman|present
+B2|der|Zeitraum|Zeiträume|süre, dönem|period of time
+B2|die|Frist|Fristen|süre, son tarih|deadline`},
+{id:'freizeit',de:'Freizeit & Reisen',tr:'Boş zaman ve seyahat',en:'Leisure & travel',d:`A1|der|Urlaub|Urlaube|tatil|holiday, vacation
+A1|der|Sport|–|spor|sport
+A1|die|Musik|–|müzik|music
+A1|das|Spiel|Spiele|oyun; maç|game; match
+A1|der|Geburtstag|Geburtstage|doğum günü|birthday
+A1|die|Party|Partys|parti|party
+A2|die|Freizeit|–|boş zaman|free time
+A2|das|Hobby|Hobbys|hobi|hobby
+A2|die|Reise|Reisen|seyahat|trip, journey
+A2|der|Koffer|Koffer|bavul|suitcase
+A2|das|Gepäck|–|bagaj|luggage
+A2|der|Reisepass|Reisepässe|pasaport|passport
+A2|die|Mannschaft|Mannschaften|takım|team
+A2|das|Konzert|Konzerte|konser|concert
+A2|das|Geschenk|Geschenke|hediye|present, gift
+A2|die|Einladung|Einladungen|davet|invitation
+A2|die|Hochzeit|Hochzeiten|düğün|wedding
+A2|der|Film|Filme|film|film, movie
+B1|die|Ausstellung|Ausstellungen|sergi|exhibition
+B1|der|Ausflug|Ausflüge|gezi|excursion, day trip
+B1|die|Sehenswürdigkeit|Sehenswürdigkeiten|görülecek yer|sight, attraction
+B1|die|Reservierung|Reservierungen|rezervasyon|reservation
+B1|der|Verein|Vereine|dernek, kulüp|club, association
+B2|die|Veranstaltung|Veranstaltungen|etkinlik|event
+B2|die|Unterhaltung|Unterhaltungen|eğlence; sohbet|entertainment; conversation`},
+{id:'gefuehle',de:'Gefühle & Beziehungen',tr:'Duygular ve ilişkiler',en:'Feelings & relationships',d:`A1|der|Freund|Freunde|arkadaş; erkek arkadaş|friend; boyfriend
+A1|die|Freundin|Freundinnen|arkadaş; kız arkadaş|friend; girlfriend
+A2|die|Liebe|–|aşk, sevgi|love
+A2|das|Gefühl|Gefühle|duygu, his|feeling
+A2|die|Angst|Ängste|korku|fear
+A2|das|Glück|–|şans; mutluluk|luck; happiness
+A2|die|Freude|Freuden|sevinç|joy
+A2|der|Spaß|Späße|eğlence|fun
+A2|die|Idee|Ideen|fikir|idea
+A2|die|Meinung|Meinungen|görüş, fikir|opinion
+B1|die|Beziehung|Beziehungen|ilişki|relationship
+B1|der|Streit|Streite|kavga, tartışma|argument, quarrel
+B1|das|Vertrauen|–|güven|trust
+B1|die|Stimmung|Stimmungen|ruh hali; atmosfer|mood; atmosphere
+B1|die|Laune|Launen|keyif|mood, temper
+B1|der|Stress|–|stres|stress
+B1|die|Geduld|–|sabır|patience
+B1|der|Zweifel|Zweifel|şüphe|doubt
+B1|die|Erinnerung|Erinnerungen|anı; hatırlatma|memory; reminder
+B1|die|Sorge|Sorgen|endişe|worry
+B2|die|Enttäuschung|Enttäuschungen|hayal kırıklığı|disappointment
+B2|die|Erwartung|Erwartungen|beklenti|expectation
+B2|die|Zufriedenheit|–|memnuniyet|satisfaction
+B2|das|Selbstbewusstsein|–|özgüven|self-confidence
+B2|die|Neugier|–|merak|curiosity
+B2|das|Vorurteil|Vorurteile|önyargı|prejudice
+B2|die|Rücksicht|–|özen, saygı|consideration
+B2|das|Bedürfnis|Bedürfnisse|ihtiyaç|need`},
+{id:'gesellschaft',de:'Gesellschaft & Staat',tr:'Toplum ve devlet',en:'Society & state',d:`B1|die|Gesellschaft|Gesellschaften|toplum; şirket|society; company
+B1|die|Regierung|Regierungen|hükümet|government
+B1|die|Wahl|Wahlen|seçim|election; choice
+B1|das|Gesetz|Gesetze|kanun, yasa|law
+B1|der|Antrag|Anträge|başvuru, dilekçe|application (form)
+B1|das|Formular|Formulare|form|form
+B1|die|Unterschrift|Unterschriften|imza|signature
+B1|die|Polizei|–|polis|police
+B1|die|Werbung|–|reklam|advertising
+B1|die|Nachricht|Nachrichten|haber; mesaj|news; message
+B1|die|Zeitung|Zeitungen|gazete|newspaper
+B1|die|Freiheit|Freiheiten|özgürlük|freedom
+B1|die|Mehrheit|Mehrheiten|çoğunluk|majority
+B2|die|Steuer|Steuern|vergi|tax
+B2|die|Wirtschaft|Wirtschaften|ekonomi|economy
+B2|das|Einkommen|Einkommen|gelir|income
+B2|die|Verwaltung|Verwaltungen|idare, yönetim|administration
+B2|die|Genehmigung|Genehmigungen|izin, onay|permit, approval
+B2|die|Maßnahme|Maßnahmen|önlem|measure
+B2|die|Gerechtigkeit|–|adalet|justice
+B2|die|Gleichberechtigung|–|eşit haklar|equal rights
+B2|das|Gericht|Gerichte|mahkeme; yemek|court; dish
+B2|das|Verbrechen|Verbrechen|suç|crime
+B2|die|Armut|–|yoksulluk|poverty
+B2|der|Wohlstand|–|refah|prosperity
+B2|die|Vielfalt|–|çeşitlilik|diversity
+B2|die|Herkunft|–|köken|origin
+B2|die|Gemeinschaft|Gemeinschaften|topluluk|community
+B2|die|Umfrage|Umfragen|anket|survey`},
+{id:'denken',de:'Denken & Diskutieren',tr:'Fikir ve tartışma',en:'Ideas & discussion',d:`B1|das|Problem|Probleme|sorun|problem
+B1|die|Lösung|Lösungen|çözüm|solution
+B1|der|Grund|Gründe|sebep|reason
+B1|die|Ursache|Ursachen|neden|cause
+B1|die|Folge|Folgen|sonuç|consequence
+B1|der|Unterschied|Unterschiede|fark|difference
+B1|der|Vorteil|Vorteile|avantaj|advantage
+B1|der|Nachteil|Nachteile|dezavantaj|disadvantage
+B1|das|Ergebnis|Ergebnisse|sonuç|result
+B1|die|Entscheidung|Entscheidungen|karar|decision
+B1|die|Möglichkeit|Möglichkeiten|imkân, olanak|possibility
+B1|das|Ziel|Ziele|hedef|goal
+B1|der|Erfolg|Erfolge|başarı|success
+B1|die|Gelegenheit|Gelegenheiten|fırsat|opportunity
+B2|die|Herausforderung|Herausforderungen|zorluk|challenge
+B2|die|Voraussetzung|Voraussetzungen|ön koşul|prerequisite
+B2|die|Auswirkung|Auswirkungen|etki|effect, impact
+B2|der|Einfluss|Einflüsse|etki, nüfuz|influence
+B2|die|Entwicklung|Entwicklungen|gelişme|development
+B2|der|Fortschritt|Fortschritte|ilerleme|progress
+B2|der|Zusammenhang|Zusammenhänge|bağlam, ilişki|connection, context
+B2|der|Standpunkt|Standpunkte|bakış açısı|point of view
+B2|die|Behauptung|Behauptungen|iddia|claim
+B2|der|Beweis|Beweise|kanıt|proof, evidence
+B2|der|Kompromiss|Kompromisse|uzlaşma|compromise
+B2|die|Absicht|Absichten|niyet|intention
+B2|der|Zweck|Zwecke|amaç|purpose
+B2|die|Bedingung|Bedingungen|koşul, şart|condition`},
+{id:'verben',de:'Verben',tr:'Fiiller',en:'Verbs',d:`A1|v|sein|ist gewesen|olmak|to be
+A1|v|haben|hat gehabt|sahip olmak|to have
+A1|v|machen|hat gemacht|yapmak|to do, make
+A1|v|gehen|ist gegangen|gitmek|to go (on foot)
+A1|v|kommen|ist gekommen|gelmek|to come
+A1|v|essen|hat gegessen|yemek|to eat
+A1|v|trinken|hat getrunken|içmek|to drink
+A1|v|schlafen|hat geschlafen|uyumak|to sleep
+A1|v|wohnen|hat gewohnt|oturmak, yaşamak|to live (reside)
+A1|v|arbeiten|hat gearbeitet|çalışmak|to work
+A1|v|lernen|hat gelernt|öğrenmek|to learn
+A1|v|sprechen|hat gesprochen|konuşmak|to speak
+A1|v|lesen|hat gelesen|okumak|to read
+A1|v|schreiben|hat geschrieben|yazmak|to write
+A1|v|kaufen|hat gekauft|satın almak|to buy
+A1|v|sehen|hat gesehen|görmek|to see
+A1|v|hören|hat gehört|duymak, dinlemek|to hear, listen
+A1|v|fahren|ist gefahren|(araçla) gitmek, sürmek|to drive, travel
+A1|v|spielen|hat gespielt|oynamak|to play
+A2|v|helfen|hat geholfen|yardım etmek|to help
+A2|v|fragen|hat gefragt|sormak|to ask
+A2|v|antworten|hat geantwortet|cevap vermek|to answer
+A2|v|bezahlen|hat bezahlt|ödemek|to pay
+A2|v|verstehen|hat verstanden|anlamak|to understand
+A2|v|vergessen|hat vergessen|unutmak|to forget
+A2|v|bringen|hat gebracht|getirmek|to bring
+A2|v|finden|hat gefunden|bulmak|to find
+A2|v|denken|hat gedacht|düşünmek|to think
+A2|v|anrufen|hat angerufen|telefon etmek|to call (phone)
+A2|v|einkaufen|hat eingekauft|alışveriş yapmak|to go shopping
+A2|v|aufstehen|ist aufgestanden|kalkmak|to get up
+A2|v|reisen|ist gereist|seyahat etmek|to travel
+A2|v|kochen|hat gekocht|yemek pişirmek|to cook
+B1|v|sich bewerben|hat sich beworben|başvurmak|to apply
+B1|v|entscheiden|hat entschieden|karar vermek|to decide
+B1|v|erklären|hat erklärt|açıklamak|to explain
+B1|v|vergleichen|hat verglichen|karşılaştırmak|to compare
+B1|v|sich erinnern|hat sich erinnert|hatırlamak|to remember
+B1|v|sich beschweren|hat sich beschwert|şikâyet etmek|to complain
+B1|v|vorschlagen|hat vorgeschlagen|önermek|to suggest
+B1|v|überzeugen|hat überzeugt|ikna etmek|to convince
+B1|v|erreichen|hat erreicht|ulaşmak, başarmak|to reach, achieve
+B2|v|berücksichtigen|hat berücksichtigt|dikkate almak|to take into account
+B2|v|beeinflussen|hat beeinflusst|etkilemek|to influence
+B2|v|behaupten|hat behauptet|iddia etmek|to claim
+B2|v|verhandeln|hat verhandelt|müzakere etmek|to negotiate
+B2|v|vermeiden|hat vermieden|kaçınmak|to avoid
+B2|v|verzichten|hat verzichtet|vazgeçmek|to do without
+B2|v|sich auseinandersetzen|hat sich auseinandergesetzt|ele almak, uğraşmak|to deal with
+B2|v|zunehmen|hat zugenommen|artmak; kilo almak|to increase; gain weight`},
+{id:'adjektive',de:'Adjektive',tr:'Sıfatlar',en:'Adjectives',d:`A1|adj|groß|größer|büyük; uzun boylu|big; tall
+A1|adj|klein|kleiner|küçük|small
+A1|adj|gut|besser|iyi|good
+A1|adj|schlecht|schlechter|kötü|bad
+A1|adj|neu|neuer|yeni|new
+A1|adj|alt|älter|eski; yaşlı|old
+A1|adj|schön|schöner|güzel|beautiful, nice
+A1|adj|teuer|teurer|pahalı|expensive
+A1|adj|billig|billiger|ucuz|cheap
+A1|adj|warm|wärmer|sıcak, ılık|warm
+A1|adj|kalt|kälter|soğuk|cold
+A2|adj|schnell|schneller|hızlı|fast
+A2|adj|langsam|langsamer|yavaş|slow
+A2|adj|müde|müder|yorgun|tired
+A2|adj|krank|kränker|hasta|ill, sick
+A2|adj|glücklich|glücklicher|mutlu|happy
+A2|adj|traurig|trauriger|üzgün|sad
+A2|adj|schwierig|schwieriger|zor|difficult
+A2|adj|einfach|einfacher|kolay, basit|easy, simple
+B1|adj|zuverlässig|zuverlässiger|güvenilir|reliable
+B1|adj|ehrlich|ehrlicher|dürüst|honest
+B1|adj|höflich|höflicher|kibar|polite
+B1|adj|selbstständig|selbstständiger|bağımsız; serbest çalışan|independent; self-employed
+B2|adj|nachhaltig|nachhaltiger|sürdürülebilir|sustainable
+B2|adj|umstritten|umstrittener|tartışmalı|controversial
+B2|adj|ausreichend|–|yeterli|sufficient
+B2|adj|vielfältig|vielfältiger|çeşitli|diverse`}];
+const W=[];
+for(const c of C)for(const line of c.d.trim().split('\n')){const [lv,a,w,p,tr,en]=line.split('|');W.push({k:c.id+':'+w,cat:c.id,lv,a,w,p,tr,en})}
+const CAT=Object.fromEntries(C.map(c=>[c.id,c]));
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const PER=12, WT={r:7,n:3,y:1}, NAME={g:'Kenne ich',y:'Unsicher',r:'Lerne ich noch'};
+let st={};try{st=JSON.parse(localStorage.getItem('wortkarten3')||'{}')}catch(e){}
+const MINE=Array.isArray(st.mine)?st.mine:[], UC=[];
+function addMine(m){
+  const id='u:'+m.name,k=id+':'+m.a+':'+m.w;
+  if(W.some(x=>x.k===k))return false;
+  if(!CAT[id]){CAT[id]={id,de:m.name,mine:true};UC.push(CAT[id]);UC.sort((a,b)=>a.de.localeCompare(b.de,'de'))}
+  W.push({k,cat:id,lv:'mine',a:m.a,w:m.w,p:'',tr:String(m.tr||''),en:String(m.en||'')});
+  return true;
+}
+MINE.forEach(addMine);
+let cat=(CAT[st.cat]||st.cat==='all'||String(st.cat||'').startsWith('u:'))?st.cat:'tiere';
+let lvls=new Set(Array.isArray(st.lvls)&&st.lvls.length?st.lvls:['A1','A2','B1','B2']);
+const S=st.s&&typeof st.s==='object'?st.s:{};
+let slots=[],recent=[],allFlip=false,filt='';
+const WT2={...WT,g:1};
+const avail=()=>pool().filter(x=>filt?(S[x.k]||'n')===filt:S[x.k]!=='g');
+const save=()=>{try{localStorage.setItem('wortkarten3',JSON.stringify({cat,lvls:[...lvls],s:S,mine:MINE}))}catch(e){}};
+const inLv=x=>x.lv==='mine'||lvls.has(x.lv);
+const pool=()=>W.filter(x=>(cat==='all'||x.cat===cat)&&inLv(x));
+const view=()=>location.hash==='#quiz'?'quiz':location.hash==='#bibliothek'?'lib':'cards';
+const full=x=>(x.a==='v'||x.a==='adj'||x.a==='-'?'':x.a+' ')+x.w;
+
+function pick(){
+  const on=new Set(slots.filter(Boolean).map(x=>x.k));
+  let c=avail().filter(x=>!on.has(x.k));
+  const fresh=c.filter(x=>!recent.includes(x.k));
+  if(fresh.length)c=fresh;
+  if(!c.length)return null;
+  let t=0;for(const x of c)t+=WT2[S[x.k]||'n'];
+  let r=Math.random()*t;
+  for(const x of c){r-=WT2[S[x.k]||'n'];if(r<=0)return x}
+  return c[c.length-1];
+}
+function fill(){
+  slots=[];recent=[];allFlip=false;
+  for(let i=0;i<PER;i++){const x=pick();if(!x)break;slots.push(x)}
+  const ord={r:0,n:1,y:2};
+  slots.sort((a,b)=>ord[S[a.k]||'n']-ord[S[b.k]||'n']);
+  renderCats();renderGrid();if(view()==='quiz')newQ(true);if(view()==='lib')renderLib();
+}
+function renderCats(){
+  const n=id=>W.filter(x=>(id==='all'||x.cat===id)&&inLv(x)&&S[x.k]!=='g').length;
+  $('cats').innerHTML=[{id:'all',de:'Alle'},...UC,...C].map(c=>`<button data-c="${esc(c.id)}" aria-pressed="${c.id===cat}"${c.mine?' class="mine"':''}><b>${esc(c.de)}</b><span>${n(c.id)}</span></button>`).join('');
+  for(const b of $('lvls').children)b.setAttribute('aria-pressed',lvls.has(b.dataset.l));
+  renderTrays();
+}
+function renderTrays(){
+  const p=pool(),cnt={r:0,y:0,g:0,n:0};for(const x of p)cnt[S[x.k]||'n']++;
+  const T=[['','Alle',null,cnt.r+cnt.y+cnt.n],['r','lernen','dR',cnt.r],['y','unsicher','dY',cnt.y],['n','neu','dN',cnt.n],['g','gelernt','dG',cnt.g]];
+  $('trays').innerHTML=T.map(([f,l,d,c])=>`<button data-f="${f}" aria-pressed="${filt===f}">${d?`<i class="dot ${d}"></i>`:''}${c} ${l}</button>`).join('');
+}
+function front(x){
+  if(x.lv==='mine'&&!['der','die','das','v','adj'].includes(x.a))return `<div class="word" lang="de" style="--n:${Math.max(x.w.length,5)}">${esc(x.w)}</div>`;
+  if(x.lv==='mine'&&['der','die','das'].includes(x.a))return `<div class="art ${x.a}">${x.a}</div><div class="word" lang="de" style="--n:${Math.max(x.w.length,5)}">${esc(x.w)}</div>`;
+  if(x.lv==='mine')return `<span class="tag ${x.a}">${x.a==='v'?'Verb':'Adj.'}</span><div class="word" lang="de" style="--n:${Math.max(x.w.length,5)}">${esc(x.w)}</div>`;
+  const n=Math.max(x.w.length,5);
+  if(x.a==='v')return `<span class="tag v">Verb</span><div class="word" lang="de" style="--n:${n}">${esc(x.w)}</div><div class="pl">Perfekt: ${esc(x.p)}</div>`;
+  if(x.a==='adj')return `<span class="tag adj">Adj.</span><div class="word" lang="de" style="--n:${n}">${esc(x.w)}</div><div class="pl">${x.p==='–'?'kein Komparativ':'Komparativ: '+esc(x.p)}</div>`;
+  const pl=x.p==='–'?'kein Plural':x.p==='Pl'?'nur Plural':'die '+esc(x.p);
+  return `<div class="art ${x.a}">${x.a}</div><div class="word" lang="de" style="--n:${n}">${esc(x.w)}</div><div class="pl">Pl.: ${pl}</div>`;
+}
+const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const RATE=`<div class="rate"><button class="g" data-s="g" aria-label="Kenne ich" title="Kenne ich">${ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>')}</button><button class="y" data-s="y" aria-label="Unsicher" title="Unsicher">${ic('<path d="M9 9a3 3 0 1 1 4.2 2.75c-.8.35-1.2 1-1.2 1.85V14"/><path d="M12 18.5h.01"/>')}</button><button class="r" data-s="r" aria-label="Lerne ich noch" title="Lerne ich noch">${ic('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>')}</button></div>`;
+function cardHTML(x,i,enter){
+  if(!x)return `<div class="slot" aria-hidden="true"></div>`;
+
+  return `<div class="card${allFlip?' flip':''}${enter?' enter':''}" tabindex="0" role="button" aria-label="${esc(full(x))}, flip" data-i="${i}"><div class="in">
+<div class="face"><div class="body">${front(x)}</div></div>
+<div class="face back"><div class="body"><div class="tr" lang="tr">${esc(x.tr)}</div><div class="en" lang="en">${esc(x.en)}</div>${RATE}</div></div>
+</div></div>`;
+}
+function renderGrid(){
+  if(!slots.some(Boolean)){
+    const any=pool().length,FN={r:'red (lernen)',y:'grey (unsicher)',n:'new',g:'green (gelernt)'};
+    $('grid').innerHTML=`<div class="empty">${filt?'No '+FN[filt]+' words in this topic at these levels.':any?'Super! You know every word in this topic at these levels. They are all in the Bibliothek.':'No words for this topic at the chosen levels. Turn on another level above.'}</div>`;
+  }else $('grid').innerHTML=slots.map((x,i)=>cardHTML(x,i,false)).join('');
+}
+function rate(i,s){
+  const x=slots[i];if(!x)return;
+  S[x.k]=s;save();
+  const keep=Math.min(8,Math.max(0,avail().length-PER));recent.push(x.k);recent=keep?recent.slice(-keep):[];
+  slots[i]=null;
+  const nx=pick();slots[i]=nx;
+  const el=$('grid').querySelector(`[data-i="${i}"]`);
+  if(!slots.some(Boolean)){renderGrid()}
+  else if(el){
+    const g=$('grid'),ph=document.createElement('div');ph.className='slot';ph.style.borderColor='transparent';
+    Object.assign(el.style,{position:'absolute',left:el.offsetLeft+'px',top:el.offsetTop+'px',width:el.offsetWidth+'px',height:el.offsetHeight+'px'});
+    el.before(ph);el.classList.add('leave');el.removeAttribute('data-i');
+    setTimeout(()=>el.remove(),320);
+    setTimeout(()=>{if(!ph.isConnected||slots[i]!==nx)return;const t=document.createElement('div');t.innerHTML=cardHTML(nx,i,true);const ne=t.firstElementChild;ne.classList.remove('flip');ne.dataset.i=i;ph.replaceWith(ne)},180);
+  }
+  renderCats();
+}
+
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;save();fill()});
+$('lvls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;
+  if(lvls.has(l)&&lvls.size>1)lvls.delete(l);else lvls.add(l);save();fill()});
+$('trays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;fill()});
+$('grid').addEventListener('click',e=>{const card=e.target.closest('.card');if(!card)return;
+  const b=e.target.closest('.rate button');
+  if(b){e.stopPropagation();rate(+card.dataset.i,b.dataset.s);return}
+  card.classList.toggle('flip')});
+$('grid').addEventListener('keydown',e=>{const card=e.target.closest('.card');if(card&&e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();card.classList.toggle('flip')}});
+
+/* library */
+function renderLib(){
+  const q=$('q').value.trim().toLowerCase();
+  const g=W.filter(x=>S[x.k]==='g'&&(!q||(full(x)+' '+x.tr+' '+x.en).toLowerCase().includes(q)));
+  const total=W.filter(x=>S[x.k]==='g').length;
+  $('rows').innerHTML=g.length?g.map(x=>`<li><span class="w"><span class="${x.a}">${x.a==='v'?'Verb':x.a==='adj'?'Adj.':x.a}</span> ${esc(x.w)}</span><span class="d">${esc(x.tr)} · ${esc(x.en)} · ${x.lv==='mine'?'':x.lv+' · '}${esc(CAT[x.cat].de)}</span><span class="act"><button class="y" data-k="${esc(x.k)}" data-s="y" aria-label="Back to unsicher" title="Zurück: unsicher"></button><button class="r" data-k="${esc(x.k)}" data-s="r" aria-label="Back to lernen" title="Zurück: lerne ich noch"></button></span></li>`).join('')
+    :`<li style="display:block">${total?'No match.':'Nothing here yet. Press the green button on a card you already know.'}</li>`;
+}
+$('q').addEventListener('input',renderLib);
+$('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[b.dataset.k]=b.dataset.s;save();renderLib();renderCats()});
+
+/* quiz */
+let q=null,ok=0,all=0,streak=0,answered=false,qOrder=[],qi=0;
+const isN=x=>(x.a==='der'||x.a==='die'||x.a==='das')&&S[x.k]==='g';
+function nouns(){const n=pool().filter(isN);return n.length?n:W.filter(isN)}
+function newQ(reshuffle){
+  if(reshuffle||qi>=qOrder.length){qOrder=nouns().slice();for(let k=qOrder.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[qOrder[k],qOrder[j]]=[qOrder[j],qOrder[k]]}qi=0}
+  const none=!qOrder.length;$('qEmpty').hidden=!none;$('qPlay').hidden=none;if(none){q=null;return}
+  q=qOrder[qi++];answered=false;
+  $('qLv').textContent=q.lv==='mine'?'':q.lv;$('qCat').textContent=CAT[q.cat].de;
+  $('qArt').textContent='?';$('qArt').className='qart';
+  $('qWord').textContent=q.w;$('qWord').style.setProperty('--n',Math.max(q.w.length,6));
+  $('qMean').textContent='';$('qNext').hidden=true;
+  for(const b of $('qBtns').children){b.disabled=false;b.className=b.dataset.g}
+}
+function answer(g){
+  if(answered||!q)return;answered=true;all++;
+  const right=g===q.a;if(right){ok++;streak++}else streak=0;
+  for(const b of $('qBtns').children){b.disabled=true;if(b.dataset.g===q.a)b.classList.add('ok');else if(b.dataset.g===g)b.classList.add('bad')}
+  $('qArt').textContent=q.a;$('qArt').className='qart '+q.a;
+  $('qMean').textContent=q.tr+' · '+q.en;
+  $('sOk').textContent=ok;$('sAll').textContent=all;$('sStreak').textContent=streak;
+  $('qNext').hidden=false;$('qNext').focus();
+}
+$('qBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)answer(b.dataset.g)});
+$('qNext').onclick=()=>newQ(false);
+$('sReset').onclick=()=>{ok=all=streak=0;$('sOk').textContent=$('sAll').textContent=$('sStreak').textContent='0';newQ(true)};
+
+function route(){
+  const v=view();
+  $('vCards').hidden=v!=='cards';$('vQuiz').hidden=v!=='quiz';$('vLib').hidden=v!=='lib';
+  $('cats').hidden=$('lvls').hidden=$('trays').hidden=v==='lib';
+  $('navCards').setAttribute('aria-pressed',v==='cards');$('navQuiz').setAttribute('aria-pressed',v==='quiz');$('navLib').setAttribute('aria-pressed',v==='lib');
+  if(v==='quiz')newQ(true);
+  if(v==='lib')renderLib();
+  if(v==='cards')fill();
+}
+$('navCards').onclick=()=>{location.hash='karten'};
+$('navLib').onclick=()=>{location.hash='bibliothek'};
+$('navQuiz').onclick=()=>{location.hash='quiz'};
+addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||view()!=='quiz')return;
+  if(e.key==='1')answer('der');else if(e.key==='2')answer('die');else if(e.key==='3')answer('das');
+  else if(e.key==='Enter'&&answered&&e.target!==$('qNext')){e.preventDefault();newQ(false)}
+});
+const openAdd=()=>{$('names').innerHTML=UC.map(c=>`<option value="${esc(c.de)}">`).join('');
+  if(!$('fN').value&&CAT[cat]&&CAT[cat].mine)$('fN').value=CAT[cat].de;
+  $('fMsg').textContent='';$('modal').hidden=false;$('fW').focus()};
+const closeAdd=()=>{$('modal').hidden=true;$('addBtn').focus()};
+$('addBtn').onclick=openAdd;$('fClose').onclick=closeAdd;
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeAdd()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeAdd()});
+$('addForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const m={a:$('fA').value,w:$('fW').value.trim(),en:$('fEn').value.trim(),tr:$('fTr').value.trim(),name:$('fN').value.trim()};
+  if(!m.w||!m.en||!m.tr||!m.name)return;
+  const id='u:'+m.name;
+  if(W.some(x=>x.cat===id&&x.w===m.w&&x.a===m.a)){$('fMsg').style.color='var(--die)';$('fMsg').textContent='Already in '+m.name+'.';return}
+  const label=(m.a==='-'||m.a==='v'||m.a==='adj'?'':m.a+' ')+m.w+' → '+m.name;
+  const done=(shared)=>{addMine(m);cat=id;save();
+    $('fMsg').style.color='';$('fMsg').textContent=(shared?'Gespeichert für alle: ':'Saved on this device only (offline): ')+label;
+    if(view()==='cards')fill();else renderCats()};
+  $('fW').value=$('fEn').value=$('fTr').value='';$('fW').focus();
+  if(fb){$('fMsg').style.color='';$('fMsg').textContent='Speichern…';
+    fb.add(m).then(()=>done(true)).catch(()=>{MINE.push(m);done(false)})}
+  else{MINE.push(m);done(false)}
+});
+renderCats();route();
+
+/* shared words (Firebase Firestore) */
+let fb=null;
+const FB_CFG={apiKey:"AIzaSyCYvx_g1OYIRcln1qMOzGDVnpwAJ6w7ytA",authDomain:"german-vocabular.firebaseapp.com",projectId:"german-vocabular",storageBucket:"german-vocabular.firebasestorage.app",messagingSenderId:"738348250062",appId:"1:738348250062:web:1b97c090f78e6ffb90319f"};
+(async()=>{try{
+  const V='https://www.gstatic.com/firebasejs/10.12.2/';
+  const A=await import(V+'firebase-app.js'),F=await import(V+'firebase-firestore.js');
+  const col=F.collection(F.getFirestore(A.initializeApp(FB_CFG)),'words');
+  fb={add:m=>F.addDoc(col,{name:m.name,a:m.a,w:m.w,tr:m.tr,en:m.en,created:F.serverTimestamp()})};
+  F.onSnapshot(col,snap=>{
+    let added=0;
+    for(const ch of snap.docChanges()){if(ch.type!=='added')continue;const m=ch.doc.data();
+      if(!m||typeof m.name!=='string'||typeof m.w!=='string'||!m.name.trim()||!m.w.trim())continue;
+      if(!['der','die','das','v','adj','-'].includes(m.a))continue;
+      if(addMine({name:m.name.trim(),a:m.a,w:m.w.trim(),tr:m.tr,en:m.en}))added++}
+    if(!added)return;
+    renderCats();
+    if(view()==='cards'&&!slots.some(Boolean))fill();
+    if(view()==='lib')renderLib();
+  },()=>{fb=null});
+}catch(e){fb=null}})();
+}
+</script>
+</body>
+</html>
