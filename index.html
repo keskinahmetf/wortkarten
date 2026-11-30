@@ -27,9 +27,10 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .seg button{border:0;font-family:Archivo,sans-serif;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity}
-.cats button{flex:none;scroll-snap-align:start;border-radius:999px;border:0;background:var(--panel);padding:0 16px;min-height:44px;display:flex;align-items:center;gap:8px}
-.cats button b{font:700 15px Archivo,sans-serif}
-.cats button span{font-size:12.5px;color:var(--mute);font-weight:500}
+.cats{gap:6px;padding-bottom:8px}
+.cats button{flex:none;scroll-snap-align:start;border-radius:999px;border:0;background:var(--panel);padding:0 11px;min-height:32px;display:flex;align-items:center;gap:5px}
+.cats button b{font:700 13px Archivo,sans-serif}
+.cats button span{font-size:11px;color:var(--mute);font-weight:500}
 .cats button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
 .cats button[aria-pressed=true] span{color:inherit;opacity:.8}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:6px 0 16px}
@@ -103,7 +104,23 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .qnext{width:100%;margin-top:12px;background:var(--ink);color:var(--bg)}
 .qnote{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
 [hidden]{display:none!important}
-.cats button.mine{border:2px solid var(--ink)}
+.meBtn{position:relative;min-height:40px;padding:0 14px;border:0;background:var(--panel);font:700 14px Archivo,sans-serif;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meBtn b{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:var(--die);color:#fff;font:700 11px/18px Inter,sans-serif;text-align:center;padding:0 4px}
+.meBtn.wait{box-shadow:inset 0 0 0 1.5px var(--gY)}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:40vh;overflow:auto}
+.plist li{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:10px;padding:6px 6px 6px 12px}
+.plist li span{flex:1;font-weight:600}
+.plist li small{color:var(--mute);font-weight:500;margin-inline-start:6px}
+.plist button{min-height:34px;font-size:13px;padding:0 12px;border-width:1.5px}
+.plist li.rq span{font-weight:500}.plist li.rq b{font-weight:700}
+.plist .ok{background:var(--das);color:#fff;border-color:var(--das)}
+.linkish{border:0;color:var(--mute);text-decoration:underline;padding:0 6px}
+.sheet h3{font:800 16px Archivo,sans-serif}
+.hright{display:flex;align-items:center;gap:10px}
+.libBtn{width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--panel);display:grid;place-items:center}
+.libBtn svg{width:24px;height:24px}
+.libBtn[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+.cats button.mine{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .fab{position:fixed;right:max(4vw,16px);bottom:max(20px,env(safe-area-inset-bottom));width:56px;height:56px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--bg);font:500 32px/1 Archivo,sans-serif;box-shadow:0 10px 24px -8px #0009;z-index:5}
 .modal{position:fixed;inset:0;background:#0007;display:grid;place-items:center;padding:16px;z-index:10}
 .sheet{background:var(--paper);border-radius:18px;padding:22px;width:min(420px,100%);display:grid;gap:12px;box-shadow:0 20px 50px #0006}
@@ -114,6 +131,30 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .fbtns{display:flex;justify-content:flex-end;gap:10px}
 .fbtns .save{background:var(--ink);color:var(--bg)}
 .wrap{padding-bottom:96px}
+.card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.dup{z-index:25}.dup h2{color:var(--die)}
+.menu{position:fixed;z-index:20;background:var(--paper);border-radius:14px;box-shadow:0 14px 40px -10px #000a,0 2px 6px #0003;padding:6px;min-width:190px;display:grid}
+.menu .mh{margin:4px 10px 6px;font:700 13px Archivo,sans-serif;color:var(--mute)}
+.menu button{border:0;border-radius:10px;text-align:start;min-height:42px;font-weight:600}
+.menu button:hover,.menu button:focus-visible{background:var(--line)}
+.menu .del{color:var(--die)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;max-width:min(92vw,520px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:var(--die);color:#fff}
+.lib h2 small{font:600 14px Inter,sans-serif;color:var(--mute);margin-inline-start:8px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px}
+.vb{background:var(--paper);border-radius:14px;padding:14px 16px;box-shadow:0 8px 20px -14px #0007}
+.vb h3{font:800 22px Archivo,sans-serif;margin:0;color:var(--v)}
+.vm{margin:0 0 8px;font-size:13.5px;color:var(--mute)}
+.vb table{border-collapse:collapse;width:100%;font-size:15px}
+.vb td{padding:3px 0;border-bottom:1px solid var(--line)}
+.vb td:first-child{color:var(--mute);width:42%}
+.vb td:last-child{font-weight:600}
+.pf{margin:10px 0 0;font-size:15px}
+.pf span{font:700 12px Archivo,sans-serif;color:var(--mute);margin-inline-end:8px}
+.pf b{color:var(--v)}
+.pf small{color:var(--mute)}
+.ex{margin:2px 0 0;font-size:13.5px;color:var(--mute);font-style:italic}
 @media(prefers-reduced-motion:reduce){.in{transition:none}.card.enter,.card.leave{animation:none}}
 </style>
 </head>
@@ -124,22 +165,27 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
     <h1>Wortkarten</h1>
     <p class="sub">German vocabulary A1–B2 · Türkçe &amp; English</p>
   </div>
-  <nav class="seg" aria-label="Pages"><button id="navCards">Karten</button><button id="navLib">Bibliothek</button><button id="navQuiz">der · die · das Quiz</button></nav>
+  <div class="hright"><nav class="seg" aria-label="Pages"><button id="navCards">Karten</button><button id="navQuiz">Artikel Quiz</button><button id="navVerbs">Verben</button></nav>
+  <button class="meBtn" id="meBtn" hidden aria-label="Your name and players"><span id="meName"></span><b id="meDot" hidden></b></button>
+  <button class="libBtn" id="navLib" aria-label="Bibliothek" title="Bibliothek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H19v-5"/><path d="M8 7h7M8 11h5"/></svg></button></div>
 </header>
 
 <div class="cats" id="cats" role="group" aria-label="Topics"></div>
-<div class="bar">
+<div class="bar" id="bar">
   <div class="seg" id="lvls" role="group" aria-label="Levels"><button data-l="A1">A1</button><button data-l="A2">A2</button><button data-l="B1">B1</button><button data-l="B2">B2</button></div>
   <div class="trays" id="trays"></div>
 </div>
 
 <section id="vCards">
   <div class="grid" id="grid"></div>
-  <div class="legend">
-    <span>Tap a card to flip it, then on the back:</span>
-    <span><i class="dot dG"></i>✓ Kenne ich → Bibliothek</span>
-    <span><i class="dot dY"></i>? Unsicher → less often</span>
-    <span><i class="dot dR"></i>✕ Lerne ich noch → often, shown first</span>
+</section>
+
+<section id="vVerbs" hidden>
+  <div class="lib">
+    <h2>Verben <small id="vCount"></small></h2>
+    <p class="note">Present tense and Perfekt of the verbs you marked green (✓).</p>
+    <input id="vq" type="search" placeholder="Search a verb" aria-label="Search verbs">
+    <div class="vgrid" id="vlist"></div>
   </div>
 </section>
 
@@ -172,20 +218,40 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 <button class="fab" id="addBtn" aria-label="Add your own word">+</button>
 <div class="modal" id="modal" hidden>
   <form class="sheet" id="addForm" autocomplete="off">
-    <h2>Neues Wort</h2>
+    <h2 id="fTitle">Neues Wort</h2>
     <label>Artikel<select id="fA"><option value="der">der</option><option value="die">die</option><option value="das">das</option><option value="v">Verb</option><option value="adj">Adjektiv</option><option value="-">ohne Artikel</option></select></label>
     <label>Wort<input id="fW" required lang="de" placeholder="z. B. Schreibtisch"></label>
     <label>English<input id="fEn" required lang="en" placeholder="e.g. desk"></label>
     <label>Türkçe<input id="fTr" required lang="tr" placeholder="ör. çalışma masası"></label>
-    <label>Name<input id="fN" required list="names" placeholder="e.g. Ahmet"><datalist id="names"></datalist></label>
+    <label id="fPL">Plural (optional)<input id="fP" lang="de" placeholder="z. B. Hunde"></label>
+    <label id="fNL" hidden>Name<input id="fN" list="names"><datalist id="names"></datalist></label>
+    <p class="note" id="fWho" style="margin:0"></p>
     <p class="msg" id="fMsg" aria-live="polite"></p>
     <div class="fbtns"><button type="button" id="fClose">Schließen</button><button type="submit" class="save">Speichern</button></div>
   </form>
 </div>
 </div>
+<div class="modal dup" id="dup" hidden role="alertdialog" aria-labelledby="dupTitle"><div class="sheet"><h2 id="dupTitle">Schon da!</h2><p id="dupText" style="margin:0"></p><div class="fbtns"><button type="button" class="save" id="dupOk">OK</button></div></div></div>
+<div class="modal" id="who" hidden role="dialog" aria-labelledby="whoT"><form class="sheet" id="whoF" autocomplete="off">
+  <h2 id="whoT">Wie heißt du?</h2>
+  <label>Name<input id="whoN" required maxlength="20" placeholder="z. B. Ahmet"></label>
+  <p class="msg" id="whoMsg" style="color:var(--die)"></p>
+  <div class="fbtns"><button type="submit" class="save">Los geht's</button></div>
+</form></div>
+<div class="modal" id="acct" hidden role="dialog" aria-labelledby="acctT"><div class="sheet">
+  <h2 id="acctT"></h2>
+  <p id="acctSt" style="margin:0"></p>
+  <form id="renF" autocomplete="off" style="display:flex;gap:8px;align-items:end"><label style="flex:1">Name ändern<input id="renN" maxlength="20" placeholder="z. B. Ahmet"></label><button type="submit">Ändern</button></form>
+  <div id="admBox" hidden><h3 style="margin:6px 0">Anfragen</h3><ul class="plist" id="rlist"></ul><h3 style="margin:6px 0">Spieler</h3><ul class="plist" id="plist"></ul></div>
+  <form id="pinF" autocomplete="off" hidden><label><span id="pinL">Admin-Passwort</span><input id="pin" type="password" autocomplete="current-password"></label><p class="msg" id="pinMsg" style="color:var(--die)"></p><button type="submit">OK</button></form>
+  <div class="fbtns"><button type="button" id="admOpen" class="linkish">Admin</button><button type="button" class="save" id="acctClose">Schließen</button></div>
+</div></div>
+<div class="menu" id="menu" role="menu" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 {
 const C=[
+
 {id:'tiere',de:'Tiere',tr:'Hayvanlar',en:'Animals',d:`A1|der|Hund|Hunde|köpek|dog
 A1|die|Katze|Katzen|kedi|cat
 A1|der|Vogel|Vögel|kuş|bird
@@ -211,7 +277,21 @@ B1|die|Biene|Bienen|arı|bee
 B1|der|Schmetterling|Schmetterlinge|kelebek|butterfly
 B1|die|Spinne|Spinnen|örümcek|spider
 B2|das|Haustier|Haustiere|evcil hayvan|pet
-B2|der|Käfig|Käfige|kafes|cage`},
+B2|der|Käfig|Käfige|kafes|cage
+A2|der|Hahn|Hähne|horoz|rooster
+A2|das|Kaninchen|Kaninchen|tavşan (evcil)|rabbit
+B1|der|Igel|Igel|kirpi|hedgehog
+B1|die|Eule|Eulen|baykuş|owl
+B1|die|Schildkröte|Schildkröten|kaplumbağa|tortoise, turtle
+A2|das|Rind|Rinder|sığır|cow, cattle
+A1|das|Tier|Tiere|hayvan|animal
+A2|der|Tierpark|Tierparks|hayvanat bahçesi|zoo
+A2|das|Insekt|Insekten|böcek|insect
+A2|die|Mücke|Mücken|sivrisinek|mosquito
+A2|die|Fliege|Fliegen|sinek|fly
+A2|die|Giraffe|Giraffen|zürafa|giraffe
+A2|das|Krokodil|Krokodile|timsah|crocodile
+A2|der|Pinguin|Pinguine|penguen|penguin`},
 {id:'gemuese',de:'Gemüse',tr:'Sebzeler',en:'Vegetables',d:`A1|die|Kartoffel|Kartoffeln|patates|potato
 A1|die|Tomate|Tomaten|domates|tomato
 A1|die|Zwiebel|Zwiebeln|soğan|onion
@@ -252,7 +332,8 @@ B1|die|Himbeere|Himbeeren|ahududu|raspberry
 B1|die|Melone|Melonen|kavun|melon
 B2|der|Granatapfel|Granatäpfel|nar|pomegranate
 B2|die|Nuss|Nüsse|ceviz, kuruyemiş|nut
-B2|die|Mandarine|Mandarinen|mandalina|mandarin`},
+B2|die|Mandarine|Mandarinen|mandalina|mandarin
+A2|die|Frucht|Früchte|meyve|fruit`},
 {id:'essen',de:'Essen',tr:'Yiyecekler',en:'Food',d:`A1|das|Brot|Brote|ekmek|bread
 A1|das|Brötchen|Brötchen|küçük ekmek|bread roll
 A1|der|Käse|Käse|peynir|cheese
@@ -280,7 +361,33 @@ B1|der|Nachtisch|Nachtische|tatlı|dessert
 B1|die|Mahlzeit|Mahlzeiten|öğün|meal
 B1|das|Gewürz|Gewürze|baharat|spice
 B2|die|Zutat|Zutaten|malzeme|ingredient
-B2|die|Ernährung|–|beslenme|nutrition, diet`},
+B2|die|Ernährung|–|beslenme|nutrition, diet
+A2|der|Appetit|–|iştah|appetite
+A2|der|Braten|Braten|kızartma (et)|roast
+A1|das|Essen|Essen|yemek|food; meal
+A2|der|Essig|–|sirke|vinegar
+A2|das|Fett|Fette|yağ|fat
+A2|das|Gebäck|–|kurabiye, hamur işi|pastries, biscuits
+A2|das|Gemüse|–|sebze|vegetables
+A1|der|Hunger|–|açlık|hunger
+A2|die|Lebensmittel|Pl|gıda maddeleri|food(stuffs)
+A2|die|Margarine|–|margarin|margarine
+A2|das|Menü|Menüs|menü|set meal; menu
+A2|die|Nachspeise|Nachspeisen|tatlı|dessert
+B1|das|Nahrungsmittel|Nahrungsmittel|gıda|food
+A1|die|Pizza|Pizzas|pizza|pizza
+A2|die|Pommes frites|Pl|patates kızartması|chips, French fries
+A2|die|Portion|Portionen|porsiyon|portion
+A2|der|Schinken|Schinken|jambon|ham
+A2|das|Schnitzel|Schnitzel|şnitzel|schnitzel
+A1|die|Schokolade|Schokoladen|çikolata|chocolate
+A2|die|Speisekarte|Speisekarten|menü|menu
+A2|die|Torte|Torten|yaş pasta|gateau, cake
+B1|die|Zutaten|Pl|malzemeler|ingredients
+A1|das|Eis|–|buz; dondurma|ice; ice cream
+A2|das|Müsli|Müslis|müsli|muesli
+A2|die|Soße|Soßen|sos|sauce
+A2|die|Speise|Speisen|yemek|dish, food`},
 {id:'getraenke',de:'Getränke',tr:'İçecekler',en:'Drinks',d:`A1|das|Wasser|–|su|water
 A1|der|Kaffee|Kaffees|kahve|coffee
 A1|der|Tee|Tees|çay|tea
@@ -333,7 +440,28 @@ B1|die|Schwiegermutter|Schwiegermütter|kayınvalide|mother-in-law
 B1|der|Verwandte|Verwandten|akraba (erkek)|relative (male)
 B2|die|Schwägerin|Schwägerinnen|görümce, baldız, yenge|sister-in-law
 B2|der|Schwager|Schwager|kayınbirader, enişte|brother-in-law
-B2|die|Generation|Generationen|kuşak, nesil|generation`},
+B2|die|Generation|Generationen|kuşak, nesil|generation
+B1|der|Angehörige|Angehörigen|yakın akraba|relative
+A2|die|Dame|Damen|hanımefendi, bayan|lady
+A2|die|Ehe|Ehen|evlilik|marriage
+A2|die|Ehefrau|Ehefrauen|eş (kadın)|wife
+A2|das|Ehepaar|Ehepaare|evli çift|married couple
+A2|der|Erwachsene|Erwachsenen|yetişkin|adult
+A2|die|Geburt|Geburten|doğum|birth
+A1|der|Herr|Herren|bay, beyefendi|gentleman, Mr
+A2|die|Jugend|–|gençlik|youth
+A2|der|Jugendliche|Jugendlichen|genç|young person
+A2|die|Kindheit|–|çocukluk|childhood
+A1|die|Leute|Pl|insanlar|people
+A1|das|Mädchen|Mädchen|kız|girl
+A1|der|Mensch|Menschen|insan|human being
+B1|der|Nachwuchs|–|yeni nesil; çocuk|offspring; young talent
+A1|der|Name|Namen|isim|name
+A1|der|Familienname|Familiennamen|soyadı|surname
+A1|der|Vorname|Vornamen|ad|first name
+B1|die|Scheidung|Scheidungen|boşanma|divorce
+A2|die|Senioren|Pl|yaşlılar|senior citizens
+B1|die|Trennung|Trennungen|ayrılık|separation`},
 {id:'zuhause',de:'Zuhause',tr:'Ev',en:'Home',d:`A1|das|Haus|Häuser|ev|house
 A1|die|Wohnung|Wohnungen|daire|flat, apartment
 A1|das|Zimmer|Zimmer|oda|room
@@ -366,7 +494,77 @@ B1|das|Regal|Regale|raf|shelf
 B1|der|Müll|–|çöp|rubbish, garbage
 B2|die|Nebenkosten|Pl|yan giderler (aidat vb.)|additional costs, utilities
 B2|die|Einrichtung|Einrichtungen|mobilya, döşeme; kurum|furnishings; institution
-B2|der|Umzug|Umzüge|taşınma|move (house)`},
+B2|der|Umzug|Umzüge|taşınma|move (house)
+A2|die|Badewanne|Badewannen|küvet|bathtub
+A2|die|Zahnbürste|Zahnbürsten|diş fırçası|toothbrush
+A2|die|Couch|Couchs|kanepe|couch
+A2|das|Dach|Dächer|çatı|roof
+A2|die|Decke|Decken|battaniye; tavan|blanket; ceiling
+A1|die|Dusche|Duschen|duş|shower
+A2|die|Garage|Garagen|garaj|garage
+A2|der|Hammer|Hämmer|çekiç|hammer
+A2|der|Haushalt|Haushalte|hane; ev işleri|household; housework
+A2|der|Hausmeister|Hausmeister|kapıcı|caretaker
+A2|die|Kerze|Kerzen|mum|candle
+A2|das|Kissen|Kissen|yastık|pillow, cushion
+A2|die|Klimaanlage|Klimaanlagen|klima|air conditioning
+A2|die|Klingel|Klingeln|zil|bell
+A2|die|Mauer|Mauern|duvar|wall
+A2|der|Mieter|Mieter|kiracı|tenant
+A2|das|Möbel|Möbel|mobilya|piece of furniture
+A2|die|Mülltonne|Mülltonnen|çöp bidonu|wheelie bin
+A2|der|Nagel|Nägel|çivi; tırnak|nail
+A2|der|Rasen|Rasen|çim|lawn
+A2|die|Schere|Scheren|makas|scissors
+A2|die|Seife|Seifen|sabun|soap
+A2|die|Steckdose|Steckdosen|priz|socket
+B1|der|Stecker|Stecker|fiş|plug
+A2|das|Stockwerk|Stockwerke|kat|floor, storey
+A2|das|Taschentuch|Taschentücher|mendil|handkerchief
+A2|die|Terrasse|Terrassen|teras|terrace
+A2|das|Treppenhaus|Treppenhäuser|merdiven boşluğu|stairwell
+A2|die|Vase|Vasen|vazo|vase
+B1|die|Vermietung|Vermietungen|kiralama|letting, rental
+A2|die|Wand|Wände|duvar|wall
+A2|die|Wäsche|–|çamaşır|laundry
+A2|das|Waschmittel|Waschmittel|deterjan|detergent
+A2|der|Wecker|Wecker|çalar saat|alarm clock
+A2|das|Werkzeug|Werkzeuge|alet|tool
+B1|die|Zange|Zangen|pense|pliers
+A2|das|Zuhause|–|ev, yuva|home
+A2|das|Erdgeschoss|Erdgeschosse|zemin kat|ground floor
+A1|die|Hausfrau|Hausfrauen|ev hanımı|housewife
+A2|der|Hausmann|Hausmänner|ev erkeği|househusband
+A2|die|Zahnpasta|Zahnpasten|diş macunu|toothpaste`},
+{id:'kueche',de:'Küche',tr:'Mutfak',en:'Kitchen',d:`A1|der|Teller|Teller|tabak|plate
+A1|der|Löffel|Löffel|kaşık|spoon
+A1|die|Gabel|Gabeln|çatal|fork
+A1|das|Messer|Messer|bıçak|knife
+A2|der|Topf|Töpfe|tencere|pot
+A2|die|Pfanne|Pfannen|tava|pan
+A2|der|Ofen|Öfen|fırın|oven
+A2|die|Schüssel|Schüsseln|kase|bowl
+A2|die|Serviette|Servietten|peçete|napkin
+B1|die|Spülmaschine|Spülmaschinen|bulaşık makinesi|dishwasher
+B1|der|Wasserkocher|Wasserkocher|su ısıtıcısı|kettle
+A2|das|Geschirr|–|tabak çanak|dishes
+A2|der|Grill|Grills|ızgara, mangal|grill, barbecue
+A2|die|Kanne|Kannen|demlik, sürahi|pot, jug`},
+{id:'farben',de:'Farben',tr:'Renkler',en:'Colours',d:`A1|die|Farbe|Farben|renk|colour
+A1|adj|rot|–|kırmızı|red
+A1|adj|blau|–|mavi|blue
+A1|adj|grün|–|yeşil|green
+A1|adj|gelb|–|sarı|yellow
+A1|adj|schwarz|–|siyah|black
+A1|adj|weiß|–|beyaz|white
+A1|adj|grau|–|gri|grey
+A1|adj|braun|–|kahverengi|brown
+A2|adj|rosa|–|pembe|pink
+A2|adj|lila|–|mor|purple
+A2|adj|orange|–|turuncu|orange
+A2|adj|bunt|–|renkli|colourful
+A2|adj|hell|heller|açık (renk)|light, bright
+A2|adj|dunkel|dunkler|koyu|dark`},
 {id:'schule',de:'Schule & Studium',tr:'Okul',en:'School & study',d:`A1|die|Schule|Schulen|okul|school
 A1|der|Lehrer|Lehrer|öğretmen (erkek)|teacher (male)
 A1|die|Lehrerin|Lehrerinnen|öğretmen (kadın)|teacher (female)
@@ -395,7 +593,49 @@ B1|die|Kenntnis|Kenntnisse|bilgi|knowledge
 B2|die|Vorlesung|Vorlesungen|ders (üniversitede)|lecture
 B2|die|Abschlussarbeit|Abschlussarbeiten|bitirme tezi|thesis
 B2|das|Stipendium|Stipendien|burs|scholarship
-B2|die|Forschung|Forschungen|araştırma|research`},
+B2|die|Forschung|Forschungen|araştırma|research
+B1|das|Alphabet|Alphabete|alfabe|alphabet
+B1|die|Aussprache|–|telaffuz|pronunciation
+A2|die|Biologie|–|biyoloji|biology
+A2|der|Bleistift|Bleistifte|kurşun kalem|pencil
+A2|der|Buchstabe|Buchstaben|harf|letter (of alphabet)
+B1|der|Dialekt|Dialekte|lehçe, şive|dialect
+B1|das|Diplom|Diplome|diploma|diploma
+B1|der|Intensivkurs|Intensivkurse|yoğun kurs|intensive course
+B1|das|Kapitel|Kapitel|bölüm|chapter
+A1|der|Kindergarten|Kindergärten|anaokulu|kindergarten
+B1|die|Klassenarbeit|Klassenarbeiten|sınıf sınavı|class test
+A2|der|Kugelschreiber|Kugelschreiber|tükenmez kalem|ballpoint pen
+A1|der|Kuli|Kulis|tükenmez kalem|biro
+B1|der|Kursleiter|Kursleiter|kurs öğretmeni|course instructor
+B1|der|Lerner|Lerner|öğrenen|learner
+A2|das|Lexikon|Lexika|ansiklopedi|encyclopedia
+A2|die|Mensa|Mensen|üniversite yemekhanesi|university canteen
+B1|die|Nachhilfe|–|özel ders|tutoring
+B1|der|Professor|Professoren|profesör|professor
+B1|das|Referat|Referate|sunum, ödev|presentation, paper
+A2|der|Satz|Sätze|cümle|sentence
+A2|das|Semester|Semester|dönem, sömestr|semester
+B1|das|Seminar|Seminare|seminer|seminar
+A2|die|Fremdsprache|Fremdsprachen|yabancı dil|foreign language
+A2|die|Muttersprache|Muttersprachen|ana dil|mother tongue
+B1|die|Zweitsprache|Zweitsprachen|ikinci dil|second language
+B1|der|Studierende|Studierenden|öğrenci (üniversite)|student
+A2|der|Test|Tests|test|test
+A1|der|Text|Texte|metin|text
+A2|das|Thema|Themen|konu|topic
+A2|die|Übung|Übungen|alıştırma|exercise
+A2|der|Unterricht|–|ders|lessons
+B1|das|Zertifikat|Zertifikate|sertifika|certificate
+A2|die|Mathematik|–|matematik|mathematics
+A2|die|Physik|–|fizik|physics
+A2|die|Chemie|–|kimya|chemistry
+A2|die|Geografie|–|coğrafya|geography
+B1|die|Philosophie|–|felsefe|philosophy
+A2|das|Gymnasium|Gymnasien|lise (akademik)|grammar school
+A2|die|Grundschule|Grundschulen|ilkokul|primary school
+A2|die|Hochschule|Hochschulen|yüksekokul, üniversite|university, college
+B1|die|Volkshochschule|Volkshochschulen|halk eğitim merkezi|adult education centre`},
 {id:'arbeit',de:'Arbeit & Beruf',tr:'İş ve meslek',en:'Work & jobs',d:`A1|die|Arbeit|Arbeiten|iş|work
 A1|der|Arzt|Ärzte|doktor (erkek)|doctor (male)
 A1|die|Ärztin|Ärztinnen|doktor (kadın)|doctor (female)
@@ -426,7 +666,76 @@ B2|die|Kündigung|Kündigungen|fesih; işten çıkarılma|notice, termination
 B2|die|Verhandlung|Verhandlungen|müzakere|negotiation
 B2|die|Anforderung|Anforderungen|gereksinim|requirement
 B2|die|Rente|Renten|emekli maaşı|pension
-B2|der|Umsatz|Umsätze|ciro|turnover, sales`},
+B2|der|Umsatz|Umsätze|ciro|turnover, sales
+A2|der|Ingenieur|Ingenieure|mühendis|engineer
+A2|der|Kellner|Kellner|garson|waiter
+A2|der|Friseur|Friseure|kuaför, berber|hairdresser
+A2|der|Fahrer|Fahrer|şoför|driver
+A2|der|Bäcker|Bäcker|fırıncı|baker
+B1|der|Rechtsanwalt|Rechtsanwälte|avukat|lawyer
+B1|der|Handwerker|Handwerker|usta, zanaatkâr|tradesman
+B1|der|Bauer|Bauern|çiftçi|farmer
+B1|der|Mechaniker|Mechaniker|tamirci|mechanic
+B2|der|Unternehmer|Unternehmer|girişimci|entrepreneur
+B1|die|Abteilung|Abteilungen|bölüm, departman|department
+B1|der|Angestellte|Angestellten|çalışan, memur|employee
+B1|der|Anwalt|Anwälte|avukat|lawyer
+A2|der|Arbeiter|Arbeiter|işçi|worker
+B1|die|Arbeitserlaubnis|Arbeitserlaubnisse|çalışma izni|work permit
+B1|die|Arbeitslosigkeit|–|işsizlik|unemployment
+A2|der|Arbeitsplatz|Arbeitsplätze|iş yeri, iş|workplace, job
+B1|die|Arbeitsstelle|Arbeitsstellen|iş yeri, pozisyon|job, position
+A2|der|Architekt|Architekten|mimar|architect
+B1|der|Auftrag|Aufträge|sipariş, görev|order, assignment
+B1|die|Aushilfe|Aushilfen|geçici yardımcı|temporary help
+B1|der|Autor|Autoren|yazar|author
+B1|der|Beamte|Beamten|memur|civil servant
+B1|der|Betrieb|Betriebe|işletme|company, business
+B1|der|Betriebsrat|Betriebsräte|işçi temsilciliği|works council
+A2|der|Briefträger|Briefträger|postacı|postman
+B1|der|Direktor|Direktoren|müdür|director
+B1|der|Experte|Experten|uzman|expert
+A2|die|Fabrik|Fabriken|fabrika|factory
+B1|der|Fachmann|Fachleute|uzman|specialist
+A2|der|Feierabend|Feierabende|mesai bitimi|end of the working day
+B1|die|Fortbildung|Fortbildungen|meslek içi eğitim|further training
+B1|der|Fotograf|Fotografen|fotoğrafçı|photographer
+B1|die|Gewerkschaft|Gewerkschaften|sendika|trade union
+B1|der|Händler|Händler|tüccar, satıcı|dealer
+B1|der|Hersteller|Hersteller|üretici|manufacturer
+B1|der|Journalist|Journalisten|gazeteci|journalist
+B1|die|Karriere|Karrieren|kariyer|career
+B1|die|Konferenz|Konferenzen|konferans|conference
+A2|der|Künstler|Künstler|sanatçı|artist
+A2|die|Lehre|Lehren|çıraklık|apprenticeship
+B1|die|Lehrstelle|Lehrstellen|çıraklık yeri|apprenticeship position
+A2|der|Lehrling|Lehrlinge|çırak|apprentice
+A2|der|Lohn|Löhne|ücret, maaş|wage
+A2|der|Maler|Maler|ressam; boyacı|painter
+B1|der|Meister|Meister|usta; şampiyon|master craftsman; champion
+A2|der|Mitarbeiter|Mitarbeiter|çalışan, iş arkadaşı|employee, colleague
+A2|der|Musiker|Musiker|müzisyen|musician
+A2|das|Praktikum|Praktika|staj|internship
+B1|der|Praktikant|Praktikanten|stajyer|intern
+B1|der|Profi|Profis|profesyonel|pro
+B1|die|Qualifikation|Qualifikationen|nitelik|qualification
+A2|der|Rentner|Rentner|emekli|pensioner
+A2|der|Reporter|Reporter|muhabir|reporter
+B1|der|Richter|Richter|hâkim|judge
+A2|der|Sänger|Sänger|şarkıcı|singer
+A2|der|Schauspieler|Schauspieler|oyuncu|actor
+B1|der|Schriftsteller|Schriftsteller|yazar|writer
+A2|der|Sekretär|Sekretäre|sekreter|secretary
+B1|der|Sozialarbeiter|Sozialarbeiter|sosyal hizmet uzmanı|social worker
+B1|der|Spezialist|Spezialisten|uzman|specialist
+A2|der|Steward|Stewards|kabin görevlisi|flight attendant
+B1|die|Tätigkeit|Tätigkeiten|faaliyet, iş|activity, job
+A2|die|Teilzeit|–|yarı zamanlı|part-time
+B1|die|Überstunde|Überstunden|fazla mesai|overtime
+A2|die|Vollzeit|–|tam zamanlı|full-time
+B1|die|Weiterbildung|Weiterbildungen|ileri eğitim|further education
+A2|die|Werkstatt|Werkstätten|atölye; tamirhane|workshop; garage
+B1|der|Wissenschaftler|Wissenschaftler|bilim insanı|scientist`},
 {id:'verkehr',de:'Fahrzeuge & Verkehr',tr:'Taşıtlar ve trafik',en:'Vehicles & traffic',d:`A1|das|Auto|Autos|araba|car
 A1|der|Bus|Busse|otobüs|bus
 A1|der|Zug|Züge|tren|train
@@ -453,7 +762,46 @@ B1|die|Tankstelle|Tankstellen|benzin istasyonu|petrol station
 B1|der|Stau|Staus|trafik sıkışıklığı|traffic jam
 B2|das|Fahrzeug|Fahrzeuge|taşıt, araç|vehicle
 B2|der|Krankenwagen|Krankenwagen|ambulans|ambulance
-B2|die|Autobahn|Autobahnen|otoyol|motorway`},
+B2|die|Autobahn|Autobahnen|otoyol|motorway
+A2|die|Abfahrt|Abfahrten|hareket, kalkış|departure
+A2|die|Ankunft|Ankünfte|varış|arrival
+A2|die|Ausfahrt|Ausfahrten|çıkış (araç)|exit (for vehicles)
+A1|die|Bahn|Bahnen|tren; demiryolu|railway, train
+A2|das|Benzin|–|benzin|petrol
+A2|die|Bremse|Bremsen|fren|brake
+B1|die|Einbahnstraße|Einbahnstraßen|tek yönlü yol|one-way street
+A2|die|Einfahrt|Einfahrten|giriş (araç)|entrance (for vehicles)
+A2|die|Eisenbahn|Eisenbahnen|demiryolu|railway
+A2|die|Fähre|Fähren|feribot|ferry
+A2|die|Fahrbahn|Fahrbahnen|yol (taşıt yolu)|road, carriageway
+A2|der|Fahrplan|Fahrpläne|tarife, sefer saatleri|timetable
+A2|der|Flug|Flüge|uçuş|flight
+A2|der|Fußgänger|Fußgänger|yaya|pedestrian
+B1|die|Fußgängerzone|Fußgängerzonen|yaya bölgesi|pedestrian zone
+B1|die|Geschwindigkeit|Geschwindigkeiten|hız|speed
+A2|das|Gleis|Gleise|peron, ray|platform, track
+A1|der|Hauptbahnhof|Hauptbahnhöfe|merkez istasyon|central station
+B1|das|Kennzeichen|Kennzeichen|plaka; işaret|number plate; mark
+B1|das|Kraftfahrzeug|Kraftfahrzeuge|motorlu taşıt|motor vehicle
+A2|die|Kreuzung|Kreuzungen|kavşak|crossroads
+A2|die|Kurve|Kurven|viraj; eğri|bend; curve
+B1|die|Landung|Landungen|iniş|landing
+B1|der|Laster|Laster|kamyon|lorry
+A2|die|Panne|Pannen|arıza|breakdown
+A2|der|Passagier|Passagiere|yolcu|passenger
+A2|das|Rad|Räder|tekerlek; bisiklet|wheel; bicycle
+A2|der|Radfahrer|Radfahrer|bisikletçi|cyclist
+A2|der|Reifen|Reifen|lastik|tyre
+B1|der|Speisewagen|Speisewagen|yemekli vagon|dining car
+A2|der|Strafzettel|Strafzettel|trafik cezası|parking ticket
+A2|die|Strecke|Strecken|güzergâh; mesafe|route; distance
+A2|das|Verkehrsmittel|Verkehrsmittel|ulaşım aracı|means of transport
+B1|die|Vorfahrt|–|geçiş önceliği|right of way
+A2|der|Wagen|Wagen|araba; vagon|car; carriage
+A2|das|Verkehrszeichen|Verkehrszeichen|trafik işareti|road sign
+A2|die|S-Bahn|S-Bahnen|banliyö treni|suburban train
+B1|die|Geschwindigkeitsbeschränkung|Geschwindigkeitsbeschränkungen|hız sınırı|speed limit
+A2|die|Rückfahrt|Rückfahrten|dönüş yolculuğu|return journey`},
 {id:'koerper',de:'Körper & Gesundheit',tr:'Vücut ve sağlık',en:'Body & health',d:`A1|der|Kopf|Köpfe|baş, kafa|head
 A1|die|Hand|Hände|el|hand
 A1|das|Auge|Augen|göz|eye
@@ -482,7 +830,48 @@ B1|die|Verletzung|Verletzungen|yaralanma|injury
 B1|die|Versicherung|Versicherungen|sigorta|insurance
 B2|die|Untersuchung|Untersuchungen|muayene; inceleme|examination; investigation
 B2|die|Behandlung|Behandlungen|tedavi|treatment
-B2|die|Haut|Häute|cilt, deri|skin`},
+B2|die|Haut|Häute|cilt, deri|skin
+A2|der|Atem|–|nefes|breath
+A2|der|Bart|Bärte|sakal|beard
+A2|das|Blut|–|kan|blood
+A2|die|Brust|Brüste|göğüs|chest, breast
+A2|die|Creme|Cremes|krem|cream
+A2|die|Diät|Diäten|diyet, rejim|diet
+A2|die|Gesundheit|–|sağlık|health
+A2|die|Grippe|–|grip|flu
+A2|der|Husten|–|öksürük|cough
+B1|die|Infektion|Infektionen|enfeksiyon|infection
+B1|die|Klinik|Kliniken|klinik|clinic
+A2|das|Knie|Knie|diz|knee
+A2|der|Knochen|Knochen|kemik|bone
+A2|der|Körper|Körper|vücut|body
+B1|der|Kranke|Kranken|hasta|sick person
+A2|die|Krankenkasse|Krankenkassen|sağlık sigortası|health insurance fund
+B1|der|Krankenpfleger|Krankenpfleger|hemşire (erkek)|male nurse
+A2|die|Krankenschwester|Krankenschwestern|hemşire|nurse
+A2|die|Lippe|Lippen|dudak|lip
+A2|der|Magen|Mägen|mide|stomach
+A2|die|Medizin|–|tıp; ilaç|medicine
+A2|der|Muskel|Muskeln|kas|muscle
+B1|der|Nerv|Nerven|sinir|nerve
+A2|der|Notfall|Notfälle|acil durum|emergency
+A2|die|Operation|Operationen|ameliyat|operation
+A2|der|Patient|Patienten|hasta|patient
+A2|das|Pflaster|Pflaster|yara bandı; kaldırım|plaster; pavement
+A2|der|Pfleger|Pfleger|bakıcı, hemşire|carer, nurse
+A2|die|Praxis|Praxen|muayenehane; uygulama|practice (doctor's); practice
+A2|die|Salbe|Salben|merhem|ointment
+A2|das|Schmerzmittel|Schmerzmittel|ağrı kesici|painkiller
+A2|der|Schnupfen|–|nezle|cold (runny nose)
+A2|die|Schulter|Schultern|omuz|shoulder
+B1|die|Schwangerschaft|Schwangerschaften|hamilelik|pregnancy
+A2|die|Spritze|Spritzen|iğne, enjeksiyon|injection
+A2|die|Tablette|Tabletten|tablet, hap|tablet
+B1|die|Therapie|Therapien|terapi|therapy
+B1|die|Versichertenkarte|Versichertenkarten|sigorta kartı|health insurance card
+A2|das|Vitamin|Vitamine|vitamin|vitamin
+A2|die|Wunde|Wunden|yara|wound
+B1|die|Notaufnahme|Notaufnahmen|acil servis|emergency department`},
 {id:'kleidung',de:'Kleidung',tr:'Giysiler',en:'Clothes',d:`A1|das|Kleid|Kleider|elbise|dress
 A1|die|Hose|Hosen|pantolon|trousers
 A1|der|Schuh|Schuhe|ayakkabı|shoe
@@ -506,7 +895,23 @@ B1|der|Stiefel|Stiefel|bot, çizme|boot
 B1|die|Brille|Brillen|gözlük|glasses
 B2|der|Stoff|Stoffe|kumaş|fabric
 B2|die|Mode|Moden|moda|fashion
-B2|der|Schmuck|–|takı, mücevher|jewellery`},
+B2|der|Schmuck|–|takı, mücevher|jewellery
+A2|die|Bluse|Blusen|bluz|blouse
+A2|die|Frisur|Frisuren|saç modeli|hairstyle
+A2|die|Garderobe|Garderoben|vestiyer|cloakroom
+A2|die|Jeans|Pl|kot pantolon|jeans
+A2|die|Kette|Ketten|zincir; kolye|chain; necklace
+A1|die|Kleidung|–|giyim|clothing
+A2|der|Knopf|Knöpfe|düğme|button
+A2|das|Kostüm|Kostüme|kostüm; döpiyes|costume; suit
+A2|das|Leder|Leder|deri|leather
+A2|der|Ring|Ringe|yüzük; halka|ring
+A2|der|Rucksack|Rucksäcke|sırt çantası|rucksack
+A2|der|Strumpf|Strümpfe|çorap|stocking
+A2|die|Uniform|Uniformen|üniforma|uniform
+A2|die|Wolle|–|yün|wool
+A2|das|Portemonnaie|Portemonnaies|cüzdan|purse, wallet
+A2|der|Schirm|Schirme|şemsiye|umbrella`},
 {id:'stadt',de:'Stadt & Orte',tr:'Şehir ve yerler',en:'City & places',d:`A1|die|Stadt|Städte|şehir|city, town
 A1|die|Straße|Straßen|cadde, sokak|street
 A1|das|Land|Länder|ülke|country
@@ -533,7 +938,865 @@ B1|die|Ecke|Ecken|köşe|corner
 B1|die|Unterkunft|Unterkünfte|konaklama yeri|accommodation
 B2|die|Umgebung|Umgebungen|çevre, etraf|surroundings
 B2|die|Innenstadt|Innenstädte|şehir merkezi|city centre
-B2|der|Vorort|Vororte|banliyö|suburb`},
+B2|der|Vorort|Vororte|banliyö|suburb
+A1|die|Adresse|Adressen|adres|address
+B1|das|Amt|Ämter|resmi daire, makam|office, authority
+A2|die|Bäckerei|Bäckereien|fırın (dükkân)|bakery
+A2|die|Bar|Bars|bar|bar
+B1|der|Bewohner|Bewohner|sakin, oturan|resident
+B1|die|Botschaft|Botschaften|büyükelçilik; mesaj|embassy; message
+A2|die|Buchhandlung|Buchhandlungen|kitapçı|bookshop
+A2|die|Burg|Burgen|kale|castle
+A2|die|Cafeteria|Cafeterias|kafeterya|cafeteria
+B1|das|Denkmal|Denkmäler|anıt|monument
+A2|die|Diskothek|Diskotheken|diskotek|disco
+A2|das|Dorf|Dörfer|köy|village
+A2|die|Drogerie|Drogerien|kozmetik/temizlik mağazası|drugstore
+A2|der|Einwohner|Einwohner|sakin, nüfus|inhabitant
+A2|das|Fundbüro|Fundbüros|kayıp eşya bürosu|lost property office
+A2|die|Galerie|Galerien|galeri|gallery
+A2|die|Gaststätte|Gaststätten|lokanta|restaurant, inn
+B1|das|Gefängnis|Gefängnisse|hapishane|prison
+B1|die|Gegend|Gegenden|bölge, yöre|area, region
+A2|der|Hafen|Häfen|liman|port, harbour
+A2|das|Hallenbad|Hallenbäder|kapalı havuz|indoor pool
+A2|die|Kantine|Kantinen|kantin|canteen
+A2|der|Kiosk|Kioske|büfe|kiosk
+A2|die|Kneipe|Kneipen|birahane|pub
+B1|das|Konsulat|Konsulate|konsolosluk|consulate
+A2|das|Lokal|Lokale|lokal, restoran|pub, restaurant
+B1|die|Metropole|Metropolen|metropol|metropolis
+A2|die|Oper|Opern|opera|opera
+A1|der|Ort|Orte|yer|place
+A1|der|Wohnort|Wohnorte|ikamet yeri|place of residence
+A1|die|Postleitzahl|Postleitzahlen|posta kodu|postcode
+A2|die|Reinigung|Reinigungen|kuru temizleme; temizlik|dry cleaner's; cleaning
+A2|das|Reisebüro|Reisebüros|seyahat acentesi|travel agency
+A2|das|Schloss|Schlösser|şato; kilit|castle; lock
+A2|das|Schwimmbad|Schwimmbäder|yüzme havuzu|swimming pool
+A2|der|Spielplatz|Spielplätze|oyun parkı|playground
+A2|das|Stadion|Stadien|stadyum|stadium
+A2|der|Stadtplan|Stadtpläne|şehir haritası|city map
+A2|das|Theater|Theater|tiyatro|theatre
+A2|der|Turm|Türme|kule|tower
+A2|das|Zentrum|Zentren|merkez|centre
+A1|der|Zoo|Zoos|hayvanat bahçesi|zoo
+A2|die|Hauptstadt|Hauptstädte|başkent|capital city`},
+{id:'einkaufen',de:'Einkaufen & Geld',tr:'Alışveriş ve para',en:'Shopping & money',d:`B1|das|Angebot|Angebote|teklif; indirimli ürün|offer
+A2|die|Bankleitzahl|Bankleitzahlen|banka kodu|bank code
+A2|das|Bargeld|–|nakit para|cash
+A2|der|Beleg|Belege|fiş, belge|receipt
+A2|der|Betrag|Beträge|tutar, miktar|amount
+A2|der|Einkauf|Einkäufe|alışveriş|shopping, purchase
+A2|die|Einzahlung|Einzahlungen|para yatırma|deposit
+B1|die|Ermäßigung|Ermäßigungen|indirim|discount
+A2|die|Garantie|Garantien|garanti|warranty
+A2|die|Gebühr|Gebühren|ücret, harç|fee
+A2|der|Geldautomat|Geldautomaten|bankamatik|cash machine
+A1|das|Geschäft|Geschäfte|dükkân; iş|shop; business
+A1|die|Kasse|Kassen|kasa|checkout, till
+A2|der|Katalog|Kataloge|katalog|catalogue
+A2|der|Kauf|Käufe|satın alma|purchase
+A2|der|Käufer|Käufer|alıcı|buyer
+A1|das|Konto|Konten|banka hesabı|bank account
+A2|das|Girokonto|Girokonten|vadesiz hesap|current account
+A2|die|Kosten|Pl|masraflar|costs
+A2|der|Kredit|Kredite|kredi|loan
+A2|die|Kreditkarte|Kreditkarten|kredi kartı|credit card
+A2|der|Kunde|Kunden|müşteri|customer
+A2|der|Laden|Läden|dükkân|shop
+A2|die|Lieferung|Lieferungen|teslimat|delivery
+B1|die|Mahnung|Mahnungen|ihtar, hatırlatma|reminder (payment)
+A2|die|Marke|Marken|marka; pul|brand; stamp
+A2|die|Münze|Münzen|madeni para|coin
+A2|das|Paket|Pakete|paket|parcel
+A1|der|Preis|Preise|fiyat; ödül|price; prize
+A2|das|Produkt|Produkte|ürün|product
+A2|der|Prospekt|Prospekte|broşür|brochure
+A2|die|Quittung|Quittungen|makbuz|receipt
+A2|der|Rabatt|Rabatte|indirim|discount
+A1|die|Rechnung|Rechnungen|fatura; hesap|bill, invoice
+A2|das|Schaufenster|Schaufenster|vitrin|shop window
+A2|die|Schulden|Pl|borçlar|debts
+A2|die|Summe|Summen|toplam|sum
+A2|das|Taschengeld|–|harçlık|pocket money
+A2|das|Trinkgeld|Trinkgelder|bahşiş|tip
+A2|die|Tüte|Tüten|poşet|(shopping) bag
+A2|die|Überweisung|Überweisungen|havale; sevk|bank transfer; referral
+A2|der|Umtausch|Umtäusche|değişim (ürün)|exchange
+A2|die|Ware|Waren|mal, ürün|goods
+A2|die|Zahlung|Zahlungen|ödeme|payment
+A2|die|Zinsen|Pl|faiz|interest (money)
+A2|das|Sonderangebot|Sonderangebote|özel indirim|special offer`},
+{id:'technik',de:'Medien & Technik',tr:'Medya ve teknoloji',en:'Media & technology',d:`A2|der|Absender|Absender|gönderen|sender
+A1|der|Anruf|Anrufe|telefon görüşmesi|phone call
+A2|der|Anrufbeantworter|Anrufbeantworter|telesekreter|answering machine
+B1|die|Ansage|Ansagen|anons, duyuru|announcement
+A2|der|Apparat|Apparate|cihaz, alet|device, appliance
+A2|die|Batterie|Batterien|pil|battery
+A2|der|Bildschirm|Bildschirme|ekran|screen
+A1|der|Brief|Briefe|mektup|letter
+A2|der|Briefkasten|Briefkästen|posta kutusu|letterbox
+A1|die|Briefmarke|Briefmarken|pul|stamp
+A2|die|Datei|Dateien|dosya|file
+A2|die|Daten|Pl|veriler|data
+A2|der|Drucker|Drucker|yazıcı|printer
+B1|die|Durchsage|Durchsagen|anons|announcement
+A2|das|Einschreiben|Einschreiben|taahhütlü mektup|registered letter
+A2|der|Empfänger|Empfänger|alıcı|recipient
+A2|die|Fernbedienung|Fernbedienungen|kumanda|remote control
+A2|das|Fernsehen|–|televizyon (yayın)|television
+A1|der|Fernseher|Fernseher|televizyon (cihaz)|TV set
+A2|die|Festplatte|Festplatten|sabit disk|hard disk
+B1|das|Forum|Foren|forum|forum
+A2|das|Gerät|Geräte|cihaz, alet|device, appliance
+A1|das|Handy|Handys|cep telefonu|mobile phone
+B1|das|Interview|Interviews|röportaj|interview
+A2|das|Kabel|Kabel|kablo|cable
+A2|der|Kanal|Kanäle|kanal|channel, canal
+A2|der|Klick|Klicks|tık|click
+B1|der|Kopierer|Kopierer|fotokopi makinesi|photocopier
+B1|das|Laufwerk|Laufwerke|sürücü (bilgisayar)|drive
+A2|der|Lautsprecher|Lautsprecher|hoparlör|loudspeaker
+B1|das|Magazin|Magazine|dergi|magazine
+A2|die|Maschine|Maschinen|makine|machine
+B1|die|Medien|Pl|medya|media
+B1|die|Mobilbox|Mobilboxen|sesli mesaj kutusu|voicemail
+A2|das|Mobiltelefon|Mobiltelefone|cep telefonu|mobile phone
+A2|der|Monitor|Monitore|monitör|monitor
+A2|der|Motor|Motoren|motor|engine
+A2|das|Netz|Netze|ağ|net, network
+B1|das|Netzwerk|Netzwerke|ağ|network
+A2|das|Plakat|Plakate|afiş|poster
+B1|die|Presse|–|basın|press
+A2|das|Programm|Programme|program|programme
+A1|das|Radio|Radios|radyo|radio
+A2|der|Rechner|Rechner|bilgisayar; hesap makinesi|computer; calculator
+A2|die|Reklame|Reklamen|reklam|advertisement
+B1|die|Reportage|Reportagen|röportaj, belgesel haber|report, feature
+B1|die|Rufnummer|Rufnummern|telefon numarası|phone number
+B1|der|Sender|Sender|kanal, verici|station, channel
+A2|die|Sendung|Sendungen|yayın, program; gönderi|programme; consignment
+A2|der|Strom|Ströme|elektrik; akıntı|electricity; current
+A2|die|Tastatur|Tastaturen|klavye|keyboard
+A2|die|Taste|Tasten|tuş|key, button
+A2|die|Technik|Techniken|teknik|technology; technique
+B1|die|Technologie|Technologien|teknoloji|technology
+A1|das|Telefon|Telefone|telefon|telephone
+A2|das|Video|Videos|video|video
+A2|die|Vorwahl|Vorwahlen|alan kodu|area code
+A2|die|Zeitschrift|Zeitschriften|dergi|magazine`},
+{id:'mix',de:'',tr:'',en:'',hidden:true,d:`B1|die|Abbildung|Abbildungen|resim, şekil|illustration, figure
+A1|-|aber||ama, fakat|but
+A2|der|Abfall|Abfälle|çöp, atık|waste, rubbish
+B1|der|Abfalleimer|Abfalleimer|çöp kovası|rubbish bin
+B1|das|Abonnement|Abonnements|abonelik|subscription
+B1|der|Abschluss|Abschlüsse|bitiriş, diploma|completion, degree
+B1|der|Abschnitt|Abschnitte|bölüm, kısım|section, paragraph
+B1|-|abwärts||aşağı doğru|downwards
+A1|-|Achtung!||Dikkat!|Attention! Watch out!
+A2|die|Ahnung|–|fikir, sezgi|idea, notion
+B1|die|Aktion|Aktionen|eylem; kampanya|action; campaign
+B1|die|Aktivität|Aktivitäten|etkinlik, aktivite|activity
+B1|der|Alarm|Alarme|alarm|alarm
+A1|-|allein||yalnız, tek başına|alone
+B1|-|allerdings||ancak, gerçi|however, though
+B1|der|Alltag|–|gündelik hayat|everyday life
+B1|-|als||-dığında; olarak; -den (daha)|when; as; than
+B1|-|als ob||sanki|as if
+A1|-|also||yani, o halde|so, therefore
+A2|das|Alter|–|yaş; yaşlılık|age; old age
+B1|die|Alternative|Alternativen|alternatif, seçenek|alternative
+B1|der|Anbieter|Anbieter|sağlayıcı, satıcı|provider
+B1|-|andererseits||öte yandan|on the other hand
+B1|die|Änderung|Änderungen|değişiklik|change
+B1|-|anders||farklı, başka türlü|different(ly)
+B1|-|anfangs||başlangıçta|at first
+B1|die|Angabe|Angaben|bilgi, beyan|information, detail
+B1|die|Anlage|Anlagen|tesis; ek (belge)|facility; attachment
+B1|die|Anleitung|Anleitungen|talimat, kılavuz|instructions
+A2|die|Anmeldung|Anmeldungen|kayıt; resepsiyon|registration; reception
+B1|die|Annonce|Annoncen|ilan|advertisement
+B1|die|Anrede|Anreden|hitap|form of address
+B1|der|Anschluss|Anschlüsse|bağlantı; aktarma|connection
+B1|der|Anspruch|Ansprüche|hak, talep|claim, entitlement
+A2|die|Anzeige|Anzeigen|ilan; şikâyet|advertisement; report
+B1|das|Apartment|Apartments|daire, stüdyo|apartment
+B1|die|Art|Arten|tür; tarz|kind, type; way
+A2|der|Artikel|Artikel|makale; artikel|article
+A1|-|auch||de, da, ayrıca|also, too
+A1|-|auf||üzerine, üstünde|on, onto
+B1|die|Aufforderung|Aufforderungen|talep, çağrı|request, demand
+B1|die|Aufnahme|Aufnahmen|kayıt; kabul|recording; admission
+B1|der|Auftritt|Auftritte|sahne performansı|appearance, performance
+B1|-|aufwärts||yukarı doğru|upwards
+A1|-|aus||-den; dışarı|from, out of
+B1|der|Ausdruck|Ausdrücke|ifade; çıktı|expression; printout
+B1|-|auseinander||ayrı, birbirinden|apart
+B1|die|Ausgabe|Ausgaben|harcama; baskı|expense; edition
+A2|der|Ausgang|Ausgänge|çıkış|exit
+A2|die|Auskunft|Auskünfte|bilgi; danışma|information
+B1|die|Ausnahme|Ausnahmen|istisna|exception
+B1|-|ausschließlich||yalnızca|exclusively
+A2|-|außen||dışarıda, dış|outside
+B1|-|außerhalb||dışında|outside (of)
+A2|-|außer||-den başka, hariç|except
+A2|-|außerdem||ayrıca|besides, in addition
+B1|die|Aussicht|Aussichten|manzara; olasılık|view; prospect
+B1|die|Auswahl|–|seçim, çeşit|selection, choice
+A2|der|Automat|Automaten|otomat|vending machine
+A1|-|bald||yakında|soon
+B1|-|bar||nakit|in cash
+B1|der|Bau|Bauten|inşaat; bina|construction; building
+A2|die|Baustelle|Baustellen|şantiye|building site
+B1|der|Bedarf|–|ihtiyaç|need, demand
+B1|die|Bedeutung|Bedeutungen|anlam; önem|meaning; importance
+B1|die|Bedienungsanleitung|Bedienungsanleitungen|kullanım kılavuzu|operating instructions
+B1|die|Begründung|Begründungen|gerekçe|reason, justification
+A1|-|bei||yanında; -de|at, near, with
+B1|-|beinahe||neredeyse|almost
+A1|das|Beispiel|Beispiele|örnek|example
+B1|der|Beitrag|Beiträge|katkı; aidat; yazı|contribution; fee; article
+A2|der|Bekannte|Bekannten|tanıdık|acquaintance
+B1|die|Beratung|Beratungen|danışma|advice, counselling
+B1|der|Bereich|Bereiche|alan, bölge|area, field
+B1|-|bereits||zaten, çoktan|already
+A2|der|Bericht|Berichte|rapor, haber|report
+B1|die|Beschäftigung|Beschäftigungen|meşguliyet; iş|occupation; employment
+B1|der|Bescheid|Bescheide|bildirim, karar|notification
+B1|-|Bescheid sagen||haber vermek|to let someone know
+B1|-|Bescheid geben||haber vermek|to let someone know
+B1|die|Beschreibung|Beschreibungen|tarif, açıklama|description
+A2|-|besonders||özellikle|especially
+B1|die|Besserung|–|iyileşme|improvement, recovery
+B1|die|Bestätigung|Bestätigungen|onay|confirmation
+A2|der|Besuch|Besuche|ziyaret|visit
+B1|der|Betreuer|Betreuer|bakıcı, sorumlu|carer, supervisor
+B1|die|Betreuung|–|bakım, gözetim|care, supervision
+A2|-|bevor||-meden önce|before
+B1|die|Bewegung|Bewegungen|hareket|movement
+A1|das|Bild|Bilder|resim|picture
+A1|-|bis||-e kadar|until
+A2|-|bisher||şimdiye kadar|so far
+A1|-|ein bisschen||biraz|a bit
+A1|die|Bitte|Bitten|rica|request
+A1|-|bitte||lütfen; buyurun|please; you're welcome
+A2|das|Blatt|Blätter|yaprak; kâğıt|leaf; sheet
+B1|der|Blick|Blicke|bakış; manzara|look; view
+A2|-|bloß||sadece|only, just
+A2|der|Boden|Böden|zemin, yer; toprak|floor, ground
+B1|der|Bogen|Bögen|yay; kâğıt (form)|arc; sheet (form)
+B1|die|Breite|Breiten|genişlik|width
+B1|die|Broschüre|Broschüren|broşür|brochure
+B1|das|Buffet|Buffets|büfe, açık büfe|buffet
+B1|die|Bürste|Bürsten|fırça|brush
+B1|die|Chance|Chancen|şans, fırsat|chance
+B1|-|dabei||bu sırada; yanında|at the same time; with it
+B1|-|dafür||bunun için; buna karşılık|for it; in return
+B1|-|dagegen||buna karşı|against it
+B1|-|daher||bu yüzden|therefore
+B1|-|dahin||oraya|there (to that place)
+A2|-|damals||o zamanlar|back then
+A2|-|damit||onunla; -sın diye|with it; so that
+A2|-|danach||ondan sonra|afterwards
+A2|-|daneben||yanında|next to it
+B1|der|Dank|–|teşekkür|thanks
+A1|-|danke||teşekkürler|thank you
+A1|-|dann||sonra, o zaman|then
+B1|die|Darstellung|Darstellungen|gösterim, tasvir|representation
+A2|-|dass||-dığı, ki|that
+B1|der|Gedanke|Gedanken|düşünce|thought
+A2|-|denn||çünkü|because
+A2|-|deshalb||bu yüzden|therefore
+A2|-|deswegen||bu nedenle|for that reason
+B1|das|Detail|Details|ayrıntı|detail
+B1|der|Dialog|Dialoge|diyalog|dialogue
+B1|der|Dienst|Dienste|hizmet, görev|service, duty
+A2|-|diesmal||bu sefer|this time
+A2|das|Ding|Dinge|şey|thing
+B1|die|Diskussion|Diskussionen|tartışma|discussion
+B1|die|Distanz|Distanzen|mesafe|distance
+A2|-|doch||yine de; hayır, -dır (itiraz)|but; yes (contradicting)
+B1|der|Doktor|Doktoren|doktor|doctor
+B1|das|Dokument|Dokumente|belge|document
+A1|-|dort||orada|there
+A2|-|dorthin||oraya|(to) there
+A2|-|draußen||dışarıda|outside
+B1|der|Dreck|–|kir, pislik|dirt
+B1|die|Droge|Drogen|uyuşturucu|drug
+A2|-|drüben||karşıda|over there
+B1|der|Druck|–|baskı; basınç|pressure; print
+A1|-|durch||içinden; sayesinde|through
+B1|-|durcheinander||karmakarışık|in a mess
+B1|der|Durchschnitt|Durchschnitte|ortalama|average
+A2|-|eben||az önce; işte|just; simply
+B1|-|ebenfalls||aynı şekilde|likewise
+B1|-|ebenso||aynı şekilde|just as
+A1|-|egal||fark etmez|doesn't matter
+B1|-|eher||daha çok; daha erken|rather; sooner
+A2|-|eigentlich||aslında|actually
+B1|die|Eile|–|acele|hurry
+B1|-|einerseits||bir yandan|on the one hand
+B1|der|Einfall|Einfälle|fikir, aklına gelen|idea
+B1|die|Einführung|Einführungen|giriş, tanıtım|introduction
+A2|der|Eingang|Eingänge|giriş|entrance
+A2|-|einmal||bir kez|once
+B1|die|Einnahme|Einnahmen|gelir; alma (ilaç)|income; taking
+B1|-|einschließlich||dahil|including
+A2|der|Eintritt|–|giriş; giriş ücreti|entry; admission
+B1|die|Einzelheit|Einzelheiten|ayrıntı|detail
+B1|der|Empfang|Empfänge|resepsiyon; karşılama|reception
+B1|die|Empfehlung|Empfehlungen|tavsiye|recommendation
+A2|-|endlich||nihayet|finally
+B1|die|Entfernung|Entfernungen|mesafe|distance
+A2|-|entlang||boyunca|along
+B1|die|Entlassung|Entlassungen|işten çıkarma; taburcu|dismissal; discharge
+A2|die|Entschuldigung|Entschuldigungen|özür|apology, excuse
+B1|-|entweder ... oder||ya ... ya da|either ... or
+B1|das|Ereignis|Ereignisse|olay|event
+B1|die|Erfindung|Erfindungen|icat|invention
+B1|die|Erhöhung|Erhöhungen|artış|increase
+B1|die|Erholung|–|dinlenme|rest, recovery
+B1|die|Erklärung|Erklärungen|açıklama|explanation
+A2|die|Erlaubnis|Erlaubnisse|izin|permission
+B1|das|Erlebnis|Erlebnisse|yaşantı, deneyim|experience
+B1|die|Eröffnung|Eröffnungen|açılış|opening
+B1|der|Ersatz|–|yedek, ikame|replacement
+A2|-|erst||ilk önce; ancak|first; only
+B1|die|Erzählung|Erzählungen|hikâye, anlatı|story
+B1|die|Erziehung|–|terbiye, yetiştirme|upbringing
+A2|-|etwa||yaklaşık|about, approximately
+A1|-|etwas||bir şey; biraz|something; a little
+B1|-|eventuell||belki|possibly
+B1|der|Export|Exporte|ihracat|export
+A2|-|extra||ayrıca; özel olarak|extra; specially
+B1|die|Fachleute|Pl|uzmanlar|experts
+B1|die|Fähigkeit|Fähigkeiten|yetenek|ability
+B1|der|Faktor|Faktoren|faktör|factor
+B1|der|Fall|Fälle|durum; dava|case
+A2|-|falls||eğer, -dığı takdirde|in case, if
+A2|-|fast||neredeyse|almost
+A2|der|Fehler|Fehler|hata|mistake
+A2|das|Feuer|Feuer|ateş, yangın|fire
+A2|das|Feuerzeug|Feuerzeuge|çakmak|lighter
+B1|die|Figur|Figuren|figür; vücut hatları|figure
+B1|die|Fläche|Flächen|alan, yüzey|area, surface
+A2|der|Fleck|Flecken|leke|stain, spot
+B1|die|Flucht|Fluchten|kaçış|escape
+B1|die|Flüssigkeit|Flüssigkeiten|sıvı|liquid
+B1|die|Forderung|Forderungen|talep|demand
+B1|die|Förderung|Förderungen|destek, teşvik|support, funding
+B1|die|Form|Formen|biçim, şekil|form, shape
+B1|die|Fortsetzung|Fortsetzungen|devam|continuation
+A2|-|im Freien||açık havada|outdoors
+B1|die|Führung|Führungen|rehberli tur; yönetim|guided tour; leadership
+A1|-|für||için|for
+B1|der|Gang|Gänge|koridor; vites|corridor; gear
+A1|-|ganz||bütün; tamamen|whole; quite
+B1|das|Gas|Gase|gaz|gas
+A1|der|Gast|Gäste|misafir|guest
+B1|das|Gebiet|Gebiete|bölge, alan|area, region
+B1|die|Gebrauchsanweisung|Gebrauchsanweisungen|kullanma talimatı|instructions for use
+A2|die|Gefahr|Gefahren|tehlike|danger
+A2|-|gegen||-e karşı|against
+B1|der|Gegner|Gegner|rakip|opponent
+B1|der|Gegensatz|Gegensätze|zıtlık|contrast, opposite
+B1|der|Gegenstand|Gegenstände|nesne, eşya|object
+B1|das|Gegenteil|Gegenteile|zıt, karşıt|opposite
+A2|-|gegenüber||karşısında|opposite
+B1|das|Geheimnis|Geheimnisse|sır|secret
+A2|-|genauso||aynen öyle|just as
+A2|-|genug||yeterli|enough
+A2|-|gerade||şu anda; düz|just now; straight
+A2|-|geradeaus||dümdüz|straight ahead
+A2|die|Geschichte|Geschichten|tarih; hikâye|history; story
+B1|das|Geschlecht|Geschlechter|cinsiyet|sex, gender
+A2|der|Geschmack|Geschmäcker|tat; zevk|taste
+A2|das|Gespräch|Gespräche|konuşma, görüşme|conversation
+A1|-|gestern||dün|yesterday
+A2|das|Gewicht|Gewichte|ağırlık, kilo|weight
+B1|der|Gewinn|Gewinne|kâr; ikramiye|profit; prize
+B1|das|Gewissen|–|vicdan|conscience
+B1|die|Gewohnheit|Gewohnheiten|alışkanlık|habit
+B1|das|Gift|Gifte|zehir|poison
+A1|-|gleich||hemen; aynı|right away; same
+A2|-|gleichfalls||size de|likewise, same to you
+A2|-|gleichzeitig||aynı anda|at the same time
+A2|der|Glückwunsch|Glückwünsche|tebrik|congratulations
+B1|der|Gott|Götter|tanrı|god
+B1|die|Grafik|Grafiken|grafik|graphic, chart
+B1|die|Gratulation|Gratulationen|tebrik|congratulation
+A2|-|gratis||bedava|free of charge
+B1|die|Grenze|Grenzen|sınır|border, limit
+B1|das|Grundstück|Grundstücke|arsa|plot of land
+A1|die|Gruppe|Gruppen|grup|group
+A1|der|Gruß|Grüße|selam|greeting
+A1|-|halb||yarım|half
+A2|-|halbtags||yarım gün|part-time
+A2|die|Hälfte|Hälften|yarı|half
+A2|die|Halle|Hallen|salon|hall
+A1|-|hallo||merhaba|hello
+A2|-|halt||işte (dolgu)|just, simply
+B1|der|Halt|Halte|durak; destek|stop; hold
+B1|der|Handel|–|ticaret|trade
+A2|-|häufig||sık sık|frequent(ly)
+A2|-|heim||eve|home(wards)
+B1|das|Heim|Heime|yurt; yuva|home, hostel
+B1|der|Held|Helden|kahraman|hero
+A1|die|Hilfe|Hilfen|yardım|help
+B1|-|hierher||buraya|(to) here
+A2|-|hinten||arkada|at the back
+B1|-|hinterher||sonradan; arkasından|afterwards; behind
+B1|die|Höhe|Höhen|yükseklik|height
+B1|-|höchstens||en fazla|at most
+A2|der|Hof|Höfe|avlu; çiftlik|courtyard; farm
+A2|-|hoffentlich||umarım|hopefully
+B1|der|Hörer|Hörer|dinleyici; ahize|listener; receiver
+A2|die|Hütte|Hütten|kulübe|hut
+A1|-|immer||her zaman|always
+B1|der|Import|Importe|ithalat|import
+B1|-|indem||-erek|by (doing)
+B1|die|Industrie|Industrien|sanayi|industry
+A1|die|Information|Informationen|bilgi|information
+B1|der|Inhalt|Inhalte|içerik|content
+B1|-|inklusive||dahil|including
+A2|-|innen||içeride|inside
+B1|-|innerhalb||içinde|within
+B1|das|Inserat|Inserate|ilan|advertisement
+B1|-|insgesamt||toplam|in total
+B1|das|Institut|Institute|enstitü|institute
+B1|die|Intelligenz|–|zekâ|intelligence
+A2|das|Interesse|Interessen|ilgi|interest
+B1|-|inzwischen||bu arada|meanwhile
+A2|-|irgendwann||bir ara|sometime
+A2|-|jederzeit||her zaman|at any time
+A2|-|jedes Mal||her seferinde|every time
+B1|-|jedoch||ancak|however
+A2|-|jemals||hiç, bir zaman|ever
+A2|-|jemand||birisi|somebody
+A1|-|jetzt||şimdi|now
+B1|-|jeweils||her biri, her defasında|each, each time
+B1|die|Kabine|Kabinen|kabin|cabin, booth
+B1|der|Kampf|Kämpfe|mücadele|fight
+B1|der|Kandidat|Kandidaten|aday|candidate
+A1|die|Karte|Karten|kart; harita; bilet|card; map; ticket
+B1|die|Chipkarte|Chipkarten|çipli kart|chip card
+B1|die|Kassette|Kassetten|kaset|cassette
+B1|die|Katastrophe|Katastrophen|felaket|disaster
+A2|-|kaum||neredeyse hiç|hardly
+B1|die|Kenntnisse|Pl|bilgiler|knowledge
+B1|die|Kommunikation|–|iletişim|communication
+B1|der|Konflikt|Konflikte|çatışma|conflict
+B1|der|König|Könige|kral|king
+B1|die|Konkurrenz|–|rekabet; rakipler|competition
+B1|der|Konsum|–|tüketim|consumption
+A2|der|Kontakt|Kontakte|bağlantı, iletişim|contact
+B1|die|Kontrolle|Kontrollen|kontrol|check, control
+A2|die|Kopie|Kopien|kopya|copy
+B1|die|Kraft|Kräfte|güç|strength, power
+B1|das|Kraftwerk|Kraftwerke|enerji santrali|power station
+A2|der|Kreis|Kreise|daire; ilçe|circle; district
+A2|das|Kreuz|Kreuze|haç; çarpı|cross
+B1|die|Krise|Krisen|kriz|crisis
+B1|die|Kritik|Kritiken|eleştiri|criticism
+B1|der|Kunststoff|Kunststoffe|plastik|plastic
+B1|-|kürzlich||geçenlerde|recently
+B1|die|Lage|Lagen|konum; durum|location; situation
+A2|das|Lager|Lager|depo; kamp|warehouse; camp
+B1|die|Länge|Längen|uzunluk|length
+B1|-|längst||çoktan|long ago
+A2|der|Lärm|–|gürültü|noise
+A1|das|Leben|Leben|hayat|life
+A2|-|leider||maalesef|unfortunately
+B1|die|Leistung|Leistungen|performans, başarı|performance, achievement
+A2|der|Leiter|Leiter|yönetici, müdür|manager, head
+B1|die|Leitung|Leitungen|yönetim; hat, boru|management; line, pipe
+A2|die|Leiter|Leitern|merdiven (seyyar)|ladder
+B1|der|Leser|Leser|okuyucu|reader
+A1|das|Licht|Lichter|ışık|light
+B1|die|Linie|Linien|çizgi; hat|line; route
+A1|-|links||solda|on the left
+A2|die|Liste|Listen|liste|list
+B1|die|Literatur|–|edebiyat|literature
+A2|das|Loch|Löcher|delik|hole
+B1|die|Lüge|Lügen|yalan|lie
+A1|-|mal||-ce bir (rica); kere|just; times
+A2|das|Mal|Male|kez|time (occasion)
+A1|-|man||insan (genel özne)|one, you (impersonal)
+A1|-|manchmal||bazen|sometimes
+B1|der|Mangel|Mängel|eksiklik; kusur|lack; defect
+A2|die|Mappe|Mappen|dosya, klasör|folder
+B1|das|Material|Materialien|malzeme|material
+A1|-|mehr||daha fazla|more
+B1|-|mehrere||birkaç|several
+B1|-|meinetwegen||bana göre olur|as far as I'm concerned
+A2|-|meist||çoğunlukla|mostly
+B1|die|Meldung|Meldungen|bildiri, haber|report, notification
+A2|die|Menge|Mengen|miktar; kalabalık|amount; crowd
+B1|die|Messe|Messen|fuar; ayin|trade fair; mass
+B1|die|Methode|Methoden|yöntem|method
+A2|-|mindestens||en az|at least
+A1|-|mit||ile|with
+B1|-|miteinander||birbiriyle|with each other
+A2|das|Mitglied|Mitglieder|üye|member
+A1|die|Mitte|Mitten|orta|middle
+B1|das|Mittel|Mittel|araç; ilaç|means; remedy
+A2|-|mitten||ortasında|in the middle
+B1|-|mittlerweile||bu arada, artık|meanwhile, by now
+B1|die|Mobilität|–|hareketlilik|mobility
+B1|das|Modell|Modelle|model|model
+B1|-|möglichst||mümkün olduğunca|as ... as possible
+B1|die|Mühe|Mühen|zahmet|effort, trouble
+B1|die|Müllabfuhr|–|çöp toplama|refuse collection
+A1|-|nach||-e doğru; -den sonra|to; after
+A2|der|Nachbar|Nachbarn|komşu|neighbour
+B1|-|nachdem||-dikten sonra|after
+B1|die|Nachfrage|Nachfragen|talep|demand
+A2|-|nachher||sonra|afterwards
+A2|die|Nadel|Nadeln|iğne|needle
+B1|die|Nähe|–|yakınlık|vicinity
+B1|-|nämlich||yani, çünkü|namely, because
+A2|-|natürlich||tabii ki; doğal|of course; natural
+A1|-|neben||yanında|next to
+A2|-|nebenan||yan tarafta|next door
+B1|-|nebenbei||yan iş olarak; bu arada|on the side; by the way
+A1|-|nein||hayır|no
+A2|die|Neuigkeit|Neuigkeiten|yenilik, haber|news
+B1|-|neulich||geçenlerde|recently
+A1|-|nicht||değil|not
+A2|der|Nichtraucher|Nichtraucher|sigara içmeyen|non-smoker
+A1|-|nichts||hiçbir şey|nothing
+A1|-|nie||asla|never
+A2|-|niemand||hiç kimse|nobody
+B1|-|nirgends||hiçbir yerde|nowhere
+B1|-|nirgendwo||hiçbir yerde|nowhere
+A1|-|noch||hâlâ; daha|still; yet
+A2|-|noch mal||bir daha|once more
+B1|-|nochmals||tekrar|again
+A2|-|normalerweise||normalde|normally
+A2|der|Notausgang|Notausgänge|acil çıkış|emergency exit
+A2|die|Notiz|Notizen|not|note
+A1|die|Nummer|Nummern|numara|number
+A2|-|nun||şimdi|now
+A1|-|nur||sadece|only
+A2|-|oben||yukarıda|above, upstairs
+A2|-|obwohl||-e rağmen|although
+A1|-|oder||veya|or
+B1|-|offenbar||görünüşe göre|apparently
+A1|-|ohne||-sız|without
+A2|der|Ordner|Ordner|klasör|folder
+A2|die|Ordnung|–|düzen|order
+B1|die|Organisation|Organisationen|organizasyon|organisation
+B1|das|Original|Originale|orijinal|original
+A1|das|Paar|Paare|çift|pair, couple
+A1|das|Papier|Papiere|kâğıt|paper
+A2|das|Parfüm|Parfüms|parfüm|perfume
+A2|der|Partner|Partner|ortak, partner|partner
+B1|-|pauschal||götürü|all-inclusive, flat-rate
+A1|die|Pause|Pausen|mola|break
+A2|das|Pech|–|şanssızlık|bad luck
+A2|die|Pension|Pensionen|pansiyon; emeklilik|guesthouse; retirement
+B1|-|per||ile, yoluyla|by, via
+A1|die|Person|Personen|kişi|person
+B1|das|Personal|–|personel|staff
+B1|die|Pflicht|Pflichten|görev, yükümlülük|duty
+A2|der|Plan|Pläne|plan|plan
+B1|die|Planung|Planungen|planlama|planning
+A2|das|Plastik|–|plastik|plastic
+A2|-|plötzlich||aniden|suddenly
+B1|die|Präsentation|Präsentationen|sunum|presentation
+A1|-|prima||harika|great
+A2|-|pro||başına|per
+B1|die|Produktion|Produktionen|üretim|production
+A2|das|Projekt|Projekte|proje|project
+B1|der|Prozess|Prozesse|süreç; dava|process; trial
+B1|das|Publikum|–|seyirci|audience
+A2|der|Punkt|Punkte|nokta; puan|point; full stop
+A2|die|Qualität|Qualitäten|kalite|quality
+B1|-|quer||çapraz|across
+B1|der|Rand|Ränder|kenar|edge
+A2|der|Rat|–|tavsiye|advice
+A2|der|Raucher|Raucher|sigara içen|smoker
+A2|der|Raum|Räume|oda; alan|room; space
+B1|die|Reaktion|Reaktionen|tepki|reaction
+B1|die|Realität|Realitäten|gerçeklik|reality
+B1|die|Recherche|Recherchen|araştırma|research
+B1|-|recht||oldukça|quite
+A1|-|rechts||sağda|on the right
+B1|-|rechtzeitig||zamanında|in time
+B1|die|Rede|Reden|konuşma, nutuk|speech
+A2|die|Regel|Regeln|kural|rule
+B1|die|Region|Regionen|bölge|region
+A2|die|Reihe|Reihen|sıra|row
+B1|die|Reihenfolge|Reihenfolgen|sıralama|order, sequence
+B1|der|Rekord|Rekorde|rekor|record
+B1|-|relativ||nispeten|relatively
+A2|die|Reparatur|Reparaturen|tamir|repair
+A2|der|Rest|Reste|kalan, artık|rest, remainder
+A2|das|Rezept|Rezepte|tarif; reçete|recipe; prescription
+A2|die|Richtung|Richtungen|yön|direction
+B1|das|Risiko|Risiken|risk|risk
+A2|die|Rolle|Rollen|rol; rulo|role; roll
+B1|die|Rückkehr|–|dönüş|return
+A2|-|rückwärts||geriye doğru|backwards
+A2|die|Ruhe|–|sessizlik, huzur|quiet, peace
+B1|die|Runde|Runden|tur|round, lap
+B1|der|Saal|Säle|salon|hall
+A1|die|Sache|Sachen|şey, eşya|thing
+B1|der|Sack|Säcke|çuval|sack
+A2|die|Saison|Saisons|sezon|season
+B1|der|Salon|Salons|salon|salon
+B1|-|sämtliche||bütün|all
+A2|die|Schachtel|Schachteln|kutu|box
+A2|-|schade||yazık|a pity
+B1|der|Schaden|Schäden|zarar, hasar|damage
+A2|der|Schalter|Schalter|şalter; gişe|switch; counter
+A2|der|Schatten|Schatten|gölge|shadow, shade
+B1|die|Scheibe|Scheiben|dilim; cam|slice; pane
+B1|der|Schein|Scheine|banknot; belge|banknote; certificate
+A2|das|Schild|Schilder|levha, tabela|sign
+A2|der|Schlaf|–|uyku|sleep
+B1|-|schließlich||sonunda|finally
+A2|der|Schluss|Schlüsse|son|end
+A2|der|Schmutz|–|kir|dirt
+A1|-|schon||zaten, artık|already
+A2|das|Schreiben|Schreiben|yazı, mektup|letter (official)
+B1|die|Schrift|Schriften|yazı|writing, script
+A2|der|Schritt|Schritte|adım|step
+B1|die|Schuld|–|suç, kabahat|guilt, fault
+B1|-|schuld||suçlu (olmak)|to blame
+B1|der|Schutz|–|koruma|protection
+B1|die|Schwierigkeit|Schwierigkeiten|zorluk|difficulty
+A1|-|sehr||çok|very
+A2|-|seit||-den beri|since, for
+A2|-|seitdem||o zamandan beri|since then
+A1|die|Seite|Seiten|sayfa; taraf|page; side
+A2|-|selbst||kendisi; bile|oneself; even
+B1|-|selber||kendisi|oneself
+B1|-|selbstverständlich||elbette|of course
+A2|-|selten||nadiren|rarely
+A2|die|Serie|Serien|dizi|series
+B1|der|Service|–|hizmet, servis|service
+A2|die|Sicherheit|Sicherheiten|güvenlik|security, safety
+B1|der|Sinn|Sinne|anlam; duyu|meaning; sense
+A2|die|Situation|Situationen|durum|situation
+A2|der|Sitz|Sitze|koltuk; merkez|seat; headquarters
+B1|-|sobald||-ır -maz|as soon as
+B1|-|sodass||böylece|so that
+A1|-|sofort||hemen|immediately
+A2|-|sogar||hatta|even
+B1|-|solange||-dığı sürece|as long as
+A2|-|sondern||aksine, bilakis|but (rather)
+A2|-|sonst||yoksa; başka|otherwise; else
+A2|-|sowieso||zaten|anyway
+A2|-|spätestens||en geç|at the latest
+B1|die|Spur|Spuren|iz; şerit|trace; lane
+B1|-|ständig||sürekli|constantly
+A2|der|Star|Stars|yıldız (ünlü)|star (celebrity)
+A2|der|Start|Starts|başlangıç; kalkış|start; take-off
+A2|die|Station|Stationen|istasyon; servis (hastane)|station; ward
+B1|die|Statistik|Statistiken|istatistik|statistics
+A2|-|statt||yerine|instead of
+B1|der|Staub|–|toz|dust
+A2|der|Stempel|Stempel|mühür, damga|stamp
+B1|der|Stil|Stile|üslup, stil|style
+A2|die|Stimme|Stimmen|ses; oy|voice; vote
+B1|die|Störung|Störungen|arıza; rahatsızlık|fault; disturbance
+B1|die|Studie|Studien|araştırma, çalışma|study
+B1|das|Studio|Studios|stüdyo|studio
+B1|die|Stufe|Stufen|basamak; seviye|step; level
+B1|die|Sucht|Süchte|bağımlılık|addiction
+B1|das|Suchtmittel|Suchtmittel|bağımlılık yapıcı madde|addictive substance
+A1|-|super||süper|great
+B1|das|Symbol|Symbole|sembol|symbol
+B1|das|System|Systeme|sistem|system
+B1|die|Szene|Szenen|sahne|scene
+B1|die|Tabelle|Tabellen|tablo|table, chart
+A2|das|Talent|Talente|yetenek|talent
+B1|die|Tat|Taten|eylem; suç|deed; crime
+B1|die|Tatsache|Tatsachen|gerçek, olgu|fact
+B1|-|tatsächlich||gerçekten|actually, really
+A2|das|Teil|Teile|parça|part (piece)
+A2|der|Teil|Teile|kısım|part (portion)
+A2|die|Teilnahme|Teilnahmen|katılım|participation
+A2|der|Teilnehmer|Teilnehmer|katılımcı|participant
+B1|das|Tempo|Tempos|hız, tempo|speed, pace
+B1|die|Theorie|Theorien|teori|theory
+A1|das|Ticket|Tickets|bilet|ticket
+A2|der|Tipp|Tipps|ipucu|tip
+A2|der|Titel|Titel|başlık; unvan|title
+A2|der|Tod|Tode|ölüm|death
+A1|die|Toilette|Toiletten|tuvalet|toilet
+A2|das|Tor|Tore|kapı (büyük); gol|gate; goal
+B1|der|Tote|Toten|ölü|dead person
+B1|-|total||tamamen|totally
+B1|der|Transport|Transporte|taşıma|transport
+A2|der|Treffpunkt|Treffpunkte|buluşma yeri|meeting point
+B1|-|getrennt leben||ayrı yaşamak|to live apart
+A2|-|trotz||-e rağmen|despite
+A2|-|trotzdem||yine de|nevertheless
+A2|das|Tuch|Tücher|bez, örtü|cloth
+A2|der|Typ|Typen|tip; adam|type; guy
+A1|-|über||üzerinde; hakkında|over, above; about
+A2|-|überall||her yerde|everywhere
+B1|-|überhaupt||hiç; zaten|at all; anyway
+A2|-|übermorgen||öbür gün|the day after tomorrow
+B1|die|Überschrift|Überschriften|başlık|heading
+B1|der|Übersetzer|Übersetzer|çevirmen|translator
+A2|die|Übersetzung|Übersetzungen|çeviri|translation
+A2|-|übrigens||bu arada|by the way
+B1|-|umgekehrt||tersine|the other way round
+B1|-|umso||o kadar|all the more
+A2|-|umsonst||bedava; boşuna|for free; in vain
+B1|-|unbedingt||mutlaka|absolutely
+A1|-|und||ve|and
+A2|-|ungefähr||yaklaşık|approximately
+B1|das|Unglück|Unglücke|kaza; talihsizlik|accident; misfortune
+A1|-|unter||altında|under
+B1|die|Unterstützung|Unterstützungen|destek|support
+A2|-|unterwegs||yolda|on the way
+B1|-|ursprünglich||aslen, başlangıçta|originally
+A2|die|Verabredung|Verabredungen|randevu, buluşma|appointment, date
+B1|der|Abschied|Abschiede|veda|farewell
+B1|die|Verantwortung|Verantwortungen|sorumluluk|responsibility
+A2|die|Verbindung|Verbindungen|bağlantı|connection
+B1|der|Verdacht|–|şüphe|suspicion
+B1|der|Vergleich|Vergleiche|karşılaştırma|comparison
+B1|das|Verhalten|–|davranış|behaviour
+B1|das|Verhältnis|Verhältnisse|ilişki; oran|relationship; ratio
+B1|der|Verlag|Verlage|yayınevi|publisher
+A2|der|Verlierer|Verlierer|kaybeden|loser
+B1|der|Verlust|Verluste|kayıp|loss
+B1|die|Vermittlung|Vermittlungen|aracılık|mediation, agency
+B1|-|vermutlich||muhtemelen|presumably
+B1|die|Versammlung|Versammlungen|toplantı, meclis|meeting, assembly
+B1|der|Versuch|Versuche|deneme|attempt
+B1|der|Vertreter|Vertreter|temsilci|representative
+B1|die|Vertretung|Vertretungen|vekâlet; temsilcilik|substitute; representation
+A2|-|vielleicht||belki|perhaps
+A2|die|Visitenkarte|Visitenkarten|kartvizit|business card
+B1|-|völlig||tamamen|completely
+A1|-|von||-den; -in|from; of
+B1|-|voneinander||birbirinden|from each other
+A1|-|vor||önünde; önce|in front of; before, ago
+B1|-|vor allem||özellikle|above all
+B1|-|voraus||önde, ileride|ahead
+B1|-|voraussichtlich||muhtemelen|probably, expected
+B1|die|Vorbereitung|Vorbereitungen|hazırlık|preparation
+A2|-|vorgestern||evvelsi gün|the day before yesterday
+A2|-|vorher||önceden|before(hand)
+A2|-|vorhin||az önce|a moment ago
+A2|der|Vorschlag|Vorschläge|öneri|suggestion
+B1|die|Vorschrift|Vorschriften|kural, yönetmelik|regulation
+A2|die|Vorsicht|–|dikkat|caution
+B1|die|Vorstellung|Vorstellungen|gösteri; hayal; tanıtım|performance; idea; introduction
+B1|der|Vortrag|Vorträge|konferans, sunum|talk, lecture
+A2|-|vorwärts||ileri|forwards
+B1|der|Vorwurf|Vorwürfe|suçlama, sitem|reproach
+B1|die|Wahrheit|Wahrheiten|gerçek|truth
+A2|-|während||sırasında; -ken|during; while
+A2|-|wahrscheinlich||muhtemelen|probably
+A1|-|wann||ne zaman|when
+A1|-|warum||neden|why
+A1|-|was||ne|what
+A1|der|Weg|Wege|yol|way, path
+A2|-|wegen||yüzünden|because of
+A2|-|weil||çünkü|because
+A1|die|Welt|Welten|dünya|world
+B1|-|wenigstens||en azından|at least
+A2|-|wenn||eğer; -dığında|if; when
+A1|-|wer||kim|who
+B1|das|Werk|Werke|eser; fabrika|work; factory
+B1|der|Wert|Werte|değer|value
+B1|-|weshalb||neden|why
+B1|der|Wettbewerb|Wettbewerbe|yarışma; rekabet|competition
+A1|-|wie||nasıl; gibi|how; like
+B1|die|Wiederholung|Wiederholungen|tekrar|repetition
+A2|-|wieso||neden|why
+A1|-|wie viel||ne kadar|how much
+A2|-|willkommen||hoş geldiniz|welcome
+B1|die|Wirkung|Wirkungen|etki|effect
+A2|-|wirklich||gerçekten|really
+B1|die|Wirklichkeit|–|gerçeklik|reality
+B1|der|Wirt|Wirte|meyhaneci, işletmeci|landlord (pub)
+B1|das|Wissen|–|bilgi|knowledge
+B1|die|Wissenschaft|Wissenschaften|bilim|science
+A2|der|Witz|Witze|fıkra, şaka|joke
+A1|-|woher||nereden|where from
+A1|-|wohin||nereye|where to
+B1|-|wohl||muhtemelen; iyi|probably; well
+B1|der|Wohnsitz|Wohnsitze|ikametgâh|place of residence
+B1|-|worüber||ne hakkında|about what
+B1|-|worum||ne hakkında|what ... about
+B1|das|Wunder|Wunder|mucize|miracle
+A1|die|Zahl|Zahlen|sayı|number
+B1|die|Anzahl|–|sayı, miktar|number, quantity
+B1|das|Zeichen|Zeichen|işaret|sign
+A2|die|Zeichnung|Zeichnungen|çizim|drawing
+A2|die|Zeile|Zeilen|satır|line
+A2|-|zurzeit||şu sıralar|at the moment
+A1|der|Zettel|Zettel|kâğıt parçası, not|note, slip of paper
+A2|-|ziemlich||oldukça|quite, rather
+A2|die|Zigarette|Zigaretten|sigara|cigarette
+A2|der|Zoll|Zölle|gümrük|customs
+B1|die|Zone|Zonen|bölge|zone
+A2|-|zuerst||önce|first
+B1|der|Zufall|Zufälle|tesadüf|coincidence
+B1|-|zufällig||tesadüfen|by chance
+B1|der|Zugang|Zugänge|erişim; giriş|access
+A2|der|Zuhörer|Zuhörer|dinleyici|listener
+A2|-|zuletzt||en son|last, finally
+B1|-|zumindest||en azından|at least
+B1|-|zunächst||ilk önce|first of all
+B1|die|Zusammenarbeit|–|iş birliği|cooperation
+A2|der|Zuschauer|Zuschauer|seyirci|spectator
+B1|der|Zuschlag|Zuschläge|ek ücret|surcharge
+B1|der|Zustand|Zustände|durum|condition, state
+B1|die|Zustimmung|Zustimmungen|onay|approval
+A1|-|zwischen||arasında|between
+A2|-|derselbe||aynı|the same
+A2|-|drinnen||içeride|inside
+B1|die|Fantasie|Fantasien|hayal gücü|imagination
+A2|-|gar nicht||hiç|not at all
+A1|-|gern||seve seve|gladly
+A1|-|heute||bugün|today
+A2|-|irgendein||herhangi bir|some, any
+A1|-|jeder||her|every, each
+A2|-|lange||uzun süre|for a long time
+A2|-|die meisten||çoğu|most
+A1|-|oft||sık sık|often
+A2|-|ein paar||birkaç|a few
+A2|-|Prost!||Şerefe!|Cheers!
+B1|der|Ratschlag|Ratschläge|öğüt|piece of advice
+B1|die|Rezeption|Rezeptionen|resepsiyon|reception (hotel)
+A2|-|so viel wie||kadar çok|as much as
+A2|das|Stück|Stücke|parça; oyun|piece; play
+B1|die|Träne|Tränen|gözyaşı|tear
+B1|der|Tropfen|Tropfen|damla|drop
+B1|die|Überzeugung|Überzeugungen|kanaat, inanç|conviction
+A2|-|Verzeihung!||Affedersiniz!|Excuse me! Sorry!
+A1|-|viel||çok|much, a lot
+B1|das|Virus|Viren|virüs|virus
+B1|-|im Voraus||önceden|in advance
+A2|-|vorne||önde|at the front
+A2|-|welcher||hangi|which
+A1|-|wenig||az|little, few
+B1|das|Zeug|–|şey, eşya|stuff
+B1|-|zwar ... aber||gerçi ... ama|admittedly ... but
+B1|der|Hinweis|Hinweise|ipucu, uyarı|hint, note
+A2|-|werktags||iş günlerinde|on weekdays
+A1|-|morgens||sabahları|in the morning
+A1|-|mittags||öğlen|at midday
+A1|-|abends||akşamları|in the evening
+A1|-|nachts||geceleri|at night
+A1|der|Meter|Meter|metre|metre
+A1|der|Kilometer|Kilometer|kilometre|kilometre
+A1|das|Kilo|Kilos|kilo|kilo
+A1|das|Gramm|Gramm|gram|gram
+A1|der|Liter|Liter|litre|litre
+A2|das|Prozent|Prozente|yüzde|per cent
+A2|der|Grad|Grade|derece|degree
+A2|die|Million|Millionen|milyon|million`},
 {id:'natur',de:'Natur & Wetter',tr:'Doğa ve hava',en:'Nature & weather',d:`A1|das|Wetter|–|hava (durumu)|weather
 A1|die|Sonne|Sonnen|güneş|sun
 A1|der|Regen|–|yağmur|rain
@@ -560,7 +1823,46 @@ B1|die|Energie|Energien|enerji|energy
 B2|der|Klimawandel|–|iklim değişikliği|climate change
 B2|die|Nachhaltigkeit|–|sürdürülebilirlik|sustainability
 B2|die|Ressource|Ressourcen|kaynak|resource
-B2|die|Landschaft|Landschaften|manzara, peyzaj|landscape`},
+B2|die|Landschaft|Landschaften|manzara, peyzaj|landscape
+B1|die|Abgase|Pl|egzoz gazları|exhaust fumes
+B1|der|Blitz|Blitze|şimşek; flaş|lightning; flash
+B1|der|Donner|Donner|gök gürültüsü|thunder
+A2|die|Erde|–|dünya; toprak|earth
+B1|die|Ernte|Ernten|hasat|harvest
+B1|das|Feld|Felder|tarla; alan|field
+B1|das|Gebirge|Gebirge|dağlık bölge|mountains
+A2|das|Gold|–|altın|gold
+A2|das|Gras|Gräser|çimen|grass
+A2|die|Hitze|–|sıcak, sıcaklık|heat
+B1|der|Bauernhof|Bauernhöfe|çiftlik|farm
+A2|das|Holz|Hölzer|tahta, odun|wood
+B1|der|Hügel|Hügel|tepe|hill
+A2|die|Kälte|–|soğuk|cold(ness)
+A2|das|Klima|Klimas|iklim|climate
+A2|die|Küste|Küsten|kıyı, sahil|coast
+B1|die|Landwirtschaft|–|tarım|agriculture
+A2|die|Luft|Lüfte|hava|air
+B1|das|Metall|Metalle|metal|metal
+A2|die|Natur|–|doğa|nature
+A2|der|Ozean|Ozeane|okyanus|ocean
+A2|die|Pflanze|Pflanzen|bitki|plant
+A2|die|Rose|Rosen|gül|rose
+A2|der|Sand|–|kum|sand
+B1|die|See|–|deniz|sea
+A2|der|Stein|Steine|taş|stone
+A2|der|Sturm|Stürme|fırtına|storm
+A2|das|Tal|Täler|vadi|valley
+A2|das|Ufer|Ufer|kıyı|bank, shore
+B1|der|Umweltschutz|–|çevre koruma|environmental protection
+A2|die|Wärme|–|sıcaklık|warmth
+A2|der|Wetterbericht|Wetterberichte|hava raporu|weather report
+A2|die|Wettervorhersage|Wettervorhersagen|hava tahmini|weather forecast
+A2|die|Wiese|Wiesen|çayır|meadow
+B1|die|Umweltverschmutzung|–|çevre kirliliği|pollution
+A2|der|Norden|–|kuzey|north
+A2|der|Osten|–|doğu|east
+A2|der|Süden|–|güney|south
+A2|der|Westen|–|batı|west`},
 {id:'zeit',de:'Zeit',tr:'Zaman',en:'Time',d:`A1|die|Zeit|Zeiten|zaman|time
 A1|der|Tag|Tage|gün|day
 A1|die|Woche|Wochen|hafta|week
@@ -587,7 +1889,48 @@ B1|die|Vergangenheit|–|geçmiş|past
 B1|die|Zukunft|–|gelecek|future
 B1|die|Gegenwart|–|şimdiki zaman|present
 B2|der|Zeitraum|Zeiträume|süre, dönem|period of time
-B2|die|Frist|Fristen|süre, son tarih|deadline`},
+B2|die|Frist|Fristen|süre, son tarih|deadline
+A2|der|Anfang|Anfänge|başlangıç|beginning
+B1|der|Augenblick|Augenblicke|an|moment
+A2|der|Beginn|–|başlangıç|beginning
+A1|das|Datum|Daten|tarih (gün)|date
+A2|die|Dauer|–|süre|duration
+A1|das|Ende|Enden|son|end
+A1|der|Moment|Momente|an|moment
+B1|der|Tagesablauf|Tagesabläufe|günlük program|daily routine
+B1|der|Terminkalender|Terminkalender|ajanda|diary, planner
+A2|der|Zeitpunkt|Zeitpunkte|zaman, an|point in time
+A1|der|Montag|Montage|pazartesi|Monday
+A1|der|Dienstag|Dienstage|salı|Tuesday
+A1|der|Mittwoch|Mittwoche|çarşamba|Wednesday
+A1|der|Donnerstag|Donnerstage|perşembe|Thursday
+A1|der|Freitag|Freitage|cuma|Friday
+A1|der|Samstag|Samstage|cumartesi|Saturday
+A1|der|Sonntag|Sonntage|pazar|Sunday
+A2|der|Wochentag|Wochentage|hafta içi gün|weekday
+A1|der|Januar|Januare|ocak|January
+A1|der|Februar|Februare|şubat|February
+A1|der|März|Märze|mart|March
+A1|der|April|Aprile|nisan|April
+A1|der|Mai|Maie|mayıs|May
+A1|der|Juni|Junis|haziran|June
+A1|der|Juli|Julis|temmuz|July
+A1|der|August|Auguste|ağustos|August
+A1|der|September|September|eylül|September
+A1|der|Oktober|Oktober|ekim|October
+A1|der|November|November|kasım|November
+A1|der|Dezember|Dezember|aralık|December
+A2|das|Frühjahr|Frühjahre|ilkbahar|spring
+A2|der|Vormittag|Vormittage|öğleden önce|morning (late)
+A2|der|Nachmittag|Nachmittage|öğleden sonra|afternoon
+A2|die|Mitternacht|–|gece yarısı|midnight
+B1|das|Jahrzehnt|Jahrzehnte|on yıl|decade
+B1|das|Jahrtausend|Jahrtausende|bin yıl|millennium
+A2|das|Neujahr|–|yılbaşı|New Year
+A2|das|Ostern|–|Paskalya|Easter
+A2|das|Weihnachten|–|Noel|Christmas
+A2|das|Silvester|–|yılbaşı gecesi|New Year's Eve
+B1|der|Nationalfeiertag|Nationalfeiertage|ulusal bayram|national holiday`},
 {id:'freizeit',de:'Freizeit & Reisen',tr:'Boş zaman ve seyahat',en:'Leisure & travel',d:`A1|der|Urlaub|Urlaube|tatil|holiday, vacation
 A1|der|Sport|–|spor|sport
 A1|die|Musik|–|müzik|music
@@ -612,7 +1955,62 @@ B1|die|Sehenswürdigkeit|Sehenswürdigkeiten|görülecek yer|sight, attraction
 B1|die|Reservierung|Reservierungen|rezervasyon|reservation
 B1|der|Verein|Vereine|dernek, kulüp|club, association
 B2|die|Veranstaltung|Veranstaltungen|etkinlik|event
-B2|die|Unterhaltung|Unterhaltungen|eğlence; sohbet|entertainment; conversation`},
+B2|die|Unterhaltung|Unterhaltungen|eğlence; sohbet|entertainment; conversation
+A2|das|Abenteuer|Abenteuer|macera|adventure
+B1|der|Aufenthalt|Aufenthalte|kalış, ikamet|stay
+A1|der|Ball|Bälle|top|ball
+A2|das|Ballett|Ballette|bale|ballet
+A2|der|Basketball|Basketbälle|basketbol|basketball
+A2|die|Bühne|Bühnen|sahne|stage
+A2|die|Feier|Feiern|kutlama, parti|celebration
+A1|das|Fest|Feste|bayram, şenlik|festival, party
+A2|der|Flohmarkt|Flohmärkte|bit pazarı|flea market
+A2|die|Flöte|Flöten|flüt|flute
+A1|das|Foto|Fotos|fotoğraf|photo
+A2|der|Fotoapparat|Fotoapparate|fotoğraf makinesi|camera
+B1|die|Fotografie|Fotografien|fotoğraf(çılık)|photography
+A1|der|Fußball|Fußbälle|futbol; futbol topu|football
+A2|das|Gedicht|Gedichte|şiir|poem
+A2|die|Gitarre|Gitarren|gitar|guitar
+A2|die|Gymnastik|–|jimnastik|gymnastics
+A2|die|Halbpension|–|yarım pansiyon|half board
+B1|das|Instrument|Instrumente|enstrüman, alet|instrument
+A2|die|Jugendherberge|Jugendherbergen|gençlik hosteli|youth hostel
+A2|die|Kamera|Kameras|kamera|camera
+A2|das|Klavier|Klaviere|piyano|piano
+A2|der|Krimi|Krimis|polisiye|crime story
+A2|die|Kunst|Künste|sanat|art
+A1|das|Lied|Lieder|şarkı|song
+A2|das|Märchen|Märchen|masal|fairy tale
+A2|das|Orchester|Orchester|orkestra|orchestra
+A2|das|Picknick|Picknicks|piknik|picnic
+B1|der|Profisportler|Profisportler|profesyonel sporcu|professional athlete
+A2|die|Puppe|Puppen|oyuncak bebek|doll
+B1|das|Quiz|–|bilgi yarışması|quiz
+A2|das|Rätsel|Rätsel|bilmece|puzzle, riddle
+A2|der|Roman|Romane|roman|novel
+A2|die|Rundfahrt|Rundfahrten|tur (gezi)|tour
+B1|der|Sieg|Siege|zafer|victory
+B1|der|Sieger|Sieger|kazanan|winner
+A2|das|Souvenir|Souvenirs|hediyelik eşya|souvenir
+A2|der|Spaziergang|Spaziergänge|yürüyüş|walk
+A2|der|Spieler|Spieler|oyuncu|player
+A2|das|Spielzeug|Spielzeuge|oyuncak|toy
+B1|die|Sportart|Sportarten|spor dalı|type of sport
+A2|der|Sportler|Sportler|sporcu|athlete
+A2|der|Tanz|Tänze|dans|dance
+A2|das|Tennis|–|tenis|tennis
+A2|der|Tourismus|–|turizm|tourism
+A1|der|Tourist|Touristen|turist|tourist
+A2|der|Trainer|Trainer|antrenör|coach
+A2|das|Training|Trainings|antrenman|training
+A2|die|Übernachtung|Übernachtungen|konaklama (gece)|overnight stay
+A2|die|Wanderung|Wanderungen|doğa yürüyüşü|hike
+A2|das|Zelt|Zelte|çadır|tent
+A2|der|Zirkus|Zirkusse|sirk|circus
+B1|das|Golf|–|golf|golf
+A2|der|Ski|Skier|kayak|ski
+A2|der|Volleyball|–|voleybol|volleyball`},
 {id:'gefuehle',de:'Gefühle & Beziehungen',tr:'Duygular ve ilişkiler',en:'Feelings & relationships',d:`A1|der|Freund|Freunde|arkadaş; erkek arkadaş|friend; boyfriend
 A1|die|Freundin|Freundinnen|arkadaş; kız arkadaş|friend; girlfriend
 A2|die|Liebe|–|aşk, sevgi|love
@@ -640,7 +2038,24 @@ B2|das|Selbstbewusstsein|–|özgüven|self-confidence
 B2|die|Neugier|–|merak|curiosity
 B2|das|Vorurteil|Vorurteile|önyargı|prejudice
 B2|die|Rücksicht|–|özen, saygı|consideration
-B2|das|Bedürfnis|Bedürfnisse|ihtiyaç|need`},
+B2|das|Bedürfnis|Bedürfnisse|ihtiyaç|need
+A2|der|Ärger|–|öfke; dert|anger; trouble
+B1|der|Eindruck|Eindrücke|izlenim|impression
+A2|die|Freundschaft|Freundschaften|arkadaşlık|friendship
+A2|das|Heimweh|–|memleket özlemi|homesickness
+A2|die|Hoffnung|Hoffnungen|umut|hope
+A2|der|Humor|–|mizah|humour
+A2|der|Kuss|Küsse|öpücük|kiss
+A2|die|Langeweile|–|can sıkıntısı|boredom
+A2|die|Lust|–|istek, heves|desire, wish
+A2|der|Mut|–|cesaret|courage
+A2|der|Respekt|–|saygı|respect
+B1|der|Schreck|–|korku, dehşet|fright
+A2|der|Traum|Träume|rüya; hayal|dream
+A2|die|Überraschung|Überraschungen|sürpriz|surprise
+B1|das|Vergnügen|Vergnügen|zevk, eğlence|pleasure
+B1|das|Verständnis|–|anlayış|understanding
+A2|der|Wunsch|Wünsche|dilek|wish`},
 {id:'gesellschaft',de:'Gesellschaft & Staat',tr:'Toplum ve devlet',en:'Society & state',d:`B1|die|Gesellschaft|Gesellschaften|toplum; şirket|society; company
 B1|die|Regierung|Regierungen|hükümet|government
 B1|die|Wahl|Wahlen|seçim|election; choice
@@ -669,7 +2084,57 @@ B2|der|Wohlstand|–|refah|prosperity
 B2|die|Vielfalt|–|çeşitlilik|diversity
 B2|die|Herkunft|–|köken|origin
 B2|die|Gemeinschaft|Gemeinschaften|topluluk|community
-B2|die|Umfrage|Umfragen|anket|survey`},
+B2|die|Umfrage|Umfragen|anket|survey
+B1|das|Asyl|–|sığınma|asylum
+A2|das|Ausland|–|yurt dışı|abroad
+A2|der|Ausländer|Ausländer|yabancı|foreigner
+A1|der|Ausweis|Ausweise|kimlik|ID card
+B1|die|Bevölkerung|Bevölkerungen|nüfus, halk|population
+B1|der|Bürger|Bürger|vatandaş|citizen
+A2|der|Dieb|Diebe|hırsız|thief
+B1|der|Einbrecher|Einbrecher|hırsız (ev)|burglar
+B1|der|Einbruch|Einbrüche|hırsızlık (ev)|burglary
+A2|die|Feuerwehr|Feuerwehren|itfaiye|fire brigade
+B1|die|Gewalt|Gewalten|şiddet; güç|violence; power
+A2|die|Heimat|–|memleket, vatan|home(land)
+B1|die|Integration|–|uyum, entegrasyon|integration
+A2|der|Krieg|Kriege|savaş|war
+A2|die|Kultur|Kulturen|kültür|culture
+B1|die|Mehrwertsteuer|–|KDV|VAT
+B1|der|Migrant|Migranten|göçmen|migrant
+B1|die|Migration|–|göç|migration
+B1|die|Minderheit|Minderheiten|azınlık|minority
+A2|der|Notruf|Notrufe|acil çağrı|emergency call
+B1|die|Öffentlichkeit|–|kamuoyu|public
+B1|das|Opfer|Opfer|kurban|victim
+A1|der|Pass|Pässe|pasaport|passport
+A2|die|Personalien|Pl|kimlik bilgileri|personal details
+A2|die|Politik|–|siyaset|politics
+A2|der|Politiker|Politiker|siyasetçi|politician
+B1|der|Protest|Proteste|protesto|protest
+B1|das|Recht|Rechte|hak; hukuk|right; law
+B1|die|Reform|Reformen|reform|reform
+B1|die|Religion|Religionen|din|religion
+A2|die|Strafe|Strafen|ceza|punishment, fine
+A2|der|Streik|Streiks|grev|strike
+B1|der|Täter|Täter|fail, suçlu|culprit
+A2|die|Tradition|Traditionen|gelenek|tradition
+B1|die|Unterlagen|Pl|belgeler|documents
+B1|die|Urkunde|Urkunden|belge, sertifika|certificate
+B1|das|Urteil|Urteile|karar, hüküm|judgement, verdict
+A2|das|Verbot|Verbote|yasak|ban
+B1|der|Verbrecher|Verbrecher|suçlu|criminal
+A2|das|Visum|Visa|vize|visa
+B1|der|Zeuge|Zeugen|tanık|witness
+B1|der|Frieden|–|barış|peace
+B1|die|Kriminalpolizei|–|cinayet masası, emniyet|criminal police
+B1|die|Demokratie|Demokratien|demokrasi|democracy
+A2|die|Partei|Parteien|parti (siyasi)|political party
+B1|der|Staat|Staaten|devlet|state
+B1|der|Minister|Minister|bakan|minister
+A2|der|Bürgermeister|Bürgermeister|belediye başkanı|mayor
+B1|das|Parlament|Parlamente|parlamento|parliament
+B1|das|Bundesland|Bundesländer|eyalet|federal state`},
 {id:'denken',de:'Denken & Diskutieren',tr:'Fikir ve tartışma',en:'Ideas & discussion',d:`B1|das|Problem|Probleme|sorun|problem
 B1|die|Lösung|Lösungen|çözüm|solution
 B1|der|Grund|Gründe|sebep|reason
@@ -747,7 +2212,633 @@ B2|v|verhandeln|hat verhandelt|müzakere etmek|to negotiate
 B2|v|vermeiden|hat vermieden|kaçınmak|to avoid
 B2|v|verzichten|hat verzichtet|vazgeçmek|to do without
 B2|v|sich auseinandersetzen|hat sich auseinandergesetzt|ele almak, uğraşmak|to deal with
-B2|v|zunehmen|hat zugenommen|artmak; kilo almak|to increase; gain weight`},
+B2|v|zunehmen|hat zugenommen|artmak; kilo almak|to increase; gain weight
+A1|v|heißen|hat geheißen|adı olmak|to be called
+A1|v|kennen|hat gekannt|tanımak|to know (a person, place)
+A1|v|wissen|hat gewusst|bilmek|to know (a fact)
+A1|v|können|hat gekonnt|-ebilmek|can, to be able to
+A1|v|müssen|hat gemusst|zorunda olmak|must, to have to
+A1|v|wollen|hat gewollt|istemek|to want
+A1|v|mögen|hat gemocht|sevmek, hoşlanmak|to like
+A1|v|geben|hat gegeben|vermek|to give
+A1|v|nehmen|hat genommen|almak|to take
+A1|v|brauchen|hat gebraucht|ihtiyaç duymak|to need
+A1|v|suchen|hat gesucht|aramak|to look for
+A1|v|öffnen|hat geöffnet|açmak|to open
+A1|v|schließen|hat geschlossen|kapatmak|to close
+A1|v|beginnen|hat begonnen|başlamak|to begin
+A1|v|kosten|hat gekostet|(fiyatı) tutmak|to cost
+A1|v|bleiben|ist geblieben|kalmak|to stay
+A1|v|laufen|ist gelaufen|koşmak; yürümek|to run; to walk
+A1|v|liegen|hat gelegen|yatmak; bulunmak|to lie; to be located
+A1|v|sitzen|hat gesessen|oturmak|to sit
+A1|v|stehen|hat gestanden|ayakta durmak|to stand
+A1|v|sagen|hat gesagt|söylemek|to say
+A1|v|zeigen|hat gezeigt|göstermek|to show
+A1|v|warten|hat gewartet|beklemek|to wait
+A1|v|lieben|hat geliebt|sevmek|to love
+A1|v|tanzen|hat getanzt|dans etmek|to dance
+A1|v|singen|hat gesungen|şarkı söylemek|to sing
+A1|v|schwimmen|ist geschwommen|yüzmek|to swim
+A1|v|fliegen|ist geflogen|uçmak|to fly
+A2|v|glauben|hat geglaubt|inanmak; sanmak|to believe; to think
+A2|v|hoffen|hat gehofft|ummak|to hope
+A2|v|treffen|hat getroffen|buluşmak|to meet
+A2|v|besuchen|hat besucht|ziyaret etmek|to visit
+A2|v|einladen|hat eingeladen|davet etmek|to invite
+A2|v|bekommen|hat bekommen|almak, elde etmek|to receive, get
+A2|v|schicken|hat geschickt|göndermek|to send
+A2|v|benutzen|hat benutzt|kullanmak|to use
+A2|v|erzählen|hat erzählt|anlatmak|to tell
+A2|v|gewinnen|hat gewonnen|kazanmak|to win
+A2|v|verlieren|hat verloren|kaybetmek|to lose
+A2|v|mieten|hat gemietet|kiralamak|to rent
+A2|v|putzen|hat geputzt|temizlemek|to clean
+A2|v|waschen|hat gewaschen|yıkamak|to wash
+A2|v|sich anziehen|hat sich angezogen|giyinmek|to get dressed
+A2|v|ankommen|ist angekommen|varmak|to arrive
+A2|v|abfahren|ist abgefahren|kalkmak, hareket etmek|to depart
+A2|v|umsteigen|ist umgestiegen|aktarma yapmak|to change (trains)
+A2|v|aussehen|hat ausgesehen|görünmek|to look, appear
+A2|v|anfangen|hat angefangen|başlamak|to start
+A2|v|aufhören|hat aufgehört|bırakmak, durmak|to stop
+A2|v|mitkommen|ist mitgekommen|birlikte gelmek|to come along
+A2|v|sich freuen|hat sich gefreut|sevinmek|to be glad
+A2|v|sich fühlen|hat sich gefühlt|hissetmek|to feel
+A2|v|gefallen|hat gefallen|hoşuna gitmek|to please, to like
+A2|v|gehören|hat gehört|ait olmak|to belong
+A2|v|passieren|ist passiert|olmak, meydana gelmek|to happen
+B1|v|sich entschuldigen|hat sich entschuldigt|özür dilemek|to apologise
+B1|v|sich kümmern|hat sich gekümmert|ilgilenmek|to take care of
+B1|v|sich unterhalten|hat sich unterhalten|sohbet etmek|to chat, talk
+B1|v|sich vorstellen|hat sich vorgestellt|kendini tanıtmak; hayal etmek|to introduce oneself; to imagine
+B1|v|sich verabreden|hat sich verabredet|buluşma ayarlamak|to arrange to meet
+B1|v|sich gewöhnen|hat sich gewöhnt|alışmak|to get used to
+B1|v|sich ärgern|hat sich geärgert|sinirlenmek|to be annoyed
+B1|v|sich bedanken|hat sich bedankt|teşekkür etmek|to thank
+B1|v|beantragen|hat beantragt|(resmi) başvuru yapmak|to apply for
+B1|v|kündigen|hat gekündigt|feshetmek; istifa etmek|to cancel; to resign
+B1|v|verdienen|hat verdient|(para) kazanmak; hak etmek|to earn; to deserve
+B1|v|sparen|hat gespart|biriktirmek, tasarruf etmek|to save (money)
+B1|v|leihen|hat geliehen|ödünç vermek / almak|to lend, borrow
+B1|v|empfehlen|hat empfohlen|tavsiye etmek|to recommend
+B1|v|beschreiben|hat beschrieben|tarif etmek|to describe
+B1|v|bestellen|hat bestellt|sipariş etmek|to order
+B1|v|reparieren|hat repariert|tamir etmek|to repair
+B1|v|teilnehmen|hat teilgenommen|katılmak|to take part
+B1|v|verbessern|hat verbessert|geliştirmek, düzeltmek|to improve
+B1|v|versuchen|hat versucht|denemek|to try
+B1|v|verändern|hat verändert|değiştirmek|to change
+B1|v|wiederholen|hat wiederholt|tekrarlamak|to repeat
+B1|v|zustimmen|hat zugestimmt|katılmak, onaylamak|to agree
+B1|v|ablehnen|hat abgelehnt|reddetmek|to reject
+B1|v|erlauben|hat erlaubt|izin vermek|to allow
+B1|v|verbieten|hat verboten|yasaklamak|to forbid
+B2|v|gewährleisten|hat gewährleistet|garanti etmek|to guarantee, ensure
+B2|v|ermöglichen|hat ermöglicht|mümkün kılmak|to make possible
+B2|v|erfordern|hat erfordert|gerektirmek|to require
+B2|v|fördern|hat gefördert|desteklemek, teşvik etmek|to promote, support
+B2|v|bewältigen|hat bewältigt|üstesinden gelmek|to cope with
+B2|v|beurteilen|hat beurteilt|değerlendirmek|to judge, assess
+B2|v|befürchten|hat befürchtet|endişe etmek|to fear
+B2|v|bezweifeln|hat bezweifelt|şüphe etmek|to doubt
+B2|v|widersprechen|hat widersprochen|itiraz etmek, karşı çıkmak|to contradict
+B2|v|voraussetzen|hat vorausgesetzt|şart koşmak; varsaymak|to presuppose
+B2|v|sich einsetzen|hat sich eingesetzt|savunmak, çaba göstermek|to stand up for
+B2|v|abhängen|hat abgehangen|bağlı olmak|to depend (on)
+B2|v|beitragen|hat beigetragen|katkıda bulunmak|to contribute
+B2|v|durchsetzen|hat durchgesetzt|kabul ettirmek|to push through, enforce
+B2|v|zurückführen|hat zurückgeführt|-e bağlamak|to attribute (to)
+A2|v|abbiegen|ist abgebogen|(bir yöne) dönmek, sapmak|to turn (off)
+A2|v|abgeben|hat abgegeben|teslim etmek, bırakmak|to hand in, hand over
+A2|v|abheben|hat abgehoben|(para) çekmek; havalanmak|to withdraw (money); to take off
+A1|v|abholen|hat abgeholt|(birini/bir şeyi) almak|to pick up, collect
+A2|v|abschreiben|hat abgeschrieben|kopya çekmek, kopyalamak|to copy (out)
+B1|v|abmachen|hat abgemacht|kararlaştırmak; sökmek|to agree on; to remove
+A2|v|abnehmen|hat abgenommen|kilo vermek; almak|to lose weight; to take off
+B1|v|abonnieren|hat abonniert|abone olmak|to subscribe
+A2|v|absagen|hat abgesagt|iptal etmek|to cancel
+B1|v|abstimmen|hat abgestimmt|oylamak|to vote
+A2|v|abwaschen|hat abgewaschen|bulaşık yıkamak|to wash up
+A2|v|achten|hat geachtet|dikkat etmek; saygı duymak|to pay attention (to); to respect
+B1|v|akzeptieren|hat akzeptiert|kabul etmek|to accept
+B1|v|sich amüsieren|hat sich amüsiert|eğlenmek|to have fun
+B1|v|analysieren|hat analysiert|analiz etmek|to analyse
+A2|v|anbieten|hat angeboten|sunmak, teklif etmek|to offer
+A2|v|ändern|hat geändert|değiştirmek|to change
+B1|v|anerkennen|hat anerkannt|tanımak, kabul etmek|to recognise, acknowledge
+B1|v|angeben|hat angegeben|belirtmek; övünmek|to state; to show off
+A2|v|anhaben|hat angehabt|üzerinde olmak (giysi)|to have on, wear
+A2|v|anklicken|hat angeklickt|tıklamak|to click on
+B1|v|ankündigen|hat angekündigt|duyurmak|to announce
+A1|v|anmelden|hat angemeldet|kaydettirmek|to register
+B1|v|annehmen|hat angenommen|kabul etmek; varsaymak|to accept; to assume
+B1|v|anschaffen|hat angeschafft|satın almak, edinmek|to acquire, buy
+B1|v|anschließen|hat angeschlossen|bağlamak|to connect
+A2|v|anschnallen|hat angeschnallt|kemer takmak|to fasten (seat belt)
+A1|v|ansehen|hat angesehen|bakmak, izlemek|to look at, watch
+A2|v|ansprechen|hat angesprochen|hitap etmek, konuşmak|to address, speak to
+B1|v|anstellen|hat angestellt|işe almak; açmak (cihaz)|to employ; to switch on
+B1|v|sich anstrengen|hat sich angestrengt|çaba göstermek|to make an effort
+B1|v|anwenden|hat angewandt|uygulamak, kullanmak|to apply, use
+B1|v|anzeigen|hat angezeigt|göstermek; şikâyet etmek (polise)|to display; to report (to police)
+A2|v|atmen|hat geatmet|nefes almak|to breathe
+B1|v|auffallen|ist aufgefallen|dikkat çekmek|to stand out, be noticed
+B1|v|auffordern|hat aufgefordert|istemek, davet etmek|to ask, request
+B1|v|aufführen|hat aufgeführt|sahnelemek|to perform, stage
+B1|v|aufgeben|hat aufgegeben|vazgeçmek; postalamak|to give up; to post
+B1|v|aufhalten|hat aufgehalten|tutmak, durdurmak|to hold up, stop
+B1|v|aufheben|hat aufgehoben|yerden almak; saklamak|to pick up; to keep
+B1|v|aufladen|hat aufgeladen|şarj etmek; yüklemek|to charge; to load
+B1|v|auflösen|hat aufgelöst|çözmek, eritmek; feshetmek|to dissolve
+B1|v|aufnehmen|hat aufgenommen|kaydetmek; kabul etmek|to record; to admit
+A2|v|aufpassen|hat aufgepasst|dikkat etmek; bakmak|to pay attention; to look after
+A2|v|aufräumen|hat aufgeräumt|toplamak, düzenlemek|to tidy up
+B1|v|auftreten|ist aufgetreten|sahneye çıkmak; ortaya çıkmak|to perform; to occur
+A2|v|aufwachen|ist aufgewacht|uyanmak|to wake up
+A2|v|ausdrucken|hat ausgedruckt|yazdırmak|to print out
+B1|v|ausfallen|ist ausgefallen|iptal olmak; arızalanmak|to be cancelled; to fail
+A2|v|ausfüllen|hat ausgefüllt|doldurmak (form)|to fill in
+A2|v|ausgeben|hat ausgegeben|harcamak|to spend
+A2|v|ausgehen|ist ausgegangen|dışarı çıkmak; sönmek|to go out
+A2|v|ausmachen|hat ausgemacht|kapatmak; kararlaştırmak|to switch off; to arrange
+B1|v|ausreichen|hat ausgereicht|yetmek|to be enough
+B1|v|ausrichten|hat ausgerichtet|iletmek (mesaj)|to pass on (a message)
+A2|v|sich ausruhen|hat sich ausgeruht|dinlenmek|to rest
+B1|v|ausschließen|hat ausgeschlossen|hariç tutmak|to exclude
+B1|v|aussprechen|hat ausgesprochen|telaffuz etmek; dile getirmek|to pronounce; to express
+B1|v|ausstellen|hat ausgestellt|sergilemek; düzenlemek (belge)|to exhibit; to issue
+A2|v|aussuchen|hat ausgesucht|seçmek|to choose
+B1|v|auswählen|hat ausgewählt|seçmek|to select
+A2|v|ausziehen|hat/ist ausgezogen|soyunmak; taşınmak (evden)|to take off; to move out
+A2|v|backen|hat gebacken|(fırında) pişirmek|to bake
+A1|v|baden|hat gebadet|banyo yapmak; yüzmek|to bathe
+A2|v|basteln|hat gebastelt|el işi yapmak|to do crafts
+A2|v|bauen|hat gebaut|inşa etmek|to build
+B1|v|beachten|hat beachtet|dikkate almak|to observe, note
+A2|v|beantworten|hat beantwortet|yanıtlamak|to answer
+A2|v|bedeuten|hat bedeutet|anlamına gelmek|to mean
+B1|v|bedienen|hat bedient|hizmet etmek; kullanmak|to serve; to operate
+A2|v|sich beeilen|hat sich beeilt|acele etmek|to hurry
+A2|v|beenden|hat beendet|bitirmek|to end, finish
+B1|v|sich befinden|hat sich befunden|bulunmak|to be (located)
+B1|v|begegnen|ist begegnet|karşılaşmak|to meet, encounter
+B1|v|begleiten|hat begleitet|eşlik etmek|to accompany
+B1|v|begründen|hat begründet|gerekçelendirmek|to justify
+A2|v|begrüßen|hat begrüßt|selamlamak, karşılamak|to greet, welcome
+A2|v|behalten|hat behalten|saklamak, tutmak|to keep
+B1|v|behandeln|hat behandelt|tedavi etmek; davranmak|to treat
+B1|v|behindern|hat behindert|engellemek|to hinder
+A2|v|beißen|hat gebissen|ısırmak|to bite
+B1|v|bekannt geben|hat bekannt gegeben|duyurmak|to announce
+B1|v|beleidigen|hat beleidigt|hakaret etmek|to insult
+A2|v|bemerken|hat bemerkt|fark etmek|to notice
+B1|v|sich bemühen|hat sich bemüht|çabalamak|to make an effort
+B1|v|benötigen|hat benötigt|ihtiyaç duymak|to need
+B1|v|beobachten|hat beobachtet|gözlemlemek|to observe
+A2|v|beraten|hat beraten|danışmanlık yapmak|to advise
+B1|v|berechnen|hat berechnet|hesaplamak|to calculate
+A2|v|berichten|hat berichtet|haber vermek, rapor etmek|to report
+B1|v|beruhigen|hat beruhigt|sakinleştirmek|to calm
+B1|v|beschädigen|hat beschädigt|hasar vermek|to damage
+B1|v|beschäftigen|hat beschäftigt|meşgul etmek; çalıştırmak|to occupy; to employ
+B1|v|beschließen|hat beschlossen|karar vermek|to decide
+B1|v|beschränken|hat beschränkt|sınırlamak|to limit
+B1|v|besetzen|hat besetzt|işgal etmek; doldurmak|to occupy
+A2|v|besichtigen|hat besichtigt|gezmek, görmek|to visit, view
+B1|v|besorgen|hat besorgt|tedarik etmek, almak|to get, obtain
+A2|v|besprechen|hat besprochen|görüşmek, konuşmak|to discuss
+B1|v|bestätigen|hat bestätigt|onaylamak|to confirm
+A2|v|bestehen|hat bestanden|(sınavı) geçmek; oluşmak|to pass (an exam); to consist
+B1|v|bestrafen|hat bestraft|cezalandırmak|to punish
+B1|v|sich beteiligen|hat sich beteiligt|katılmak|to take part
+B1|v|betreuen|hat betreut|ilgilenmek, bakmak|to look after
+B1|v|betrügen|hat betrogen|aldatmak, dolandırmak|to cheat, deceive
+A2|v|bewegen|hat bewegt|hareket ettirmek|to move
+B1|v|beweisen|hat bewiesen|kanıtlamak|to prove
+A2|v|bieten|hat geboten|sunmak|to offer
+A1|v|bitten|hat gebeten|rica etmek|to ask, request
+B1|v|blitzen|hat geblitzt|şimşek çakmak|to flash (lightning)
+A2|v|blühen|hat geblüht|çiçek açmak|to bloom
+A2|v|bluten|hat geblutet|kanamak|to bleed
+A2|v|braten|hat gebraten|kızartmak|to fry, roast
+A2|v|brechen|hat gebrochen|kırmak|to break
+A2|v|bremsen|hat gebremst|fren yapmak|to brake
+A2|v|brennen|hat gebrannt|yanmak|to burn
+A2|v|buchen|hat gebucht|rezervasyon yapmak|to book
+A1|v|buchstabieren|hat buchstabiert|hecelemek|to spell
+A1|v|danken|hat gedankt|teşekkür etmek|to thank
+B1|v|darstellen|hat dargestellt|göstermek, canlandırmak|to depict, represent
+A1|v|dauern|hat gedauert|sürmek|to last, take (time)
+B1|v|dekorieren|hat dekoriert|süslemek|to decorate
+B1|v|dienen|hat gedient|hizmet etmek; yaramak|to serve
+A2|v|diskutieren|hat diskutiert|tartışmak|to discuss
+B1|v|donnern|hat gedonnert|gök gürlemek|to thunder
+A2|v|drehen|hat gedreht|çevirmek; çekmek (film)|to turn; to shoot (a film)
+A2|v|drucken|hat gedruckt|basmak, yazdırmak|to print
+A2|v|drücken|hat gedrückt|bastırmak, itmek|to press, push
+A1|v|dürfen|hat gedurft|izinli olmak, -ebilmek|may, to be allowed to
+A1|v|sich duschen|hat sich geduscht|duş almak|to take a shower
+A2|v|duzen|hat geduzt|"sen" diye hitap etmek|to address as "du"
+B1|v|sich eignen|hat sich geeignet|uygun olmak|to be suitable
+B1|v|eilen|ist geeilt|acele etmek|to hurry
+B1|v|einbrechen|ist eingebrochen|(eve) hırsız girmek|to break in
+B1|v|einfallen|ist eingefallen|aklına gelmek|to occur to (sb)
+B1|v|einfügen|hat eingefügt|eklemek, yapıştırmak|to insert
+B1|v|einführen|hat eingeführt|tanıtmak; ithal etmek|to introduce; to import
+B1|v|sich einigen|hat sich geeinigt|anlaşmak|to agree
+B1|v|einnehmen|hat eingenommen|(ilaç) almak; kazanmak|to take (medicine); to earn
+A2|v|einpacken|hat eingepackt|paketlemek|to pack
+B1|v|einrichten|hat eingerichtet|döşemek; kurmak|to furnish; to set up
+A2|v|einschalten|hat eingeschaltet|açmak (cihaz)|to switch on
+B1|v|einsetzen|hat eingesetzt|kullanmak; yerleştirmek|to use; to insert
+A1|v|einsteigen|ist eingestiegen|binmek|to get on, board
+B1|v|einstellen|hat eingestellt|ayarlamak; işe almak|to adjust; to hire
+B1|v|eintragen|hat eingetragen|kaydetmek, yazmak|to enter, register
+B1|v|eintreten|ist eingetreten|girmek; üye olmak|to enter; to join
+B1|v|einzahlen|hat eingezahlt|(para) yatırmak|to pay in
+A2|v|einziehen|ist eingezogen|(eve) taşınmak|to move in
+B1|v|empfangen|hat empfangen|karşılamak; almak|to receive
+B1|v|enden|hat geendet|bitmek|to end
+B1|v|entdecken|hat entdeckt|keşfetmek|to discover
+B1|v|entfernen|hat entfernt|çıkarmak, uzaklaştırmak|to remove
+B1|v|entgegenkommen|ist entgegengekommen|karşılamak; anlayış göstermek|to come towards; to accommodate
+B1|v|enthalten|hat enthalten|içermek|to contain
+B1|v|entlassen|hat entlassen|işten çıkarmak; taburcu etmek|to dismiss; to discharge
+B1|v|sich entschließen|hat sich entschlossen|karar vermek|to decide
+A2|v|entschuldigen|hat entschuldigt|affetmek, mazur görmek|to excuse
+B1|v|entsorgen|hat entsorgt|atmak, bertaraf etmek|to dispose of
+B1|v|entstehen|ist entstanden|oluşmak, ortaya çıkmak|to arise
+B1|v|enttäuschen|hat enttäuscht|hayal kırıklığına uğratmak|to disappoint
+B1|v|entwickeln|hat entwickelt|geliştirmek|to develop
+B1|v|sich ereignen|hat sich ereignet|meydana gelmek|to occur
+B1|v|erfahren|hat erfahren|öğrenmek, duymak|to find out, learn
+B1|v|erfinden|hat erfunden|icat etmek|to invent
+B1|v|erfüllen|hat erfüllt|yerine getirmek|to fulfil
+B1|v|ergänzen|hat ergänzt|tamamlamak|to complete, add
+B1|v|erhalten|hat erhalten|almak, elde etmek|to receive
+B1|v|erhöhen|hat erhöht|artırmak|to raise, increase
+A2|v|sich erholen|hat sich erholt|dinlenmek, iyileşmek|to recover, relax
+B1|v|erinnern|hat erinnert|hatırlatmak|to remind
+A2|v|sich erkälten|hat sich erkältet|üşütmek|to catch a cold
+B1|v|erkennen|hat erkannt|tanımak, fark etmek|to recognise
+B1|v|sich erkundigen|hat sich erkundigt|bilgi almak, sormak|to enquire
+A2|v|erleben|hat erlebt|yaşamak, deneyimlemek|to experience
+B1|v|erledigen|hat erledigt|halletmek|to deal with, get done
+B1|v|erleichtern|hat erleichtert|kolaylaştırmak|to make easier
+B1|v|ernähren|hat ernährt|beslemek|to feed, nourish
+B1|v|eröffnen|hat eröffnet|açmak (yeni)|to open
+B1|v|erschrecken|hat erschreckt|korkutmak|to frighten
+B1|v|ersetzen|hat ersetzt|yerine koymak; karşılamak|to replace; to compensate
+B1|v|erstellen|hat erstellt|oluşturmak|to create
+B1|v|erwarten|hat erwartet|beklemek|to expect
+B1|v|erziehen|hat erzogen|yetiştirmek, eğitmek|to bring up
+A2|v|fallen|ist gefallen|düşmek|to fall
+A2|v|fangen|hat gefangen|yakalamak|to catch
+B1|v|fassen|hat gefasst|tutmak, kavramak|to grasp, hold
+A2|v|faulenzen|hat gefaulenzt|tembellik etmek|to laze about
+A1|v|fehlen|hat gefehlt|eksik olmak|to be missing
+A1|v|feiern|hat gefeiert|kutlamak|to celebrate
+A1|v|fernsehen|hat ferngesehen|televizyon izlemek|to watch TV
+B1|v|festhalten|hat festgehalten|sıkıca tutmak|to hold on to
+B1|v|festlegen|hat festgelegt|belirlemek|to determine, set
+B1|v|festsetzen|hat festgesetzt|belirlemek (tarih, fiyat)|to fix, set
+B1|v|feststehen|hat festgestanden|kesinleşmiş olmak|to be certain
+B1|v|feststellen|hat festgestellt|tespit etmek|to establish, notice
+B1|v|finanzieren|hat finanziert|finanse etmek|to finance
+B1|v|fliehen|ist geflohen|kaçmak|to flee
+B1|v|fließen|ist geflossen|akmak|to flow
+A2|v|folgen|ist gefolgt|takip etmek|to follow
+B1|v|fordern|hat gefordert|talep etmek|to demand
+B1|v|fortsetzen|hat fortgesetzt|sürdürmek|to continue
+A1|v|fotografieren|hat fotografiert|fotoğraf çekmek|to photograph
+B1|v|fressen|hat gefressen|yemek (hayvan)|to eat (animals)
+A2|v|frieren|hat gefroren|üşümek; donmak|to be cold; to freeze
+A1|v|frühstücken|hat gefrühstückt|kahvaltı yapmak|to have breakfast
+A1|v|fühlen|hat gefühlt|hissetmek|to feel
+B1|v|führen|hat geführt|yönetmek; götürmek|to lead, guide
+A2|v|funktionieren|hat funktioniert|çalışmak (cihaz)|to work, function
+B1|v|sich fürchten|hat sich gefürchtet|korkmak|to be afraid
+A2|v|füttern|hat gefüttert|beslemek (hayvan)|to feed
+B1|v|garantieren|hat garantiert|garanti etmek|to guarantee
+A2|v|geboren werden|ist geboren worden|doğmak|to be born
+B1|v|gebrauchen|hat gebraucht|kullanmak|to use
+B1|v|sich etwas gefallen lassen|hat sich etwas gefallen lassen|katlanmak, boyun eğmek|to put up with something
+B1|v|gelingen|ist gelungen|başarılı olmak|to succeed
+B1|v|gelten|hat gegolten|geçerli olmak|to be valid
+B1|v|genehmigen|hat genehmigt|onaylamak, izin vermek|to approve
+B1|v|genießen|hat genossen|keyfini çıkarmak|to enjoy
+B1|v|genügen|hat genügt|yetmek|to be enough
+B1|v|geschehen|ist geschehen|olmak, meydana gelmek|to happen
+B1|v|gewöhnen|hat gewöhnt|alıştırmak|to accustom
+A2|v|gratulieren|hat gratuliert|tebrik etmek|to congratulate
+B1|v|greifen|hat gegriffen|kavramak, tutmak|to grab
+A2|v|grillen|hat gegrillt|mangal yapmak|to barbecue
+B1|v|gründen|hat gegründet|kurmak|to found
+A2|v|grüßen|hat gegrüßt|selamlamak|to greet
+A2|v|gucken|hat geguckt|bakmak|to look
+B1|v|hageln|hat gehagelt|dolu yağmak|to hail
+A2|v|halten|hat gehalten|tutmak; durmak|to hold; to stop
+B1|v|handeln|hat gehandelt|ticaret yapmak; davranmak|to trade; to act
+A2|v|hängen|hat gehangen|asılı olmak; asmak|to hang
+A2|v|hassen|hat gehasst|nefret etmek|to hate
+B1|v|heben|hat gehoben|kaldırmak|to lift
+A1|v|heiraten|hat geheiratet|evlenmek|to marry
+A2|v|heizen|hat geheizt|ısıtmak|to heat
+B1|v|herstellen|hat hergestellt|üretmek|to produce
+B1|v|runterwerfen|hat runtergeworfen|aşağı atmak|to throw down
+B1|v|hinterlassen|hat hinterlassen|bırakmak (mesaj, iz)|to leave (behind)
+B1|v|hinweisen|hat hingewiesen|işaret etmek, dikkat çekmek|to point out
+A2|v|hochladen|hat hochgeladen|yüklemek (dosya)|to upload
+A1|v|holen|hat geholt|getirmek, almak|to fetch
+A2|v|hupen|hat gehupt|korna çalmak|to honk
+A2|v|husten|hat gehustet|öksürmek|to cough
+A2|v|informieren|hat informiert|bilgilendirmek|to inform
+A2|v|installieren|hat installiert|kurmak, yüklemek|to install
+B1|v|integrieren|hat integriert|entegre etmek|to integrate
+B1|v|interessieren|hat interessiert|ilgilendirmek|to interest
+B1|v|sich irren|hat sich geirrt|yanılmak|to be mistaken
+A2|v|kämpfen|hat gekämpft|savaşmak, mücadele etmek|to fight
+A2|v|kaputtgehen|ist kaputtgegangen|bozulmak|to break (down)
+A2|v|kaputtmachen|hat kaputtgemacht|bozmak|to break
+A1|v|kennenlernen|hat kennengelernt|tanışmak|to get to know
+B1|v|klagen|hat geklagt|şikâyet etmek; dava açmak|to complain; to sue
+A2|v|klappen|hat geklappt|yolunda gitmek|to work out
+B1|v|klären|hat geklärt|açıklığa kavuşturmak|to clarify
+A2|v|kleben|hat geklebt|yapıştırmak|to stick, glue
+A2|v|klettern|ist geklettert|tırmanmak|to climb
+A2|v|klicken|hat geklickt|tıklamak|to click
+A2|v|klingeln|hat geklingelt|zil çalmak|to ring
+A2|v|klingen|hat geklungen|kulağa gelmek|to sound
+A2|v|klopfen|hat geklopft|vurmak, çalmak (kapı)|to knock
+B1|v|konsumieren|hat konsumiert|tüketmek|to consume
+A2|v|kontrollieren|hat kontrolliert|kontrol etmek|to check
+B1|v|sich konzentrieren|hat sich konzentriert|odaklanmak|to concentrate
+A2|v|kopieren|hat kopiert|kopyalamak|to copy
+A2|v|korrigieren|hat korrigiert|düzeltmek|to correct
+A2|v|kriegen|hat gekriegt|almak|to get
+B1|v|kritisieren|hat kritisiert|eleştirmek|to criticise
+A2|v|küssen|hat geküsst|öpmek|to kiss
+A2|v|lächeln|hat gelächelt|gülümsemek|to smile
+A1|v|lachen|hat gelacht|gülmek|to laugh
+A2|v|landen|ist gelandet|inmek (uçak)|to land
+A2|v|sich langweilen|hat sich gelangweilt|sıkılmak|to be bored
+A2|v|lassen|hat gelassen|bırakmak; -tırmak|to let; to leave
+A1|v|leben|hat gelebt|yaşamak|to live
+A1|v|legen|hat gelegt|koymak (yatay)|to put, lay
+B1|v|leiden|hat gelitten|acı çekmek|to suffer
+B1|v|leisten|hat geleistet|başarmak; karşılayabilmek|to achieve; to afford
+B1|v|leiten|hat geleitet|yönetmek|to lead, manage
+A2|v|liefern|hat geliefert|teslim etmek|to deliver
+A2|v|loben|hat gelobt|övmek|to praise
+B1|v|sich lohnen|hat sich gelohnt|değmek|to be worth it
+A2|v|losfahren|ist losgefahren|yola çıkmak|to set off
+A2|v|löschen|hat gelöscht|silmek; söndürmek|to delete; to extinguish
+A2|v|lösen|hat gelöst|çözmek|to solve
+A2|v|lügen|hat gelogen|yalan söylemek|to lie
+A2|v|malen|hat gemalt|resim yapmak|to paint
+B1|v|markieren|hat markiert|işaretlemek|to mark
+A1|v|meinen|hat gemeint|düşünmek, kastetmek|to think, mean
+B1|v|melden|hat gemeldet|bildirmek|to report
+A2|v|merken|hat gemerkt|fark etmek|to notice
+B1|v|messen|hat gemessen|ölçmek|to measure
+A2|v|mischen|hat gemischt|karıştırmak|to mix
+A2|v|mitteilen|hat mitgeteilt|bildirmek|to inform
+A1|v|möchten|hat gemocht|istemek (kibar)|would like
+A2|v|nachdenken|hat nachgedacht|düşünmek|to think about
+B1|v|nachschlagen|hat nachgeschlagen|(sözlükte) bakmak|to look up
+A2|v|nähen|hat genäht|dikmek|to sew
+B1|v|sich nähern|hat sich genähert|yaklaşmak|to approach
+B1|v|nennen|hat genannt|adlandırmak|to name, call
+A2|v|notieren|hat notiert|not almak|to note down
+B1|v|nutzen|hat genutzt|kullanmak, yararlanmak|to use
+B1|v|nützen|hat genützt|yararlı olmak|to be of use
+B1|v|veröffentlichen|hat veröffentlicht|yayımlamak|to publish
+A2|v|operieren|hat operiert|ameliyat etmek|to operate
+B1|v|ordnen|hat geordnet|düzenlemek|to arrange
+A2|v|organisieren|hat organisiert|düzenlemek, organize etmek|to organise
+A1|v|packen|hat gepackt|toplamak (bavul)|to pack
+A2|v|passen|hat gepasst|uymak|to fit, suit
+A2|v|pflanzen|hat gepflanzt|dikmek (bitki)|to plant
+B1|v|pflegen|hat gepflegt|bakmak|to care for
+A2|v|planen|hat geplant|planlamak|to plan
+B1|v|präsentieren|hat präsentiert|sunmak|to present
+A2|v|probieren|hat probiert|denemek, tatmak|to try, taste
+B1|v|produzieren|hat produziert|üretmek|to produce
+B1|v|protestieren|hat protestiert|protesto etmek|to protest
+B1|v|prüfen|hat geprüft|kontrol etmek, sınamak|to check, test
+A2|v|sich rasieren|hat sich rasiert|tıraş olmak|to shave
+A2|v|raten|hat geraten|tavsiye etmek; tahmin etmek|to advise; to guess
+A1|v|rauchen|hat geraucht|sigara içmek|to smoke
+A2|v|reagieren|hat reagiert|tepki vermek|to react
+B1|v|realisieren|hat realisiert|gerçekleştirmek|to realise (carry out)
+A2|v|rechnen|hat gerechnet|hesaplamak|to calculate
+A2|v|reden|hat geredet|konuşmak|to talk
+B1|v|reduzieren|hat reduziert|azaltmak|to reduce
+B1|v|regeln|hat geregelt|düzenlemek|to regulate, sort out
+B1|v|reichen|hat gereicht|yetmek; uzatmak|to be enough; to pass
+B1|v|reinigen|hat gereinigt|temizlemek|to clean
+A2|v|reiten|ist geritten|ata binmek|to ride (a horse)
+A2|v|rennen|ist gerannt|koşmak|to run
+A1|v|reservieren|hat reserviert|rezerve etmek|to reserve
+A2|v|retten|hat gerettet|kurtarmak|to save, rescue
+A2|v|riechen|hat gerochen|kokmak; koklamak|to smell
+A2|v|rufen|hat gerufen|seslenmek, çağırmak|to call
+A2|v|sammeln|hat gesammelt|toplamak, biriktirmek|to collect
+B1|v|schaden|hat geschadet|zarar vermek|to harm
+A2|v|schaffen|hat geschafft|başarmak|to manage
+B1|v|schalten|hat geschaltet|açmak/kapamak; vites değiştirmek|to switch; to change gear
+B1|v|schätzen|hat geschätzt|tahmin etmek; takdir etmek|to estimate; to appreciate
+A2|v|schauen|hat geschaut|bakmak|to look
+A2|v|zuschauen|hat zugeschaut|seyretmek|to watch
+B1|v|sich scheiden lassen|hat sich scheiden lassen|boşanmak|to get divorced
+A2|v|scheinen|hat geschienen|parlamak; görünmek|to shine; to seem
+A2|v|schenken|hat geschenkt|hediye etmek|to give (as a present)
+A2|v|schieben|hat geschoben|itmek|to push
+A2|v|schießen|hat geschossen|ateş etmek; şut çekmek|to shoot
+A2|v|schimpfen|hat geschimpft|azarlamak, söylenmek|to scold, grumble
+A2|v|schlagen|hat geschlagen|vurmak|to hit, beat
+A1|v|schmecken|hat geschmeckt|tadı olmak|to taste
+B1|v|verschmutzen|hat verschmutzt|kirletmek|to pollute
+A2|v|aufschreiben|hat aufgeschrieben|yazmak, not etmek|to write down
+A2|v|schreien|hat geschrien|bağırmak|to scream
+B1|v|schütteln|hat geschüttelt|sallamak|to shake
+B1|v|schützen|hat geschützt|korumak|to protect
+B1|v|schweigen|hat geschwiegen|susmak|to be silent
+A2|v|schwitzen|hat geschwitzt|terlemek|to sweat
+B1|v|senden|hat gesendet|göndermek; yayınlamak|to send; to broadcast
+A2|v|sich setzen|hat sich gesetzt|oturmak|to sit down
+B1|v|sichern|hat gesichert|güvenceye almak; kaydetmek|to secure; to save (data)
+B1|v|siegen|hat gesiegt|kazanmak|to win
+B1|v|sinken|ist gesunken|batmak; düşmek|to sink; to fall
+A1|v|sollen|hat gesollt|-meli|should, to be supposed to
+B1|v|sorgen|hat gesorgt|ilgilenmek, sağlamak|to take care of
+A2|v|spazieren gehen|ist spazieren gegangen|yürüyüşe çıkmak|to go for a walk
+A2|v|speichern|hat gespeichert|kaydetmek|to save
+A2|v|springen|ist gesprungen|atlamak|to jump
+A2|v|spülen|hat gespült|bulaşık yıkamak; durulamak|to wash up; to rinse
+B1|v|spüren|hat gespürt|hissetmek|to feel, sense
+B1|v|stammen|hat gestammt|-den gelmek, kökenli olmak|to come from
+A2|v|starten|ist gestartet|başlamak; kalkmak|to start; to take off
+B1|v|stattfinden|hat stattgefunden|gerçekleşmek|to take place
+A2|v|staubsaugen|hat gestaubsaugt|elektrik süpürgesi ile süpürmek|to vacuum
+B1|v|stechen|hat gestochen|sokmak, batırmak|to sting, prick
+A2|v|stecken|hat gesteckt|sokmak, takmak|to put, insert
+A2|v|stehen bleiben|ist stehen geblieben|durmak|to stop
+A2|v|stehlen|hat gestohlen|çalmak|to steal
+A2|v|steigen|ist gestiegen|çıkmak; yükselmek|to climb; to rise
+A2|v|stellen|hat gestellt|koymak (dikey)|to put, place
+A2|v|sterben|ist gestorben|ölmek|to die
+A2|v|stimmen|hat gestimmt|doğru olmak; oy vermek|to be correct; to vote
+A2|v|stinken|hat gestunken|pis kokmak|to stink
+A2|v|stoppen|hat gestoppt|durdurmak|to stop
+A2|v|stören|hat gestört|rahatsız etmek|to disturb
+B1|v|sich stoßen|hat sich gestoßen|çarpmak|to bump (oneself)
+B1|v|streiken|hat gestreikt|grev yapmak|to strike
+A2|v|sich streiten|hat sich gestritten|tartışmak, kavga etmek|to argue
+A2|v|studieren|hat studiert|üniversitede okumak|to study (at university)
+B1|v|stürzen|ist gestürzt|düşmek|to fall
+A2|v|tanken|hat getankt|benzin almak|to fill up (fuel)
+B1|v|tauchen|ist getaucht|dalmak|to dive
+A2|v|tauschen|hat getauscht|değiş tokuş etmek|to swap
+A2|v|teilen|hat geteilt|paylaşmak; bölmek|to share; to divide
+A1|v|telefonieren|hat telefoniert|telefonla konuşmak|to phone
+A2|v|testen|hat getestet|test etmek|to test
+A2|v|tippen|hat getippt|yazmak (klavye); tahmin etmek|to type; to guess
+A2|v|tragen|hat getragen|taşımak; giymek|to carry; to wear
+A2|v|trainieren|hat trainiert|antrenman yapmak|to train
+A2|v|träumen|hat geträumt|rüya görmek; hayal etmek|to dream
+B1|v|treiben|hat getrieben|(spor) yapmak; sürmek|to do (sport); to drive
+A2|v|sich trennen|hat sich getrennt|ayrılmak|to separate
+B1|v|treten|hat getreten|tekmelemek; basmak|to kick; to step
+A2|v|trocknen|hat getrocknet|kurutmak; kurumak|to dry
+A1|v|tun|hat getan|yapmak|to do
+A2|v|üben|hat geübt|alıştırma yapmak|to practise
+B1|v|überfahren|hat überfahren|ezmek (araçla)|to run over
+A2|v|überholen|hat überholt|sollamak|to overtake
+B1|v|überlegen|hat überlegt|düşünmek, tartmak|to think about, consider
+A2|v|übernachten|hat übernachtet|gecelemek|to stay overnight
+B1|v|übernehmen|hat übernommen|üstlenmek|to take over
+B1|v|überprüfen|hat überprüft|kontrol etmek|to check
+B1|v|überqueren|hat überquert|karşıya geçmek|to cross
+A2|v|überraschen|hat überrascht|şaşırtmak|to surprise
+B1|v|überreden|hat überredet|ikna etmek|to persuade
+A2|v|übersetzen|hat übersetzt|çevirmek|to translate
+A2|v|überweisen|hat überwiesen|havale etmek; sevk etmek|to transfer; to refer
+A2|v|umarmen|hat umarmt|sarılmak|to hug
+A2|v|sich umdrehen|hat sich umgedreht|arkasına dönmek|to turn around
+B1|v|umgehen|ist umgegangen|davranmak, başa çıkmak|to deal with, handle
+A2|v|umtauschen|hat umgetauscht|değiştirmek (ürün)|to exchange
+A1|v|umziehen|ist umgezogen|taşınmak|to move (house)
+A2|v|sich umziehen|hat sich umgezogen|üstünü değiştirmek|to get changed
+B1|v|unterbrechen|hat unterbrochen|kesintiye uğratmak|to interrupt
+B1|v|unterlassen|hat unterlassen|yapmamak, kaçınmak|to refrain from
+B1|v|unternehmen|hat unternommen|yapmak, girişmek|to undertake, do
+A2|v|unterrichten|hat unterrichtet|ders vermek|to teach
+B1|v|unterscheiden|hat unterschieden|ayırt etmek|to distinguish
+A2|v|unterschreiben|hat unterschrieben|imzalamak|to sign
+B1|v|unterstreichen|hat unterstrichen|altını çizmek|to underline
+B1|v|unterstützen|hat unterstützt|desteklemek|to support
+A2|v|untersuchen|hat untersucht|incelemek; muayene etmek|to examine
+B1|v|verursachen|hat verursacht|neden olmak|to cause
+A2|v|sich verabschieden|hat sich verabschiedet|vedalaşmak|to say goodbye
+A2|v|sich verändern|hat sich verändert|değişmek|to change
+B1|v|sich verbessern|hat sich verbessert|ilerlemek, iyileşmek|to improve
+A2|v|verbinden|hat verbunden|bağlamak|to connect
+B1|v|verbrauchen|hat verbraucht|tüketmek|to consume
+B1|v|sich verbrennen|hat sich verbrannt|yanmak (vücut)|to burn oneself
+A2|v|verbringen|hat verbracht|geçirmek (zaman)|to spend (time)
+B1|v|vereinbaren|hat vereinbart|kararlaştırmak|to agree, arrange
+B1|v|sich vergnügen|hat sich vergnügt|eğlenmek|to enjoy oneself
+B1|v|vergrößern|hat vergrößert|büyütmek|to enlarge
+B1|v|verhaften|hat verhaftet|tutuklamak|to arrest
+B1|v|sich verhalten|hat sich verhalten|davranmak|to behave
+B1|v|verhindern|hat verhindert|engellemek|to prevent
+A1|v|verkaufen|hat verkauft|satmak|to sell
+B1|v|verlangen|hat verlangt|talep etmek|to demand
+A2|v|verlängern|hat verlängert|uzatmak|to extend
+A2|v|verlassen|hat verlassen|terk etmek|to leave
+B1|v|sich verlaufen|hat sich verlaufen|yolunu kaybetmek|to get lost
+A2|v|sich verletzen|hat sich verletzt|yaralanmak|to injure oneself
+A2|v|sich verlieben|hat sich verliebt|âşık olmak|to fall in love
+A1|v|vermieten|hat vermietet|kiraya vermek|to rent out
+A2|v|vermissen|hat vermisst|özlemek|to miss
+B1|v|vermuten|hat vermutet|tahmin etmek|to suppose
+B1|v|verpacken|hat verpackt|paketlemek|to pack, wrap
+A2|v|verpassen|hat verpasst|kaçırmak|to miss
+B1|v|verpflegen|hat verpflegt|yemek vermek, beslemek|to feed, cater for
+B1|v|verraten|hat verraten|ele vermek; ihanet etmek|to reveal; to betray
+A2|v|verreisen|ist verreist|seyahate çıkmak|to go away (travel)
+B1|v|versäumen|hat versäumt|kaçırmak, ihmal etmek|to miss
+A2|v|verschieben|hat verschoben|ertelemek|to postpone
+B1|v|verschreiben|hat verschrieben|reçete etmek|to prescribe
+B1|v|verschwinden|ist verschwunden|kaybolmak|to disappear
+B1|v|versichern|hat versichert|sigortalamak; temin etmek|to insure; to assure
+A2|v|versprechen|hat versprochen|söz vermek|to promise
+B1|v|sich verstecken|hat sich versteckt|saklanmak|to hide
+B1|v|sich verstehen|hat sich verstanden|anlaşmak|to get on (with)
+B1|v|verteilen|hat verteilt|dağıtmak|to distribute
+B1|v|vertrauen|hat vertraut|güvenmek|to trust
+B1|v|vertreten|hat vertreten|temsil etmek; vekâlet etmek|to represent; to stand in for
+B1|v|verurteilen|hat verurteilt|mahkûm etmek|to sentence
+B1|v|verwechseln|hat verwechselt|karıştırmak|to confuse, mix up
+A2|v|verwenden|hat verwendet|kullanmak|to use
+A2|v|verzeihen|hat verziehen|affetmek|to forgive
+A2|v|sich vorbereiten|hat sich vorbereitet|hazırlanmak|to prepare
+A2|v|vorhaben|hat vorgehabt|planlamak, niyetinde olmak|to plan, intend
+B1|v|vorkommen|ist vorgekommen|olmak, meydana gelmek|to occur
+A2|v|vorlesen|hat vorgelesen|sesli okumak|to read aloud
+A2|v|wachsen|ist gewachsen|büyümek|to grow
+A2|v|wählen|hat gewählt|seçmek; oy vermek; tuşlamak|to choose; to vote; to dial
+A2|v|wandern|ist gewandert|doğa yürüyüşü yapmak|to hike
+A2|v|warnen|hat gewarnt|uyarmak|to warn
+A2|v|sich waschen|hat sich gewaschen|yıkanmak|to wash (oneself)
+A2|v|wechseln|hat gewechselt|değiştirmek; bozdurmak|to change
+A2|v|wecken|hat geweckt|uyandırmak|to wake (someone)
+A2|v|wehtun|hat wehgetan|acıtmak|to hurt
+B1|v|sich weigern|hat sich geweigert|reddetmek|to refuse
+A2|v|weinen|hat geweint|ağlamak|to cry
+B1|v|wenden|hat gewendet|çevirmek, dönmek|to turn
+A1|v|werden|ist geworden|olmak|to become
+A2|v|werfen|hat geworfen|atmak|to throw
+B1|v|wetten|hat gewettet|bahse girmek|to bet
+A2|v|wiegen|hat gewogen|tartmak; ağırlığında olmak|to weigh
+A2|v|winken|hat gewinkt|el sallamak|to wave
+B1|v|wirken|hat gewirkt|etki etmek|to have an effect
+B1|v|sich wundern|hat sich gewundert|şaşırmak|to be surprised
+A2|v|sich wünschen|hat sich gewünscht|dilemek|to wish for
+A1|v|zahlen|hat gezahlt|ödemek|to pay
+A2|v|zählen|hat gezählt|saymak|to count
+A2|v|zeichnen|hat gezeichnet|çizmek|to draw
+A2|v|zelten|hat gezeltet|kamp yapmak|to camp
+B1|v|zerstören|hat zerstört|yok etmek|to destroy
+A1|v|ziehen|hat gezogen|çekmek|to pull
+A2|v|zubereiten|hat zubereitet|hazırlamak (yemek)|to prepare (food)
+B1|v|zugehen|ist zugegangen|yaklaşmak; kapanmak|to approach; to close
+A2|v|zuhören|hat zugehört|dinlemek|to listen
+A2|v|zumachen|hat zugemacht|kapatmak|to close
+B1|v|zurechtkommen|ist zurechtgekommen|başa çıkmak|to cope
+A2|v|zusagen|hat zugesagt|kabul etmek, söz vermek|to accept, agree
+B1|v|zusammenfassen|hat zusammengefasst|özetlemek|to summarise
+B1|v|zu sein|ist zu gewesen|kapalı olmak|to be closed
+B1|v|zweifeln|hat gezweifelt|şüphe etmek|to doubt
+B1|v|sich aufregen|hat sich aufgeregt|heyecanlanmak, sinirlenmek|to get worked up
+B1|v|festnehmen|hat festgenommen|tutuklamak|to arrest
+B1|v|gießen|hat gegossen|sulamak; dökmek|to water; to pour
+B1|v|herausfinden|hat herausgefunden|bulmak, öğrenmek|to find out
+A2|v|herunterladen|hat heruntergeladen|indirmek (dosya)|to download
+A2|v|leidtun|hat leidgetan|üzgün olmak (bir şey için)|to be sorry
+B1|v|sich merken|hat sich gemerkt|aklında tutmak|to remember
+A1|v|parken|hat geparkt|park etmek|to park
+A1|v|regnen|hat geregnet|yağmur yağmak|to rain
+A2|v|sich schminken|hat sich geschminkt|makyaj yapmak|to put on make-up
+A1|v|schneien|hat geschneit|kar yağmak|to snow
+A2|v|schneiden|hat geschnitten|kesmek|to cut
+A2|v|siezen|hat gesiezt|"siz" diye hitap etmek|to address as "Sie"
+B1|v|transportieren|hat transportiert|taşımak|to transport
+B1|v|übertreiben|hat übertrieben|abartmak|to exaggerate
+B1|v|zwingen|hat gezwungen|zorlamak|to force
+B1|v|in Pension gehen|ist in Pension gegangen|emekli olmak|to retire`},
 {id:'adjektive',de:'Adjektive',tr:'Sıfatlar',en:'Adjectives',d:`A1|adj|groß|größer|büyük; uzun boylu|big; tall
 A1|adj|klein|kleiner|küçük|small
 A1|adj|gut|besser|iyi|good
@@ -774,80 +2865,450 @@ B1|adj|selbstständig|selbstständiger|bağımsız; serbest çalışan|independe
 B2|adj|nachhaltig|nachhaltiger|sürdürülebilir|sustainable
 B2|adj|umstritten|umstrittener|tartışmalı|controversial
 B2|adj|ausreichend|–|yeterli|sufficient
-B2|adj|vielfältig|vielfältiger|çeşitli|diverse`}];
+B2|adj|vielfältig|vielfältiger|çeşitli|diverse
+A1|adj|lang|länger|uzun|long
+A1|adj|kurz|kürzer|kısa|short
+A1|adj|jung|jünger|genç|young
+A1|adj|heiß|heißer|sıcak|hot
+A1|adj|leicht|leichter|kolay; hafif|easy; light
+A1|adj|schwer|schwerer|zor; ağır|difficult; heavy
+A1|adj|richtig|–|doğru|right, correct
+A1|adj|falsch|–|yanlış|wrong
+A1|adj|voll|voller|dolu|full
+A1|adj|leer|leerer|boş|empty
+A2|adj|laut|lauter|gürültülü|loud
+A2|adj|leise|leiser|sessiz|quiet
+A2|adj|sauber|sauberer|temiz|clean
+A2|adj|schmutzig|schmutziger|kirli|dirty
+A2|adj|gesund|gesünder|sağlıklı|healthy
+A2|adj|nett|netter|nazik, hoş|nice, kind
+A2|adj|freundlich|freundlicher|cana yakın|friendly
+A2|adj|lecker|leckerer|lezzetli|tasty
+A2|adj|wichtig|wichtiger|önemli|important
+A2|adj|möglich|–|mümkün|possible
+B1|adj|neugierig|neugieriger|meraklı|curious
+B1|adj|geduldig|geduldiger|sabırlı|patient
+B1|adj|zufrieden|zufriedener|memnun|satisfied
+B1|adj|pünktlich|pünktlicher|dakik|punctual
+B1|adj|überrascht|–|şaşırmış|surprised
+B2|adj|offensichtlich|–|açık, belli|obvious
+B2|adj|vorläufig|–|geçici|provisional
+B2|adj|zuständig|–|yetkili, sorumlu|responsible, in charge
+B2|adj|anspruchsvoll|anspruchsvoller|zorlu, talepkâr|demanding
+B2|adj|erheblich|–|önemli ölçüde|considerable
+B1|adj|abhängig||bağımlı, bağlı|dependent
+B1|adj|absolut||kesinlikle, mutlak|absolute(ly)
+B1|adj|abwesend||yok, mevcut olmayan|absent
+A2|adj|ähnlich||benzer|similar
+A2|adj|aktiv||aktif, etkin|active
+A2|adj|aktuell||güncel|current, up to date
+B1|adj|allgemein||genel|general
+B1|adj|alltäglich||gündelik, sıradan|everyday, ordinary
+B1|adj|alternativ||alternatif|alternative
+A2|adj|angenehm||hoş, rahat|pleasant
+A2|adj|ängstlich||korkak, endişeli|anxious, fearful
+B1|adj|anstrengend||yorucu|exhausting
+B1|adj|anwesend||mevcut, hazır bulunan|present
+A2|adj|arbeitslos||işsiz|unemployed
+B1|adj|ärgerlich||sinir bozucu; kızgın|annoying; annoyed
+A2|adj|arm|ärmer|fakir|poor
+B1|adj|aufmerksam||dikkatli|attentive
+B1|adj|ausgebildet||eğitimli, kalifiye|trained, qualified
+A2|adj|ausgezeichnet||mükemmel|excellent
+B1|adj|äußerlich||dış, haricî|external
+A2|adj|automatisch||otomatik|automatic
+B1|adj|befreit||muaf; kurtulmuş|exempt; freed
+B1|adj|befriedigend||tatmin edici; orta (not)|satisfactory
+B1|adj|begeistert||çok hevesli, hayran|enthusiastic
+B1|adj|begrenzt||sınırlı|limited
+A1|adj|bekannt||tanınmış, bilinen|known, famous
+B1|adj|beliebt||sevilen, popüler|popular
+A2|adj|bequem||rahat|comfortable
+A2|adj|bereit||hazır|ready
+A2|adj|beruflich||mesleki|professional
+A2|adj|berufstätig||çalışan|employed, working
+A2|adj|berühmt||ünlü|famous
+A2|adj|bestimmt||belirli; kesinlikle|certain; definitely
+A2|adj|betrunken||sarhoş|drunk
+B1|adj|bio||organik|organic
+A2|adj|bitter||acı|bitter
+A2|adj|blass||solgun|pale
+A2|adj|blind||kör|blind
+A2|adj|blond||sarışın|blond
+A2|adj|böse||kötü; kızgın|bad, evil; angry
+A2|adj|breit||geniş|wide
+A2|adj|dankbar||minnettar|grateful
+B1|adj|dauernd||sürekli|constant(ly)
+A2|adj|deutlich||açık, net|clear
+B1|adj|dicht||sık, yoğun; sızdırmaz|dense; tight
+A1|adj|dick|dicker|kalın; şişman|thick; fat
+A2|adj|digital||dijital|digital
+A2|adj|direkt||doğrudan|direct(ly)
+A2|adj|doppelt||çift, iki kat|double
+A2|adj|dringend||acil|urgent
+A2|adj|dumm|dümmer|aptal|stupid
+A1|adj|dünn||ince|thin
+B1|adj|durchschnittlich||ortalama|average
+A2|adj|durstig||susamış|thirsty
+A2|adj|echt||gerçek, hakiki|real, genuine
+B1|adj|eckig||köşeli|angular
+A2|adj|eilig||acele|urgent, in a hurry
+B1|adj|eindeutig||açık, kesin|clear, unambiguous
+B1|adj|einheitlich||birörnek|uniform
+A2|adj|einsam||yalnız|lonely
+B1|adj|einverstanden||hemfikir, razı|agreed
+A2|adj|einzeln||tek tek|single, individual
+A2|adj|elegant||şık, zarif|elegant
+A2|adj|elektrisch||elektrikli|electric
+B1|adj|elektronisch||elektronik|electronic
+B1|adj|endgültig||kesin, nihai|final
+A2|adj|eng||dar|narrow, tight
+B1|adj|unentschieden||berabere; kararsız|drawn (game); undecided
+B1|adj|entschlossen||kararlı|determined
+B1|adj|entspannend||rahatlatıcı|relaxing
+B1|adj|erfolgreich||başarılı|successful
+B1|adj|erforderlich||gerekli|necessary
+A2|adj|erkältet||soğuk algınlığı olan|having a cold
+A2|adj|ernst||ciddi|serious
+B1|adj|ernsthaft||ciddi|serious(ly)
+B1|adj|erschöpft||bitkin|exhausted
+A2|adj|erwachsen||yetişkin|grown-up
+B1|adj|ewig||sonsuz|eternal
+B1|adj|extrem||aşırı|extreme
+A2|adj|fair||adil|fair
+B1|adj|fällig||vadesi gelmiş|due
+A2|adj|fantastisch||harika|fantastic
+A2|adj|farbig||renkli|coloured
+A2|adj|faul||tembel; çürük|lazy; rotten
+A1|adj|fertig||hazır; bitmiş|ready; finished
+B1|adj|fest||sıkı, sabit|firm, fixed
+A2|adj|fett||yağlı|fatty
+A2|adj|feucht||nemli|damp
+B1|adj|finanziell||mali|financial
+A2|adj|flach||düz, yassı|flat
+A2|adj|fleißig||çalışkan|hard-working
+B1|adj|flexibel||esnek|flexible
+B1|adj|fließend||akıcı|fluent
+B1|adj|folgend||aşağıdaki, sonraki|following
+A2|adj|frech||şımarık, yüzsüz|cheeky
+A1|adj|frei||serbest; boş; ücretsiz|free
+B1|adj|freiwillig||gönüllü|voluntary
+A2|adj|fremd||yabancı|foreign, strange
+A1|adj|frisch||taze|fresh
+A1|adj|froh||memnun|glad
+A2|adj|fröhlich||neşeli|cheerful
+A1|adj|früh||erken|early
+A2|adj|furchtbar||korkunç|terrible
+B1|adj|geehrt||sayın|dear (in letters), honoured
+B1|adj|geeignet||uygun|suitable
+A2|adj|gefährlich||tehlikeli|dangerous
+A2|adj|geheim||gizli|secret
+A2|adj|gemeinsam||ortak; birlikte|common; together
+A2|adj|gemütlich||rahat, samimi|cosy
+A2|adj|genau||tam; kesin|exact(ly)
+B1|adj|gerecht||adil|fair, just
+B1|adj|gering||az, düşük|low, small
+A2|adj|geschieden||boşanmış|divorced
+B1|adj|gespannt||meraklı; gergin|curious, eager
+B1|adj|gewohnt||alışık|used to
+B1|adj|gewöhnlich||sıradan; genellikle|usual(ly)
+A2|adj|giftig||zehirli|poisonous
+A2|adj|glatt||kaygan; düz|slippery; smooth
+B1|adj|gleichberechtigt||eşit haklara sahip|having equal rights
+B1|adj|gründlich||esaslı, titiz|thorough
+A2|adj|gültig||geçerli|valid
+A2|adj|günstig||uygun, ucuz|cheap, favourable
+B1|adj|haltbar||dayanıklı|durable
+A2|adj|hart|härter|sert|hard
+A2|adj|hässlich||çirkin|ugly
+A2|adj|heimlich||gizlice|secret(ly)
+B1|adj|historisch||tarihî|historic(al)
+A1|adj|hoch|höher|yüksek|high
+A2|adj|hübsch||güzel, hoş|pretty
+A2|adj|hungrig||aç|hungry
+A2|adj|ideal||ideal|ideal
+B1|adj|illegal||yasa dışı|illegal
+B1|adj|individuell||bireysel|individual
+A2|adj|intelligent||zeki|intelligent
+B1|adj|intensiv||yoğun|intensive
+A1|adj|interessant||ilginç|interesting
+A2|adj|interessiert||ilgili|interested
+B1|adj|interkulturell||kültürlerarası|intercultural
+A1|adj|international||uluslararası|international
+A1|adj|kaputt||bozuk|broken
+A1|adj|klar||açık, net|clear
+A2|adj|klasse||harika|great
+A2|adj|klug|klüger|akıllı|clever
+B1|adj|knapp||az, kıt; dar|scarce; tight
+A2|adj|komisch||komik; tuhaf|funny; strange
+B1|adj|komplett||tam, eksiksiz|complete
+A2|adj|kompliziert||karmaşık|complicated
+B1|adj|körperlich||bedensel|physical
+A2|adj|korrekt||doğru|correct
+A1|adj|kostenlos||ücretsiz|free of charge
+B1|adj|kräftig||güçlü|strong
+A2|adj|kreativ||yaratıcı|creative
+B1|adj|kritisch||eleştirel|critical
+A2|adj|kühl||serin|cool
+B1|adj|kulturell||kültürel|cultural
+B1|adj|künstlich||yapay|artificial
+A2|adj|langweilig||sıkıcı|boring
+A2|adj|ledig||bekâr|single
+A1|adj|lieb||sevgili; iyi kalpli|dear; kind
+A2|adj|locker||gevşek; rahat|loose; relaxed
+A1|adj|lustig||komik, eğlenceli|funny
+B1|adj|mager||zayıf; yağsız|thin; lean
+A2|adj|männlich||erkek, eril|male, masculine
+B1|adj|maximal||en fazla|maximum
+B1|adj|menschlich||insani|human, humane
+B1|adj|merkwürdig||tuhaf|strange
+A2|adj|mild||ılıman; yumuşak|mild
+B1|adj|minimal||asgari|minimal
+A2|adj|möbliert||mobilyalı|furnished
+A1|adj|modern||modern|modern
+A2|adj|mündlich||sözlü|oral
+B1|adj|musikalisch||müzikal|musical
+A2|adj|mutig||cesur|brave
+A1|adj|nah|näher|yakın|near
+A1|adj|nass||ıslak|wet
+A2|adj|neblig||sisli|foggy
+A2|adj|negativ||olumsuz|negative
+A2|adj|nervös||gergin|nervous
+A2|adj|niedrig||alçak, düşük|low
+A1|adj|normal||normal|normal
+A2|adj|nötig||gerekli|necessary
+B1|adj|notwendig||gerekli|necessary
+A2|adj|nützlich||yararlı|useful
+A2|adj|offen||açık|open
+A2|adj|öffentlich||kamusal, halka açık|public
+B1|adj|offiziell||resmî|official
+A2|adj|optimistisch||iyimser|optimistic
+A2|adj|ordentlich||düzenli|tidy, orderly
+B1|adj|original||orijinal|original
+B1|adj|parallel||paralel|parallel
+B1|adj|passiv||pasif|passive
+B1|adj|peinlich||utandırıcı|embarrassing
+A2|adj|perfekt||mükemmel|perfect
+A2|adj|persönlich||kişisel|personal
+A2|adj|politisch||siyasi|political
+B1|adj|populär||popüler|popular
+A2|adj|positiv||olumlu|positive
+A2|adj|praktisch||pratik|practical
+A2|adj|preiswert||ucuz, uygun fiyatlı|good value
+A1|adj|privat||özel|private
+B1|adj|realistisch||gerçekçi|realistic
+B1|adj|rechtlich||hukuki|legal
+B1|adj|regelmäßig||düzenli|regular
+B1|adj|regional||yerel|regional
+A2|adj|reich||zengin|rich
+B1|adj|reif||olgun|ripe
+B1|adj|rein||saf, temiz|pure, clean
+B1|adj|riesig||kocaman|huge
+A2|adj|roh||çiğ|raw
+A1|adj|ruhig||sakin|quiet, calm
+A2|adj|rund||yuvarlak|round
+A2|adj|salzig||tuzlu|salty
+A2|adj|satt||tok|full (after eating)
+A2|adj|sauer||ekşi; kızgın|sour; annoyed
+B1|adj|schädlich||zararlı|harmful
+A2|adj|scharf|schärfer|keskin; acı (yemek)|sharp; spicy
+B1|adj|schief||eğri|crooked
+A2|adj|schlank||ince, zayıf|slim
+A2|adj|schlimm||kötü|bad
+A2|adj|schmal||dar, ince|narrow
+A2|adj|schrecklich||korkunç|terrible
+A2|adj|schriftlich||yazılı|written
+B1|adj|schuldig||suçlu; borçlu|guilty; owing
+A2|adj|schwach|schwächer|zayıf|weak
+B1|adj|seltsam||tuhaf|strange
+B1|adj|senkrecht||dikey|vertical
+A2|adj|sicher||güvenli; emin|safe; sure
+B1|adj|sichtbar||görünür|visible
+B1|adj|sinnlos||anlamsız|pointless
+B1|adj|sinnvoll||anlamlı|sensible
+A2|adj|sonnig||güneşli|sunny
+A2|adj|sozial||sosyal|social
+A2|adj|spannend||heyecanlı, sürükleyici|exciting
+A2|adj|sparsam||tutumlu|economical
+A1|adj|spät||geç|late
+B1|adj|speziell||özel|special
+B1|adj|spitz||sivri|pointed
+A2|adj|sportlich||sportif|sporty
+B1|adj|städtisch||belediyeye ait, kentsel|municipal, urban
+A2|adj|stark|stärker|güçlü|strong
+B1|adj|statistisch||istatistiksel|statistical
+A2|adj|steil||dik|steep
+B1|adj|stilistisch||üslupsal|stylistic
+A2|adj|still||sessiz|quiet, still
+A2|adj|stolz||gururlu|proud
+B1|adj|strafbar||cezalı, suç teşkil eden|punishable
+A2|adj|streng||katı, sert|strict
+B1|adj|stumm||dilsiz, sessiz|mute
+B1|adj|süchtig||bağımlı|addicted
+A1|adj|süß||tatlı|sweet
+A2|adj|sympathisch||sevimli|likeable
+B1|adj|taub||sağır|deaf
+A2|adj|technisch||teknik|technical
+B1|adj|theoretisch||kuramsal|theoretical
+A2|adj|tief||derin|deep
+B1|adj|tödlich||ölümcül|fatal
+B1|adj|tolerant||hoşgörülü|tolerant
+A1|adj|toll||harika|great
+A2|adj|tot||ölü|dead
+A2|adj|traditionell||geleneksel|traditional
+A2|adj|treu||sadık|loyal
+A2|adj|trocken||kuru|dry
+A2|adj|typisch||tipik|typical
+B1|adj|üblich||olağan|usual
+B1|adj|übrig||geri kalan|left over
+B1|adj|ungewöhnlich||alışılmadık|unusual
+A2|adj|unglaublich||inanılmaz|unbelievable
+B1|adj|unheimlich||ürkütücü; son derece|creepy; incredibly
+B1|adj|untersagt||yasak|prohibited
+B1|adj|unterschiedlich||farklı|different
+A2|adj|vegetarisch||vejetaryen|vegetarian
+B1|adj|verabredet||sözleşmiş|having an appointment
+B1|adj|verantwortlich||sorumlu|responsible
+A2|adj|verboten||yasak|forbidden
+B1|adj|verdächtig||şüpheli|suspicious
+B1|adj|vergeblich||boşuna|in vain
+B1|adj|vergnügt||neşeli|cheerful
+A2|adj|verheiratet||evli|married
+A2|adj|verliebt||âşık|in love
+B1|adj|vernünftig||mantıklı|sensible
+B1|adj|verpflichtet||yükümlü|obliged
+A2|adj|verrückt||deli|crazy
+A2|adj|verschieden||farklı, çeşitli|different, various
+B1|adj|verständlich||anlaşılır|understandable
+B1|adj|verwandt||akraba|related
+B1|adj|virtuell||sanal|virtual
+A2|adj|vorsichtig||dikkatli|careful
+B1|adj|waagerecht||yatay|horizontal
+A2|adj|wach||uyanık|awake
+B1|adj|wahnsinnig||çılgın; müthiş|crazy; incredibly
+A2|adj|wahr||doğru, gerçek|true
+A2|adj|weiblich||dişi, kadınsı|female, feminine
+A2|adj|weich||yumuşak|soft
+A1|adj|weit||uzak; geniş|far; wide
+B1|adj|weltweit||dünya çapında|worldwide
+B1|adj|wert||değerinde|worth
+B1|adj|wertlos||değersiz|worthless
+A2|adj|wertvoll||değerli|valuable
+A2|adj|wild||vahşi|wild
+A2|adj|windig||rüzgârlı|windy
+A2|adj|bewölkt||bulutlu|cloudy
+A2|adj|wunderbar||harika|wonderful
+A2|adj|wunderschön||çok güzel|beautiful
+A2|adj|wütend||öfkeli|furious
+B1|adj|zahlreich||çok sayıda|numerous
+A2|adj|zentral||merkezi|central
+B1|adj|zugänglich||erişilebilir|accessible
+B1|adj|zukünftig||gelecekteki|future
+B1|adj|zusätzlich||ek, ilave|additional
+B1|adj|behindert||engelli|disabled
+A2|adj|schick||şık|chic, smart
+A2|adj|herzlich||içten|warm, cordial
+B1|adj|pensioniert||emekli|retired
+A2|adj|öfter||daha sık|more often
+A1|adj|täglich||günlük|daily
+A2|adj|wöchentlich||haftalık|weekly
+A2|adj|monatlich||aylık|monthly
+A2|adj|jährlich||yıllık|yearly
+A2|adj|nördlich||kuzeyde|northern
+A2|adj|östlich||doğuda|eastern
+A2|adj|südlich||güneyde|southern
+A2|adj|westlich||batıda|western`}];
 const W=[];
-for(const c of C)for(const line of c.d.trim().split('\n')){const [lv,a,w,p,tr,en]=line.split('|');W.push({k:c.id+':'+w,cat:c.id,lv,a,w,p,tr,en})}
+{const ks=new Set();for(const c of C)for(const line of c.d.trim().split('\n')){const [lv,a,w,p,tr,en]=line.split('|');let k=c.id+':'+w;if(ks.has(k))k=c.id+':'+a+':'+w;ks.add(k);W.push({k,cat:c.id,lv,a,w,p,tr,en,src:'b'})}}
+const uniq=a=>{const s=new Set();return a.filter(x=>!s.has(x.k)&&s.add(x.k))};
 const CAT=Object.fromEntries(C.map(c=>[c.id,c]));
 const $=s=>document.getElementById(s);
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const PER=12, WT={r:7,n:3,y:1}, NAME={g:'Kenne ich',y:'Unsicher',r:'Lerne ich noch'};
+const PER=12, WT={r:7,n:3,y:1,g:1}, ARTS=['der','die','das','v','adj','-'];
 let st={};try{st=JSON.parse(localStorage.getItem('wortkarten3')||'{}')}catch(e){}
-const MINE=Array.isArray(st.mine)?st.mine:[], UC=[];
-function addMine(m){
-  const id='u:'+m.name,k=id+':'+m.a+':'+m.w;
+const S=st.s&&typeof st.s==='object'?st.s:{};
+const ED=st.ed&&typeof st.ed==='object'?st.ed:{};
+const HIDE=new Set(Array.isArray(st.hide)?st.hide:[]);
+/* move progress saved under the old "Goethe B1" topic to the words' new places */
+{const byAW={};for(const x of W)if(!(x.a+':'+x.w in byAW))byAW[x.a+':'+x.w]=x.k;
+ const mv=(o,k2)=>{if(o in S){if(!(k2 in S))S[k2]=S[o];delete S[o]}if(o in ED){if(!(k2 in ED))ED[k2]=ED[o];delete ED[o]}if(HIDE.has(o)){HIDE.delete(o);HIDE.add(k2)}};
+ for(const o of new Set([...Object.keys(S),...Object.keys(ED),...HIDE]))if(o.startsWith('goethe:')){const k2=byAW[o.slice(7)];if(k2)mv(o,k2)}}
+const MINE=Array.isArray(st.mine)?st.mine:[];
+const UC=[];
+const uid=()=>Math.random().toString(36).slice(2,10);
+/* built-in fixes made on this device */
+for(let i=W.length-1;i>=0;i--){const x=W[i];if(HIDE.has(x.k)){W.splice(i,1);continue}if(ED[x.k])Object.assign(x,ED[x.k])}
+const keyOf=m=>'u:'+m.name+':'+m.a+':'+m.w;
+function rebuildUC(){
+  UC.length=0;const seen=new Set();
+  for(const x of W)if(x.lv==='mine'&&!seen.has(x.cat)){seen.add(x.cat);if(!CAT[x.cat])CAT[x.cat]={id:x.cat,de:x.cat.slice(2),mine:true};UC.push(CAT[x.cat])}
+  UC.sort((a,b)=>a.de.localeCompare(b.de,'de'));
+}
+function addMine(m,src,ref){
+  const k=keyOf(m);
   if(W.some(x=>x.k===k))return false;
-  if(!CAT[id]){CAT[id]={id,de:m.name,mine:true};UC.push(CAT[id]);UC.sort((a,b)=>a.de.localeCompare(b.de,'de'))}
-  W.push({k,cat:id,lv:'mine',a:m.a,w:m.w,p:'',tr:String(m.tr||''),en:String(m.en||'')});
+  W.push({k,cat:'u:'+m.name,lv:'mine',a:m.a,w:m.w,p:String(m.p||''),tr:String(m.tr||''),en:String(m.en||''),src,ref});
   return true;
 }
-MINE.forEach(addMine);
-let cat=(CAT[st.cat]||st.cat==='all'||String(st.cat||'').startsWith('u:'))?st.cat:'tiere';
+for(const m of MINE){if(!m.lid)m.lid=uid();addMine(m,'l',m.lid)}
+rebuildUC();
+let cat=((CAT[st.cat]&&!CAT[st.cat].hidden)||st.cat==='all'||String(st.cat||'').startsWith('u:'))?st.cat:'tiere';
 let lvls=new Set(Array.isArray(st.lvls)&&st.lvls.length?st.lvls:['A1','A2','B1','B2']);
-const S=st.s&&typeof st.s==='object'?st.s:{};
-let slots=[],recent=[],allFlip=false,filt='';
-const WT2={...WT,g:1};
-const avail=()=>pool().filter(x=>filt?(S[x.k]||'n')===filt:S[x.k]!=='g');
-const save=()=>{try{localStorage.setItem('wortkarten3',JSON.stringify({cat,lvls:[...lvls],s:S,mine:MINE}))}catch(e){}};
+let slots=[],recent=[],filt='';
+let me=typeof st.me==='string'?st.me:'';
+let fb=null;   /* Firebase connection, set further down when it loads */
+const save=()=>{try{localStorage.setItem('wortkarten3',JSON.stringify({cat,lvls:[...lvls],s:S,mine:MINE,ed:ED,hide:[...HIDE],me}))}catch(e){}};
 const inLv=x=>x.lv==='mine'||lvls.has(x.lv);
-const pool=()=>W.filter(x=>(cat==='all'||x.cat===cat)&&inLv(x));
-const view=()=>location.hash==='#quiz'?'quiz':location.hash==='#bibliothek'?'lib':'cards';
-const full=x=>(x.a==='v'||x.a==='adj'||x.a==='-'?'':x.a+' ')+x.w;
+const pool=()=>uniq(W.filter(x=>(cat==='all'||x.cat===cat)&&inLv(x)));
+const avail=()=>pool().filter(x=>filt?(S[x.k]||'n')===filt:S[x.k]!=='g');
+const view=()=>({'#quiz':'quiz','#bibliothek':'lib','#verben':'verbs'})[location.hash]||'cards';
+const full=x=>(['v','adj','-'].includes(x.a)?'':x.a+' ')+x.w;
+const catName=x=>(CAT[x.cat]||{de:''}).de;
+function moveKey(x,nk){if(nk===x.k)return;if(S[x.k]){S[nk]=S[x.k];delete S[x.k]}x.k=nk}
 
+let toastT;
+function toast(msg,bad){const t=$('toast');t.textContent=msg;t.className='toast show'+(bad?' bad':'');clearTimeout(toastT);toastT=setTimeout(()=>t.className='toast',bad?5000:2600)}
+
+/* ---------- cards ---------- */
 function pick(){
   const on=new Set(slots.filter(Boolean).map(x=>x.k));
   let c=avail().filter(x=>!on.has(x.k));
   const fresh=c.filter(x=>!recent.includes(x.k));
   if(fresh.length)c=fresh;
   if(!c.length)return null;
-  let t=0;for(const x of c)t+=WT2[S[x.k]||'n'];
+  let t=0;for(const x of c)t+=WT[S[x.k]||'n'];
   let r=Math.random()*t;
-  for(const x of c){r-=WT2[S[x.k]||'n'];if(r<=0)return x}
+  for(const x of c){r-=WT[S[x.k]||'n'];if(r<=0)return x}
   return c[c.length-1];
 }
 function fill(){
-  slots=[];recent=[];allFlip=false;
+  slots=[];recent=[];
   for(let i=0;i<PER;i++){const x=pick();if(!x)break;slots.push(x)}
-  const ord={r:0,n:1,y:2};
+  const ord={r:0,n:1,y:2,g:3};
   slots.sort((a,b)=>ord[S[a.k]||'n']-ord[S[b.k]||'n']);
-  renderCats();renderGrid();if(view()==='quiz')newQ(true);if(view()==='lib')renderLib();
+  renderCats();renderGrid();
 }
 function renderCats(){
-  const n=id=>W.filter(x=>(id==='all'||x.cat===id)&&inLv(x)&&S[x.k]!=='g').length;
-  $('cats').innerHTML=[{id:'all',de:'Alle'},...UC,...C].map(c=>`<button data-c="${esc(c.id)}" aria-pressed="${c.id===cat}"${c.mine?' class="mine"':''}><b>${esc(c.de)}</b><span>${n(c.id)}</span></button>`).join('');
+  const n=id=>uniq(W.filter(x=>(id==='all'||x.cat===id)&&inLv(x)&&S[x.k]!=='g')).length;
+  $('cats').innerHTML=[{id:'all',de:'Alle'},...UC,...C.filter(c=>!c.hidden)].map(c=>`<button data-c="${esc(c.id)}" aria-pressed="${c.id===cat}"${c.mine?' class="mine"':''}><b>${esc(c.de)}</b><span>${n(c.id)}</span></button>`).join('');
   for(const b of $('lvls').children)b.setAttribute('aria-pressed',lvls.has(b.dataset.l));
-  renderTrays();
-}
-function renderTrays(){
   const p=pool(),cnt={r:0,y:0,g:0,n:0};for(const x of p)cnt[S[x.k]||'n']++;
-  const T=[['','Alle',null,cnt.r+cnt.y+cnt.n],['r','lernen','dR',cnt.r],['y','unsicher','dY',cnt.y],['n','neu','dN',cnt.n],['g','gelernt','dG',cnt.g]];
+  const T=[['','Alle',null,cnt.r+cnt.y+cnt.n],['r','lernen','dR',cnt.r],['y','unsicher','dY',cnt.y],['g','gelernt','dG',cnt.g]];
   $('trays').innerHTML=T.map(([f,l,d,c])=>`<button data-f="${f}" aria-pressed="${filt===f}">${d?`<i class="dot ${d}"></i>`:''}${c} ${l}</button>`).join('');
 }
 function front(x){
-  if(x.lv==='mine'&&!['der','die','das','v','adj'].includes(x.a))return `<div class="word" lang="de" style="--n:${Math.max(x.w.length,5)}">${esc(x.w)}</div>`;
-  if(x.lv==='mine'&&['der','die','das'].includes(x.a))return `<div class="art ${x.a}">${x.a}</div><div class="word" lang="de" style="--n:${Math.max(x.w.length,5)}">${esc(x.w)}</div>`;
-  if(x.lv==='mine')return `<span class="tag ${x.a}">${x.a==='v'?'Verb':'Adj.'}</span><div class="word" lang="de" style="--n:${Math.max(x.w.length,5)}">${esc(x.w)}</div>`;
-  const n=Math.max(x.w.length,5);
-  if(x.a==='v')return `<span class="tag v">Verb</span><div class="word" lang="de" style="--n:${n}">${esc(x.w)}</div><div class="pl">Perfekt: ${esc(x.p)}</div>`;
-  if(x.a==='adj')return `<span class="tag adj">Adj.</span><div class="word" lang="de" style="--n:${n}">${esc(x.w)}</div><div class="pl">${x.p==='–'?'kein Komparativ':'Komparativ: '+esc(x.p)}</div>`;
-  const pl=x.p==='–'?'kein Plural':x.p==='Pl'?'nur Plural':'die '+esc(x.p);
-  return `<div class="art ${x.a}">${x.a}</div><div class="word" lang="de" style="--n:${n}">${esc(x.w)}</div><div class="pl">Pl.: ${pl}</div>`;
+  const wd=`<div class="word" lang="de" style="--n:${Math.max(x.w.length,5)}">${esc(x.w)}</div>`;
+  if(x.a==='v')return `<span class="tag v">Verb</span>${wd}${x.p?'<div class="pl">Perfekt: '+esc(x.p)+'</div>':''}`;
+  if(x.a==='adj')return `<span class="tag adj">Adj.</span>${wd}${x.p&&x.p!=='–'?'<div class="pl">Komparativ: '+esc(x.p)+'</div>':''}`;
+  if(x.a==='-')return wd;
+  const pl=!x.p?'':x.p==='–'?'kein Plural':x.p==='Pl'?'nur Plural':'die '+esc(x.p);
+  return `<div class="art ${x.a}">${x.a}</div>${wd}${pl?'<div class="pl">Pl.: '+pl+'</div>':''}`;
 }
 const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const RATE=`<div class="rate"><button class="g" data-s="g" aria-label="Kenne ich" title="Kenne ich">${ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>')}</button><button class="y" data-s="y" aria-label="Unsicher" title="Unsicher">${ic('<path d="M9 9a3 3 0 1 1 4.2 2.75c-.8.35-1.2 1-1.2 1.85V14"/><path d="M12 18.5h.01"/>')}</button><button class="r" data-s="r" aria-label="Lerne ich noch" title="Lerne ich noch">${ic('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>')}</button></div>`;
 function cardHTML(x,i,enter){
   if(!x)return `<div class="slot" aria-hidden="true"></div>`;
-
-  return `<div class="card${allFlip?' flip':''}${enter?' enter':''}" tabindex="0" role="button" aria-label="${esc(full(x))}, flip" data-i="${i}"><div class="in">
+  return `<div class="card${enter?' enter':''}" tabindex="0" role="button" aria-label="${esc(full(x))}, flip" data-i="${i}"><div class="in">
 <div class="face"><div class="body">${front(x)}</div></div>
 <div class="face back"><div class="body"><div class="tr" lang="tr">${esc(x.tr)}</div><div class="en" lang="en">${esc(x.en)}</div>${RATE}</div></div>
 </div></div>`;
@@ -858,54 +3319,255 @@ function renderGrid(){
     $('grid').innerHTML=`<div class="empty">${filt?'No '+FN[filt]+' words in this topic at these levels.':any?'Super! You know every word in this topic at these levels. They are all in the Bibliothek.':'No words for this topic at the chosen levels. Turn on another level above.'}</div>`;
   }else $('grid').innerHTML=slots.map((x,i)=>cardHTML(x,i,false)).join('');
 }
+/* swap the card in slot i for a fresh one, with the toss / grow animation */
+function replaceSlot(i){
+  const keep=Math.min(8,Math.max(0,avail().length-PER));
+  slots[i]=null;
+  const nx=pick();slots[i]=nx;
+  const el=$('grid').querySelector(`.card[data-i="${i}"]`);
+  if(!slots.some(Boolean)){renderGrid()}
+  else if(el){
+    const ph=document.createElement('div');ph.className='slot';ph.style.borderColor='transparent';
+    Object.assign(el.style,{position:'absolute',left:el.offsetLeft+'px',top:el.offsetTop+'px',width:el.offsetWidth+'px',height:el.offsetHeight+'px'});
+    el.before(ph);el.classList.add('leave');el.removeAttribute('data-i');
+    setTimeout(()=>el.remove(),320);
+    setTimeout(()=>{if(!ph.isConnected||slots[i]!==nx)return;const t=document.createElement('div');t.innerHTML=cardHTML(nx,i,true);ph.replaceWith(t.firstElementChild)},180);
+  }
+  renderCats();
+  return keep;
+}
 function rate(i,s){
   const x=slots[i];if(!x)return;
   S[x.k]=s;save();
   const keep=Math.min(8,Math.max(0,avail().length-PER));recent.push(x.k);recent=keep?recent.slice(-keep):[];
-  slots[i]=null;
-  const nx=pick();slots[i]=nx;
-  const el=$('grid').querySelector(`[data-i="${i}"]`);
-  if(!slots.some(Boolean)){renderGrid()}
-  else if(el){
-    const g=$('grid'),ph=document.createElement('div');ph.className='slot';ph.style.borderColor='transparent';
-    Object.assign(el.style,{position:'absolute',left:el.offsetLeft+'px',top:el.offsetTop+'px',width:el.offsetWidth+'px',height:el.offsetHeight+'px'});
-    el.before(ph);el.classList.add('leave');el.removeAttribute('data-i');
-    setTimeout(()=>el.remove(),320);
-    setTimeout(()=>{if(!ph.isConnected||slots[i]!==nx)return;const t=document.createElement('div');t.innerHTML=cardHTML(nx,i,true);const ne=t.firstElementChild;ne.classList.remove('flip');ne.dataset.i=i;ph.replaceWith(ne)},180);
-  }
-  renderCats();
+  replaceSlot(i);
 }
+function redrawSlot(i){const el=$('grid').querySelector(`.card[data-i="${i}"]`);if(!el||!slots[i])return;const t=document.createElement('div');t.innerHTML=cardHTML(slots[i],i,true);el.replaceWith(t.firstElementChild)}
 
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;save();fill()});
 $('lvls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;
   if(lvls.has(l)&&lvls.size>1)lvls.delete(l);else lvls.add(l);save();fill()});
 $('trays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;fill()});
-$('grid').addEventListener('click',e=>{const card=e.target.closest('.card');if(!card)return;
+
+/* tap = flip, tap-and-hold / right-click = menu */
+let lp=null,noClickUntil=0,menuAt=0,menuIdx=-1;
+const grid=$('grid');
+grid.addEventListener('pointerdown',e=>{
+  const card=e.target.closest('.card');if(!card||e.target.closest('.rate')||e.button>0)return;
+  const x0=e.clientX,y0=e.clientY;
+  lp={x0,y0,t:setTimeout(()=>{lp=null;noClickUntil=Date.now()+800;openMenu(+card.dataset.i,x0,y0)},550)};
+});
+grid.addEventListener('pointermove',e=>{if(lp&&Math.hypot(e.clientX-lp.x0,e.clientY-lp.y0)>10){clearTimeout(lp.t);lp=null}});
+for(const ev of ['pointerup','pointercancel','pointerleave'])grid.addEventListener(ev,()=>{if(lp){clearTimeout(lp.t);lp=null}});
+grid.addEventListener('contextmenu',e=>{const card=e.target.closest('.card');if(!card)return;e.preventDefault();openMenu(+card.dataset.i,e.clientX,e.clientY)});
+grid.addEventListener('click',e=>{
+  if(Date.now()<noClickUntil)return;
+  const card=e.target.closest('.card');if(!card||card.dataset.i===undefined)return;
   const b=e.target.closest('.rate button');
   if(b){e.stopPropagation();rate(+card.dataset.i,b.dataset.s);return}
   card.classList.toggle('flip')});
-$('grid').addEventListener('keydown',e=>{const card=e.target.closest('.card');if(card&&e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();card.classList.toggle('flip')}});
+grid.addEventListener('keydown',e=>{const card=e.target.closest('.card');if(!card||e.target!==card)return;
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();card.classList.toggle('flip')}
+  else if(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10')){e.preventDefault();const r=card.getBoundingClientRect();openMenu(+card.dataset.i,r.left+20,r.top+20)}});
 
-/* library */
+function openMenu(i,x,y){
+  if(Date.now()-menuAt<600&&menuIdx===i)return;
+  if(!slots[i])return;
+  menuAt=Date.now();menuIdx=i;
+  const m=$('menu');m.innerHTML=`<p class="mh">${esc(full(slots[i]))}</p><button data-m="edit">Bearbeiten</button><button data-m="del" class="del">Löschen</button>`;
+  m.hidden=false;
+  const W_=m.offsetWidth,H_=m.offsetHeight;
+  m.style.left=Math.max(8,Math.min(x,innerWidth-W_-8))+'px';m.style.top=Math.max(8,Math.min(y,innerHeight-H_-8))+'px';
+  m.querySelector('button').focus();
+}
+const closeMenu=()=>{$('menu').hidden=true;menuIdx=-1};
+$('menu').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const x=slots[menuIdx],i=menuIdx;if(!x){closeMenu();return}
+  if(b.dataset.m==='edit'){closeMenu();openForm(x)}
+  else if(b.dataset.m==='del'){$('menu').innerHTML=`<p class="mh">${esc(full(x))} löschen?</p><button data-m="yes" class="del">Ja, löschen</button><button data-m="no">Abbrechen</button>`;$('menu').querySelector('button').focus()}
+  else if(b.dataset.m==='yes'){closeMenu();delWord(x,i)}
+  else closeMenu();
+});
+document.addEventListener('pointerdown',e=>{if(!$('menu').hidden&&!e.target.closest('#menu'))closeMenu()},true);
+addEventListener('scroll',()=>{if(!$('menu').hidden)closeMenu()},{passive:true});
+
+function delWord(x,i){
+  if(x.src==='r'){
+    if(!fb){toast('Offline – could not delete. Try again later.',true);return}
+    if(!isAdmin()){
+      if(!me){askName(()=>delWord(x,i));return}
+      if(!approved()){showWait();return}
+      fb.request('delete',x.ref,null).then(()=>toast('Request sent: the admin will approve deleting '+full(x)+'.')).catch(()=>toast('Could not send the request. Update the Firebase rules (see chat).',true));
+      return;
+    }
+    fb.del(x.ref).then(()=>toast('Gelöscht: '+full(x))).catch(()=>toast('Could not delete online. Update the Firebase rules (see chat).',true));
+    return;
+  }
+  if(x.src==='b'){HIDE.add(x.k);for(let j=W.length-1;j>=0;j--)if(W[j]!==x&&W[j].k===x.k)W.splice(j,1)}
+  if(x.src==='l'){const j=MINE.findIndex(m=>m.lid===x.ref);if(j>=0)MINE.splice(j,1)}
+  const j=W.indexOf(x);if(j>=0)W.splice(j,1);
+  delete S[x.k];rebuildUC();save();
+  toast('Gelöscht: '+full(x));
+  afterWordGone(x);
+}
+function afterWordGone(x){
+  const i=slots.indexOf(x);
+  if(i>=0&&view()==='cards')replaceSlot(i);else renderCats();
+  if(view()==='lib')renderLib();if(view()==='verbs')renderVerbs();
+}
+
+/* ---------- add / edit form ---------- */
+let editing=null;
+const PLBL={der:'Plural (optional)',die:'Plural (optional)',das:'Plural (optional)',v:'Perfekt (optional), z. B. ist gegangen',adj:'Komparativ (optional)','-':''};
+function syncP(){const a=$('fA').value;$('fPL').firstChild.textContent=PLBL[a];$('fPL').hidden=a==='-';
+  $('fP').placeholder=a==='v'?'hat gemacht / ist gegangen':a==='adj'?'z. B. größer':'z. B. Hunde'}
+$('fA').addEventListener('change',syncP);
+function openForm(x){
+  editing=x||null;
+  $('fTitle').textContent=x?'Wort bearbeiten':'Neues Wort';
+  $('names').innerHTML=UC.map(c=>`<option value="${esc(c.de)}">`).join('');
+  if(!x){if(!me){askName(()=>openForm(null));return}
+    if(fb&&!approved()){showWait();return}}
+  if(x){$('fA').value=x.a;$('fW').value=x.w;$('fEn').value=x.en;$('fTr').value=x.tr;
+    $('fP').value=x.a==='der'||x.a==='die'||x.a==='das'?(x.p==='–'||x.p==='Pl'?'':x.p):x.p==='–'?'':x.p;
+    $('fN').value=x.lv==='mine'?catName(x):''}
+  else{$('fW').value=$('fEn').value=$('fTr').value=$('fP').value='';$('fN').value=me}
+  $('fWho').textContent=x?(x.lv==='mine'?'Topic: '+catName(x):''):'Goes to your topic: '+me;
+  $('fMsg').textContent='';syncP();$('modal').hidden=false;$('fW').focus();
+}
+const closeForm=()=>{$('modal').hidden=true;editing=null};
+function showDup(y){
+  $('dupTitle').textContent='Schon da!';
+  const where=y.lv==='mine'?'in '+catName(y):CAT[y.cat]&&!CAT[y.cat].hidden?'in the topic '+catName(y)+' ('+y.lv+')':'in Alle ('+y.lv+')';
+  const stt={g:' You already marked it ✓ (Bibliothek).',y:' It is marked ? (unsicher).',r:' It is marked ✕ (lernen).'}[S[y.k]]||'';
+  $('dupText').textContent='"'+full(y)+'" ('+y.tr+' · '+y.en+') is already here, '+where+'.'+stt;
+  $('dup').hidden=false;$('dupOk').focus();
+}
+$('dupOk').onclick=()=>{$('dup').hidden=true;$('fW').focus()};
+$('addBtn').onclick=()=>openForm(null);$('fClose').onclick=closeForm;
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeForm()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('dup').hidden){$('dup').hidden=true;return}if(!$('modal').hidden)closeForm();if(!$('menu').hidden)closeMenu()});
+$('addForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const m={a:$('fA').value,w:$('fW').value.trim(),en:$('fEn').value.trim(),tr:$('fTr').value.trim(),name:$('fN').value.trim(),p:$('fA').value==='-'?'':$('fP').value.trim()};
+  const x=editing;
+  if(!m.w||!m.en||!m.tr||(!m.name&&!(x&&x.src==='b')))return;
+  if(m.a==='der'||m.a==='die'||m.a==='das')m.p=m.p.replace(/^die\s+/i,'');
+  if(!ARTS.includes(m.a))return;
+  if(m.w.length>60||m.name.length>30||m.tr.length>100||m.en.length>100||m.p.length>60){$('fMsg').style.color='var(--die)';$('fMsg').textContent='Too long. Please shorten it.';return}
+  const nk=keyOf(m);
+  const lw=m.w.toLowerCase(),same=W.find(y=>y!==x&&y.w.toLowerCase()===lw&&(y.a===m.a||y.a==='-'||m.a==='-'||((y.a==='v')===(m.a==='v')&&(y.a==='adj')===(m.a==='adj')&&!['der','die','das'].includes(y.a)&&!['der','die','das'].includes(m.a))));
+  if(same&&!(x&&x.w.toLowerCase()===lw&&x.a===m.a)){showDup(same);return}
+  if((!x||(x.src!=='b'&&x.k!==nk))&&W.some(y=>y.k===nk)){$('fMsg').style.color='var(--die)';$('fMsg').textContent='Already in '+m.name+'.';return}
+  closeForm();
+  const label=full(m)+(m.name&&(!x||x.src!=='b')?' → '+m.name:'');
+  if(!x){ /* new word */
+    const id='u:'+m.name;
+    const local=()=>{const mm={...m,lid:uid()};MINE.push(mm);addMine(mm,'l',mm.lid);rebuildUC();cat=id;save();toast('Saved on this device only (offline): '+label);if(view()==='cards')fill();else renderCats()};
+    if(fb){fb.add(m).then(()=>{cat=id;save();toast('Gespeichert für alle: '+label);if(view()==='cards')fill();else renderCats()}).catch(e=>{if(e&&e.code==='permission-denied')toast('Not saved: your name is not approved yet (or the Firebase rules need updating).',true);else local()})}
+    else local();
+    return;
+  }
+  if(x.src==='b'){ /* fix a built-in word on this device */
+    const patch={a:m.a,w:m.w,tr:m.tr,en:m.en,p:m.p||(x.a===m.a?x.p:'')};
+    ED[x.k]={...(ED[x.k]||{}),...patch};for(const y of W)if(y.k===x.k)Object.assign(y,patch);save();toast('Geändert: '+full(x));afterEdit(x);return;
+  }
+  if(x.src==='l'){
+    const mm=MINE.find(y=>y.lid===x.ref);if(mm)Object.assign(mm,m);
+    Object.assign(x,{a:m.a,w:m.w,tr:m.tr,en:m.en,p:m.p,cat:'u:'+m.name});moveKey(x,nk);rebuildUC();save();toast('Geändert: '+label);afterEdit(x);return;
+  }
+  if(!fb){toast('Offline – could not save the change. Try again later.',true);return}
+  if(!isAdmin()){
+    if(!me){toast('Please enter your name first.',true);askName();return}
+    if(!approved()){showWait();return}
+    fb.request('edit',x.ref,m).then(()=>toast('Request sent: the admin will approve the change to '+full(x)+'.')).catch(()=>toast('Could not send the request. Update the Firebase rules (see chat).',true));
+    return;
+  }
+  fb.update(x.ref,m).then(()=>toast('Geändert für alle: '+label)).catch(()=>toast('Could not change it online. Update the Firebase rules (see chat).',true));
+});
+function afterEdit(x){
+  const i=slots.indexOf(x);
+  if(i>=0&&view()==='cards'){if(x.cat===cat||cat==='all')redrawSlot(i);else replaceSlot(i)}
+  renderCats();if(view()==='lib')renderLib();if(view()==='verbs')renderVerbs();
+}
+
+/* ---------- library ---------- */
 function renderLib(){
   const q=$('q').value.trim().toLowerCase();
-  const g=W.filter(x=>S[x.k]==='g'&&(!q||(full(x)+' '+x.tr+' '+x.en).toLowerCase().includes(q)));
-  const total=W.filter(x=>S[x.k]==='g').length;
-  $('rows').innerHTML=g.length?g.map(x=>`<li><span class="w"><span class="${x.a}">${x.a==='v'?'Verb':x.a==='adj'?'Adj.':x.a}</span> ${esc(x.w)}</span><span class="d">${esc(x.tr)} · ${esc(x.en)} · ${x.lv==='mine'?'':x.lv+' · '}${esc(CAT[x.cat].de)}</span><span class="act"><button class="y" data-k="${esc(x.k)}" data-s="y" aria-label="Back to unsicher" title="Zurück: unsicher"></button><button class="r" data-k="${esc(x.k)}" data-s="r" aria-label="Back to lernen" title="Zurück: lerne ich noch"></button></span></li>`).join('')
+  const g=uniq(W.filter(x=>S[x.k]==='g'&&(!q||(full(x)+' '+x.tr+' '+x.en).toLowerCase().includes(q))));
+  const total=uniq(W.filter(x=>S[x.k]==='g')).length;
+  $('rows').innerHTML=g.length?g.map(x=>`<li><span class="w"><span class="${x.a}">${x.a==='v'?'Verb':x.a==='adj'?'Adj.':x.a==='-'?'':x.a}</span> ${esc(x.w)}</span><span class="d">${[x.tr,x.en,x.lv==='mine'?'':x.lv,catName(x)].filter(Boolean).map(esc).join(' · ')}</span><span class="act"><button class="y" data-k="${esc(x.k)}" data-s="y" aria-label="Back to unsicher" title="Zurück: unsicher"></button><button class="r" data-k="${esc(x.k)}" data-s="r" aria-label="Back to lernen" title="Zurück: lerne ich noch"></button></span></li>`).join('')
     :`<li style="display:block">${total?'No match.':'Nothing here yet. Press the green button on a card you already know.'}</li>`;
 }
 $('q').addEventListener('input',renderLib);
 $('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[b.dataset.k]=b.dataset.s;save();renderLib();renderCats()});
 
-/* quiz */
+/* ---------- verb conjugation ---------- */
+const IRR={möchten:['möchte','möchtest','möchte','möchten','möchtet','möchten'],sein:['bin','bist','ist','sind','seid','sind'],haben:['habe','hast','hat','haben','habt','haben'],werden:['werde','wirst','wird','werden','werdet','werden'],wissen:['weiß','weißt','weiß','wissen','wisst','wissen'],können:['kann','kannst','kann','können','könnt','können'],müssen:['muss','musst','muss','müssen','müsst','müssen'],wollen:['will','willst','will','wollen','wollt','wollen'],mögen:['mag','magst','mag','mögen','mögt','mögen'],dürfen:['darf','darfst','darf','dürfen','dürft','dürfen'],sollen:['soll','sollst','soll','sollen','sollt','sollen'],tun:['tue','tust','tut','tun','tut','tun']};
+const VC={fahren:['fährst','fährt'],schlafen:['schläfst','schläft'],laufen:['läufst','läuft'],waschen:['wäschst','wäscht'],essen:['isst','isst'],vergessen:['vergisst','vergisst'],sprechen:['sprichst','spricht'],lesen:['liest','liest'],sehen:['siehst','sieht'],geben:['gibst','gibt'],nehmen:['nimmst','nimmt'],helfen:['hilfst','hilft'],treffen:['triffst','trifft'],empfehlen:['empfiehlst','empfiehlt'],fallen:['fällst','fällt'],laden:['lädst','lädt'],fangen:['fängst','fängt'],tragen:['trägst','trägt'],halten:['hältst','hält'],schlagen:['schlägst','schlägt'],werben:['wirbst','wirbt'],werfen:['wirfst','wirft'],brechen:['brichst','bricht'],lassen:['lässt','lässt'],raten:['rätst','rät'],treten:['trittst','tritt'],sterben:['stirbst','stirbt'],stehlen:['stiehlst','stiehlt'],gelten:['giltst','gilt'],stechen:['stichst','sticht'],fressen:['frisst','frisst'],messen:['misst','misst'],stoßen:['stößt','stößt'],braten:['brätst','brät'],wachsen:['wächst','wächst'],geschehen:['geschiehst','geschieht'],blasen:['bläst','bläst']};
+const SEP=['auseinander','entgegen','zusammen','herunter','zurecht','zurück','voraus','heraus','herein','hinaus','runter','kennen','kaputt','weiter','durch','statt','nach','fort','teil','fest','fern','frei','hoch','leid','mit','aus','auf','ein','vor','bei','weg','los','hin','her','dar','weh','an','ab','um','zu'];
+const INS=['','be','ver','ent','er','emp','ge','zer','miss','wider','unter','über','hinter'];
+const PRON=['ich','du','er/sie/es','wir','ihr','sie/Sie'],REFL=['mich','dich','sich','uns','euch','sich'];
+function present(b){
+  if(IRR[b])return IRR[b].slice();
+  let stem,f;
+  if(/eln$/.test(b)){stem=b.slice(0,-1);return [b.slice(0,-3)+'le',stem+'st',stem+'t',b,stem+'t',b]}
+  if(/ern$/.test(b)){stem=b.slice(0,-1);return [stem+'e',stem+'st',stem+'t',b,stem+'t',b]}
+  stem=/en$/.test(b)?b.slice(0,-2):b.slice(0,-1);
+  const e_=/[td]$/.test(stem)||/chn$/.test(stem)||/[^aeiouäöüyhlrmn][mn]$/.test(stem);
+  const sz=/(s|ß|z|x)$/.test(stem)&&!/sch$/.test(stem);
+  const du=sz?stem+'t':e_?stem+'est':stem+'st', er=e_?stem+'et':stem+'t';
+  f=[stem+'e',du,er,b,er,b];
+  for(const k of Object.keys(VC).sort((a,c)=>c.length-a.length)){
+    if(!VC[k].length||!b.endsWith(k))continue;const pre=b.slice(0,-k.length);
+    if(INS.includes(pre)){f[1]=pre+VC[k][0];f[2]=pre+VC[k][1];break}
+  }
+  return f;
+}
+function perfekt(p){
+  const t=String(p||'').trim().split(/\s+/).filter(Boolean);if(!t.length||t[0]==='–')return null;
+  let aux=null;if(t[0]==='hat'||t[0]==='haben'){aux='haben';t.shift()}else if(t[0]==='ist'||t[0]==='sein'){aux='sein';t.shift()}
+  else if(/^(hat|ist)\/(hat|ist)$/.test(t[0])){aux=t[0].startsWith('ist')?'sein / haben':'haben / sein';t.shift()}
+  const part=t.filter(w=>w!=='sich').join(' ');return part?{aux,part}:null;
+}
+function conj(inf,p){
+  let w=inf.trim(),refl=false;
+  if(/^sich\s/.test(w)){refl=true;w=w.replace(/^sich\s+/,'')}
+  const pf=perfekt(p);
+  let pre='',b;
+  const tk=w.split(/\s+/);
+  if(tk.length>1){b=tk.pop();pre=tk.join(' ')}            /* spazieren gehen → gehe spazieren */
+  else{for(const s of SEP){if(w.startsWith(s)&&w.length>s.length+2){
+    const base=w.slice(s.length);
+    if(pf?(pf.part.startsWith(s+'ge')||(pf.part.startsWith(s)&&(/ieren$/.test(base)||/^(be|ver|er|ent|emp|ge|zer|miss)/.test(base)))):true){pre=s;break}}}
+    b=w.slice(pre.length)}
+  const f=present(b).map((v,i)=>v+(refl?' '+REFL[i]:'')+(pre?' '+pre:''));
+  return {f,refl,pf};
+}
+function renderVerbs(){
+  const q=$('vq').value.trim().toLowerCase();
+  const all=uniq(W.filter(x=>x.a==='v'&&S[x.k]==='g'));
+  const vs=all.filter(x=>!q||(x.w+' '+x.tr+' '+x.en).toLowerCase().includes(q)).sort((a,b)=>a.w.replace(/^sich /,'').localeCompare(b.w.replace(/^sich /,''),'de'));
+  $('vCount').textContent=all.length?all.length+' Verben':'';
+  if(!all.length){$('vlist').innerHTML='<div class="empty">Here you see the conjugation of the verbs you marked green (✓). Open the Verben topic on Karten, flip a verb and press ✓.</div>';return}
+  $('vlist').innerHTML=vs.length?vs.map(x=>{
+    const {f,refl,pf}=conj(x.w,x.p);
+    const ex=pf&&(pf.aux==='sein'||pf.aux==='haben')?'ich '+(pf.aux==='sein'?'bin':'habe')+(refl?' mich':'')+' '+pf.part:'';
+    return `<article class="vb"><h3 lang="de">${esc(x.w)}</h3><p class="vm">${esc(x.tr)} · ${esc(x.en)}</p>
+<table lang="de">${f.map((v,i)=>`<tr><td>${PRON[i]}</td><td>${esc(v)}</td></tr>`).join('')}</table>
+<p class="pf"><span>Perfekt</span>${pf?`${pf.aux?'<b>('+pf.aux+')</b> ':''}${esc(pf.part)}`:'– <small>add it with tap-and-hold → Bearbeiten on the card</small>'}</p>${ex?`<p class="ex" lang="de">${esc(ex)}</p>`:''}</article>`}).join(''):'<div class="empty">No match.</div>';
+}
+$('vq').addEventListener('input',renderVerbs);
+
+/* ---------- article quiz ---------- */
 let q=null,ok=0,all=0,streak=0,answered=false,qOrder=[],qi=0;
 const isN=x=>(x.a==='der'||x.a==='die'||x.a==='das')&&S[x.k]==='g';
-function nouns(){const n=pool().filter(isN);return n.length?n:W.filter(isN)}
+function nouns(){const n=pool().filter(isN);return n.length?n:uniq(W.filter(isN))}
 function newQ(reshuffle){
   if(reshuffle||qi>=qOrder.length){qOrder=nouns().slice();for(let k=qOrder.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[qOrder[k],qOrder[j]]=[qOrder[j],qOrder[k]]}qi=0}
   const none=!qOrder.length;$('qEmpty').hidden=!none;$('qPlay').hidden=none;if(none){q=null;return}
   q=qOrder[qi++];answered=false;
-  $('qLv').textContent=q.lv==='mine'?'':q.lv;$('qCat').textContent=CAT[q.cat].de;
+  $('qLv').textContent=q.lv==='mine'?'':q.lv;$('qCat').textContent=catName(q);
   $('qArt').textContent='?';$('qArt').className='qart';
   $('qWord').textContent=q.w;$('qWord').style.setProperty('--n',Math.max(q.w.length,6));
   $('qMean').textContent='';$('qNext').hidden=true;
@@ -924,66 +3586,154 @@ $('qBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $('qNext').onclick=()=>newQ(false);
 $('sReset').onclick=()=>{ok=all=streak=0;$('sOk').textContent=$('sAll').textContent=$('sStreak').textContent='0';newQ(true)};
 
+/* ---------- pages ---------- */
 function route(){
-  const v=view();
-  $('vCards').hidden=v!=='cards';$('vQuiz').hidden=v!=='quiz';$('vLib').hidden=v!=='lib';
-  $('cats').hidden=$('lvls').hidden=$('trays').hidden=v==='lib';
-  $('navCards').setAttribute('aria-pressed',v==='cards');$('navQuiz').setAttribute('aria-pressed',v==='quiz');$('navLib').setAttribute('aria-pressed',v==='lib');
-  if(v==='quiz')newQ(true);
+  const v=view();closeMenu();
+  $('vCards').hidden=v!=='cards';$('vQuiz').hidden=v!=='quiz';$('vLib').hidden=v!=='lib';$('vVerbs').hidden=v!=='verbs';
+  $('cats').hidden=$('bar').hidden=v==='lib'||v==='verbs';
+  $('trays').hidden=v!=='cards';
+  $('navCards').setAttribute('aria-pressed',v==='cards');$('navQuiz').setAttribute('aria-pressed',v==='quiz');$('navVerbs').setAttribute('aria-pressed',v==='verbs');$('navLib').setAttribute('aria-pressed',v==='lib');
+  if(v==='quiz'){renderCats();newQ(true)}
   if(v==='lib')renderLib();
+  if(v==='verbs')renderVerbs();
   if(v==='cards')fill();
 }
 $('navCards').onclick=()=>{location.hash='karten'};
 $('navLib').onclick=()=>{location.hash='bibliothek'};
 $('navQuiz').onclick=()=>{location.hash='quiz'};
+$('navVerbs').onclick=()=>{location.hash='verben'};
 addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{
-  if(e.target.tagName==='INPUT'||view()!=='quiz')return;
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||view()!=='quiz'||!$('modal').hidden)return;
   if(e.key==='1')answer('der');else if(e.key==='2')answer('die');else if(e.key==='3')answer('das');
   else if(e.key==='Enter'&&answered&&e.target!==$('qNext')){e.preventDefault();newQ(false)}
 });
-const openAdd=()=>{$('names').innerHTML=UC.map(c=>`<option value="${esc(c.de)}">`).join('');
-  if(!$('fN').value&&CAT[cat]&&CAT[cat].mine)$('fN').value=CAT[cat].de;
-  $('fMsg').textContent='';$('modal').hidden=false;$('fW').focus()};
-const closeAdd=()=>{$('modal').hidden=true;$('addBtn').focus()};
-$('addBtn').onclick=openAdd;$('fClose').onclick=closeAdd;
-$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeAdd()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeAdd()});
-$('addForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const m={a:$('fA').value,w:$('fW').value.trim(),en:$('fEn').value.trim(),tr:$('fTr').value.trim(),name:$('fN').value.trim()};
-  if(!m.w||!m.en||!m.tr||!m.name)return;
-  const id='u:'+m.name;
-  if(W.some(x=>x.cat===id&&x.w===m.w&&x.a===m.a)){$('fMsg').style.color='var(--die)';$('fMsg').textContent='Already in '+m.name+'.';return}
-  const label=(m.a==='-'||m.a==='v'||m.a==='adj'?'':m.a+' ')+m.w+' → '+m.name;
-  const done=(shared)=>{addMine(m);cat=id;save();
-    $('fMsg').style.color='';$('fMsg').textContent=(shared?'Gespeichert für alle: ':'Saved on this device only (offline): ')+label;
-    if(view()==='cards')fill();else renderCats()};
-  $('fW').value=$('fEn').value=$('fTr').value='';$('fW').focus();
-  if(fb){$('fMsg').style.color='';$('fMsg').textContent='Speichern…';
-    fb.add(m).then(()=>done(true)).catch(()=>{MINE.push(m);done(false)})}
-  else{MINE.push(m);done(false)}
+/* ---------- players: name per device, approved by the admin ---------- */
+const PL={},REQ={};const ADMIN_HASH='eeaa3972185dd78e94350ae0f8e4ab8acc721e1f115172c4ce6b908ff04af0b7';   /* SHA-256 of the admin password */
+const pid=n=>n.trim().toLowerCase();
+const approved=()=>!!(PL[pid(me)]&&PL[pid(me)].approved);
+const isAdmin=()=>!!ADMIN_HASH&&(()=>{try{return localStorage.getItem('wk_admin')===ADMIN_HASH}catch(e){return false}})();
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('wortkarten:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let whoCb=null;
+function askName(cb){whoCb=cb||null;$('whoMsg').textContent='';$('whoN').value='';$('who').hidden=false;$('whoN').focus()}
+const okName=n=>/^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,19}$/u.test(n);
+$('whoF').addEventListener('submit',e=>{e.preventDefault();const n=$('whoN').value.trim().replace(/\s+/g,' ');
+  if(!okName(n)){$('whoMsg').textContent='Please use letters and numbers only (max. 20).';return}
+  setMe(n);$('who').hidden=true;const cb=whoCb;whoCb=null;if(cb)cb()});
+function setMe(n){
+  const ex=PL[pid(n)];me=ex?ex.name:n;save();
+  if(fb&&!PL[pid(me)])fb.register(me).catch(()=>{});
+  if(fb&&isAdmin()&&PL[pid(me)]&&!PL[pid(me)].approved)fb.approve(pid(me),true).catch(()=>{});
+  renderMe();
+}
+function showWait(){
+  $('dupTitle').textContent='Noch nicht freigegeben';
+  $('dupText').textContent='Hi '+me+'! Your name is waiting for approval. As soon as the admin approves it, you can add words. You can practise with all the cards in the meantime.';
+  $('dup').hidden=false;$('dupOk').focus();
+}
+function renderMe(){
+  $('meBtn').hidden=!me;$('meName').textContent=me;
+  const pend=isAdmin()?Object.values(PL).filter(p=>!p.approved).length+Object.keys(REQ).length:0;
+  $('meDot').hidden=!pend;$('meDot').textContent=pend;
+  $('meBtn').classList.toggle('wait',!!fb&&!!me&&!approved());
+  if(!$('acct').hidden)renderAcct();
+}
+function renderAcct(){
+  $('acctT').textContent=me||'Name';
+  $('acctSt').textContent=!fb?'Offline: words you add are saved on this device only.':approved()?'Approved – you can add words.':'Waiting for approval by the admin. You can still practise.';
+  $('renN').value=me;
+  const adm=isAdmin();$('admBox').hidden=!adm;$('admOpen').hidden=adm||!fb;
+  if(adm){
+    const ps=Object.entries(PL).sort((a,b)=>(a[1].approved-b[1].approved)||a[1].name.localeCompare(b[1].name,'de'));
+    const rs=Object.entries(REQ).sort((a,b)=>a[1].t-b[1].t);
+    const wd=r=>{const x=W.find(y=>y.src==='r'&&y.ref===r.word);return x};
+    $('rlist').innerHTML=rs.length?rs.map(([id,r])=>{const x=wd(r);const cur=x?full(x)+' ('+x.tr+' · '+x.en+')':'a word that no longer exists';
+      const what=r.type==='delete'?'wants to delete <b>'+esc(cur)+'</b>':'wants to change <b>'+esc(cur)+'</b> to <b>'+esc(full(r.data||{a:'-',w:'?'})+' ('+((r.data&&r.data.tr)||'')+' · '+((r.data&&r.data.en)||'')+')')+'</b>'+(r.data&&r.data.p?' · '+esc(r.data.p):'');
+      return `<li class="rq"><span>${esc(r.by)} ${what}</span><button class="ok" data-r="yes" data-id="${esc(id)}">Annehmen</button><button data-r="no" data-id="${esc(id)}">Ablehnen</button></li>`}).join(''):'<li><span>No requests.</span></li>';
+    $('plist').innerHTML=ps.length?ps.map(([id,p])=>`<li><span>${esc(p.name)}<small>${p.approved?'freigegeben':'wartet'}</small></span>${p.approved?`<button data-a="block" data-id="${esc(id)}">Sperren</button>`:`<button class="ok" data-a="ok" data-id="${esc(id)}">Freigeben</button>`}<button data-a="del" data-id="${esc(id)}" aria-label="Remove ${esc(p.name)}">✕</button></li>`).join(''):'<li><span>No players yet.</span></li>';
+  }
+}
+$('rlist').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!fb)return;const id=b.dataset.id,r=REQ[id];if(!r)return;
+  b.disabled=true;
+  try{
+    if(b.dataset.r==='yes'){
+      const x=W.find(y=>y.src==='r'&&y.ref===r.word);
+      if(x){if(r.type==='delete')await fb.del(r.word);else await fb.update(r.word,{...r.data,name:r.data.name||catName(x)})}
+      toast(r.type==='delete'?'Deleted.':'Changed.');
+    }
+    await fb.closeRequest(id);
+  }catch(er){b.disabled=false;toast('Could not do it. Update the Firebase rules (see chat).',true)}
 });
-renderCats();route();
+$('meBtn').onclick=()=>{$('pinF').hidden=true;$('pinMsg').textContent='';renderAcct();$('acct').hidden=false};
+$('acctClose').onclick=()=>{$('acct').hidden=true};
+$('acct').addEventListener('click',e=>{if(e.target===$('acct'))$('acct').hidden=true});
+$('admOpen').onclick=()=>{$('pinL').textContent='Admin-Passwort';$('pin').value='';$('pinF').hidden=false;$('pin').focus()};
+$('pinF').addEventListener('submit',async e=>{e.preventDefault();const p=$('pin').value;
+  let h;try{h=await sha(p.trim())}catch(er){$('pinMsg').textContent='This browser cannot check the password.';return}
+  if(h!==ADMIN_HASH){$('pinMsg').textContent='Falsches Passwort.';return}
+  try{localStorage.setItem('wk_admin',h)}catch(er){}
+  if(me&&PL[pid(me)]&&!PL[pid(me)].approved)fb.approve(pid(me),true).catch(()=>{});
+  $('pinF').hidden=true;toast('Admin mode is on for this device.');renderMe();renderAcct()});
+$('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!fb)return;const id=b.dataset.id;
+  const f=b.dataset.a==='ok'?fb.approve(id,true):b.dataset.a==='block'?fb.approve(id,false):fb.unregister(id);
+  f.catch(()=>toast('Could not change it. Update the Firebase rules (see chat).',true))});
+$('renF').addEventListener('submit',e=>{e.preventDefault();const n=$('renN').value.trim().replace(/\s+/g,' ');
+  if(n===me)return;if(!okName(n)){toast('Please use letters and numbers only (max. 20).',true);return}
+  setMe(n);toast('Name: '+me+(fb&&!approved()?' – waiting for approval':''));renderAcct()});
 
-/* shared words (Firebase Firestore) */
-let fb=null;
+renderCats();route();renderMe();
+if(!me)setTimeout(()=>{if(!me&&$('who').hidden)askName()},300);
+
+/* ---------- shared words (Firebase Firestore) ---------- */
 const FB_CFG={apiKey:"AIzaSyCYvx_g1OYIRcln1qMOzGDVnpwAJ6w7ytA",authDomain:"german-vocabular.firebaseapp.com",projectId:"german-vocabular",storageBucket:"german-vocabular.firebasestorage.app",messagingSenderId:"738348250062",appId:"1:738348250062:web:1b97c090f78e6ffb90319f"};
 (async()=>{try{
   const V='https://www.gstatic.com/firebasejs/10.12.2/';
   const A=await import(V+'firebase-app.js'),F=await import(V+'firebase-firestore.js');
-  const col=F.collection(F.getFirestore(A.initializeApp(FB_CFG)),'words');
-  fb={add:m=>F.addDoc(col,{name:m.name,a:m.a,w:m.w,tr:m.tr,en:m.en,created:F.serverTimestamp()})};
+  const db=F.getFirestore(A.initializeApp(FB_CFG)),col=F.collection(db,'words');
+  const data=m=>{const d={name:m.name,a:m.a,w:m.w,tr:m.tr,en:m.en};if(m.p)d.p=m.p;return d};
+  fb={
+    add:m=>F.addDoc(col,{...data(m),created:F.serverTimestamp()}),
+    update:(id,m)=>F.updateDoc(F.doc(db,'words',id),data(m)).then(()=>{if(!m.p)return F.updateDoc(F.doc(db,'words',id),{p:F.deleteField()}).catch(()=>{})}),
+    del:id=>F.deleteDoc(F.doc(db,'words',id)),
+    register:n=>F.setDoc(F.doc(db,'players',pid(n)),{name:n,approved:false,created:F.serverTimestamp()}),
+    approve:(id,v)=>F.updateDoc(F.doc(db,'players',id),{approved:v}),
+    unregister:id=>F.deleteDoc(F.doc(db,'players',id)),
+    request:(type,word,m)=>F.addDoc(F.collection(db,'requests'),{type,word,by:me,created:F.serverTimestamp(),...(m?{data:data(m)}:{})}),
+    closeRequest:id=>F.deleteDoc(F.doc(db,'requests',id)),
+    setAdmin:h=>F.setDoc(F.doc(db,'config','admin'),{hash:h})
+  };
+  F.onSnapshot(F.collection(db,'requests'),snap=>{
+    for(const k of Object.keys(REQ))delete REQ[k];
+    snap.forEach(d=>{const r=d.data();if(r&&(r.type==='edit'||r.type==='delete')&&typeof r.word==='string')REQ[d.id]={type:r.type,word:r.word,by:String(r.by||'?'),data:r.data&&typeof r.data==='object'?r.data:null,t:r.created&&r.created.seconds||0}});
+    renderMe();
+  },()=>{});
+  let first=true;
+  F.onSnapshot(F.collection(db,'players'),snap=>{
+    for(const k of Object.keys(PL))delete PL[k];
+    snap.forEach(d=>{const p=d.data();if(p&&typeof p.name==='string')PL[d.id]={name:p.name,approved:p.approved===true}});
+    if(first){first=false;if(me&&!PL[pid(me)])fb.register(me).catch(()=>{})}
+    renderMe();
+  },()=>{});
+  const clean=d=>{if(!d||typeof d.name!=='string'||typeof d.w!=='string'||!d.name.trim()||!d.w.trim()||!ARTS.includes(d.a))return null;
+    return {name:d.name.trim(),a:d.a,w:d.w.trim(),tr:d.tr,en:d.en,p:typeof d.p==='string'?d.p:''}};
   F.onSnapshot(col,snap=>{
-    let added=0;
-    for(const ch of snap.docChanges()){if(ch.type!=='added')continue;const m=ch.doc.data();
-      if(!m||typeof m.name!=='string'||typeof m.w!=='string'||!m.name.trim()||!m.w.trim())continue;
-      if(!['der','die','das','v','adj','-'].includes(m.a))continue;
-      if(addMine({name:m.name.trim(),a:m.a,w:m.w.trim(),tr:m.tr,en:m.en}))added++}
-    if(!added)return;
-    renderCats();
-    if(view()==='cards'&&!slots.some(Boolean))fill();
-    if(view()==='lib')renderLib();
+    let changed=false;const gone=[],edited=[];
+    for(const ch of snap.docChanges()){
+      const id=ch.doc.id,cur=W.find(x=>x.src==='r'&&x.ref===id);
+      if(ch.type==='removed'){if(cur){W.splice(W.indexOf(cur),1);delete S[cur.k];gone.push(cur);changed=true}continue}
+      const m=clean(ch.doc.data());if(!m)continue;
+      if(cur){Object.assign(cur,{a:m.a,w:m.w,tr:String(m.tr||''),en:String(m.en||''),p:m.p,cat:'u:'+m.name});moveKey(cur,keyOf(m));edited.push(cur);changed=true}
+      else if(addMine(m,'r',id))changed=true;
+    }
+    if(!changed)return;
+    rebuildUC();save();
+    const v=view();
+    if(v==='cards'){
+      for(const x of gone){const i=slots.indexOf(x);if(i>=0)replaceSlot(i)}
+      for(const x of edited){const i=slots.indexOf(x);if(i>=0){if(x.cat===cat||cat==='all')redrawSlot(i);else replaceSlot(i)}}
+      if(!slots.some(Boolean))fill();else renderCats();
+    }else renderCats();
+    if(v==='lib')renderLib();if(v==='verbs')renderVerbs();
   },()=>{fb=null});
 }catch(e){fb=null}})();
 }
