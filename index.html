@@ -71,6 +71,7 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .rate button svg{width:12px;height:12px}
 .rate button::after{content:"";position:absolute;inset:-8px}
 .rate button:hover{transform:scale(1.15)}
+@media(max-width:600px){.rate{gap:13px}.rate button{width:29px;height:29px}.rate button svg{width:16px;height:16px}}
 .rate .g{background:var(--gG)}.rate .y{background:var(--gY)}.rate .r{background:var(--gR)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;margin-top:18px;color:var(--mute);justify-content:center}
 .legend span{display:flex;align-items:center;gap:6px}
@@ -85,7 +86,8 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .rows .w{font-weight:700}
 .rows .d{grid-column:1;font-size:13px;color:var(--mute)}
 .rows .act{grid-row:1/3;grid-column:2;display:flex;gap:8px}
-.rows .act button{width:28px;height:28px;min-height:0;padding:0;border:0;border-radius:50%;position:relative}
+.rows .act button{width:28px;height:28px;min-height:0;padding:0;border:0;border-radius:50%;position:relative;display:grid;place-items:center;color:#fff}
+.rows .act button svg{width:15px;height:15px;pointer-events:none}
 .rows .act button::after{content:"";position:absolute;inset:-6px}
 .rows .act .y{background:var(--gY)}.rows .act .r{background:var(--gR)}
 .note{font-size:13.5px;color:var(--mute);margin:0}
@@ -208,9 +210,10 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 </section>
 
 <section id="vQuiz" class="quiz" hidden>
+  <div class="empty" id="qDone" hidden>Super! You know the article of all your green nouns (80% or more right in the last 10 answers). Mark more words green, or <button class="tool" id="qAgain" style="margin-top:8px">practise them all again</button></div>
   <div class="empty" id="qEmpty" hidden>The quiz uses your green (✓ Kenne ich) nouns. Mark some nouns green on the Karten page, then come back.</div>
   <div id="qPlay">
-  <div class="score"><span>Richtig <b id="sOk">0</b> / <b id="sAll">0</b></span><span>Serie <b id="sStreak">0</b></span><button class="tool" id="sReset">Neu starten</button></div>
+  <div class="score"><span>Richtig <b id="sOk">0</b> / <b id="sAll">0</b></span><span>Serie <b id="sStreak">0</b></span><span>Sicher <b id="sSure">0</b></span><button class="tool" id="sReset">Neu starten</button></div>
   <div class="qcard">
     <div class="qtop"></div>
     <div class="qbody">
@@ -221,7 +224,6 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
   </div>
   <div class="qbtns" id="qBtns"><button class="der" data-g="der">der</button><button class="die" data-g="die">die</button><button class="das" data-g="das">das</button></div>
   <button class="qnext" id="qNext" hidden>Weiter →</button>
-  <p class="qnote">All your green (✓) nouns · keys: 1 der, 2 die, 3 das, Enter next</p>
   </div>
 </section>
 <button class="fab" id="addBtn" aria-label="Add your own word"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -3236,6 +3238,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;
 let PER=12;const WT={r:7,n:3,y:1,g:1}, ARTS=['der','die','das','v','adj','-'];
 let st={};try{st=JSON.parse(localStorage.getItem('wortkarten3')||'{}')}catch(e){}
 const S=st.s&&typeof st.s==='object'?st.s:{};
+const Q=st.q&&typeof st.q==='object'?st.q:{};   /* article quiz history per word */
 const ED=st.ed&&typeof st.ed==='object'?st.ed:{};
 const HIDE=new Set(Array.isArray(st.hide)?st.hide:[]);
 /* move progress saved under the old "Goethe B1" topic to the words' new places */
@@ -3261,15 +3264,18 @@ function addMine(m,src,ref){
 }
 for(const m of MINE){if(!m.lid)m.lid=uid();addMine(m,'l',m.lid)}
 rebuildUC();
-let cat=((CAT[st.cat]&&!CAT[st.cat].hidden)||st.cat==='all'||String(st.cat||'').startsWith('u:'))?st.cat:'tiere';
+const okSel=c=>(CAT[c]&&!CAT[c].hidden)||c==='all'||String(c||'').startsWith('u:');
+let SEL=new Set((Array.isArray(st.sel)?st.sel:[st.cat]).filter(okSel));if(!SEL.size)SEL.add('all');
+const inSel=x=>SEL.has('all')?inAll(x):SEL.has(x.cat);
+const selectOnly=id=>{SEL=new Set([id])};
 let lvls=new Set(Array.isArray(st.lvls)&&st.lvls.length?st.lvls:['A1','A2','B1','B2']);
 let slots=[],recent=[],filt='';
 let me=typeof st.me==='string'?st.me:'';
 let fb=null;   /* Firebase connection, set further down when it loads */
-const saveLocal=()=>{try{localStorage.setItem('wortkarten3',JSON.stringify({cat,lvls:[...lvls],s:S,mine:MINE,ed:ED,hide:[...HIDE],me,subs:[...SUBS]}))}catch(e){}};
+const saveLocal=()=>{try{localStorage.setItem('wortkarten3',JSON.stringify({sel:[...SEL],lvls:[...lvls],s:S,q:Q,mine:MINE,ed:ED,hide:[...HIDE],me,subs:[...SUBS]}))}catch(e){}};
 const save=()=>{saveLocal();pushSync()};
 /* ---------- progress sync: ✓ ? ✕ and chosen people are stored per player name in Firebase ---------- */
-let synced=null,syncSubs=null,syncT=null,unsubProg=null,syncFor='';
+let synced=null,syncSubs=null,syncT=null,unsubProg=null,syncFor='',syncQ={};
 function startSync(){
   if(!fb||!me)return;
   if(syncFor===pid(me)&&unsubProg)return;
@@ -3277,6 +3283,9 @@ function startSync(){
   synced=null;syncSubs=null;syncFor=pid(me);
   unsubProg=fb.watchProgress(syncFor,data=>{
     const rs=data&&data.s&&typeof data.s==='object'?data.s:{},rsub=Array.isArray(data&&data.subs)?data.subs:null;
+    const rq=data&&data.q&&typeof data.q==='object'?data.q:{};
+    for(const k in rq)if(typeof rq[k]==='string'&&/^[01]{0,10}$/.test(rq[k])&&Q[k]!==rq[k]&&(synced!==null||rq[k].length>=(Q[k]||'').length))Q[k]=rq[k];
+    syncQ={...rq};
     if(synced===null){                       /* first contact: merge this device into the saved progress */
       for(const k in rs)if(['r','y','g'].includes(rs[k]))S[k]=rs[k];
       if(rsub)rsub.forEach(x=>SUBS.add(x));
@@ -3300,10 +3309,11 @@ function pushSync(now){
     for(const k in S)if(synced[k]!==S[k]){patch[k]=S[k];n++}
     for(const k in synced)if(!(k in S)){patch[k]=null;n++}
     const subs=[...SUBS],subCh=subs.join('|')!==(syncSubs||[]).join('|');
-    if(!n&&!subCh)return;
+    const qp={};let nq=0;for(const k in Q)if(syncQ[k]!==Q[k]){qp[k]=Q[k];syncQ[k]=Q[k];nq++}
+    if(!n&&!subCh&&!nq)return;
     for(const k in patch){if(patch[k]===null)delete synced[k];else synced[k]=patch[k]}
     syncSubs=subs;
-    fb.pushProgress(syncFor,me,patch,subs).catch(()=>{});
+    fb.pushProgress(syncFor,me,patch,subs,nq?qp:null).catch(()=>{});
   },now?0:700);
 }
 function refreshViews(){const v=view();renderCats();if(v==='lib')renderLib();if(v==='verbs')renderVerbs()}
@@ -3311,7 +3321,7 @@ const inLv=x=>x.lv==='mine'||lvls.has(x.lv);
 const SUBS=new Set(Array.isArray(st.subs)?st.subs:[]);
 const lc=n=>String(n).trim().toLowerCase();
 const inAll=x=>x.lv!=='mine'||lc(x.cat.slice(2))===lc(me)||SUBS.has(lc(x.cat.slice(2)));
-const pool=()=>uniq(W.filter(x=>(cat==='all'?inAll(x):x.cat===cat)&&inLv(x)));
+const pool=()=>uniq(W.filter(x=>inSel(x)&&inLv(x)));
 const avail=()=>pool().filter(x=>filt?(S[x.k]||'n')===filt:S[x.k]!=='g');
 const view=()=>({'#quiz':'quiz','#bibliothek':'lib','#verben':'verbs'})[location.hash]||'cards';
 const full=x=>(['v','adj','-'].includes(x.a)?'':x.a+' ')+x.w;
@@ -3355,7 +3365,7 @@ function fill(){
 }
 function renderCats(){
   const n=id=>uniq(W.filter(x=>(id==='all'?inAll(x):x.cat===id)&&inLv(x)&&S[x.k]!=='g')).length;
-  const btn=(c,cls,extra)=>`<button data-c="${esc(c.id)}" aria-pressed="${c.id===cat}"${cls?` class="${cls}"`:''}${extra||''}><b>${esc(c.de)}</b><span>${n(c.id)}</span></button>`;
+  const btn=(c,cls,extra)=>`<button data-c="${esc(c.id)}" aria-pressed="${SEL.has(c.id)}"${cls?` class="${cls}"`:''}${extra||''}><b>${esc(c.de)}</b><span>${n(c.id)}</span></button>`;
   /* people: registered players + anyone who already has words */
   const ppl=new Map();
   for(const c of UC)ppl.set(lc(c.de),{id:c.id,de:c.de});
@@ -3364,8 +3374,10 @@ function renderCats(){
   try{if(ppl.size>1||Object.keys(PL).length)localStorage.setItem('wk_ppl',JSON.stringify([...ppl.entries()].map(([k,v])=>[k,v.de])));
     else for(const [k,de] of JSON.parse(localStorage.getItem('wk_ppl')||'[]'))if(!ppl.has(k)&&typeof de==='string')ppl.set(k,{id:'u:'+de,de})}catch(e){}
   const people=[...ppl.entries()].sort((a,b)=>(b[0]===lc(me))-(a[0]===lc(me))||a[1].de.localeCompare(b[1].de,'de'));
+  const keepX=[...$('cats').querySelectorAll('.cscroll')].map(r=>r.scrollLeft);   /* keep each row where it was scrolled */
   $('cats').innerHTML=`<div class="crow"><span class="clab">Kategorien:</span><div class="cscroll">${[{id:'all',de:'Alle'},...C.filter(c=>!c.hidden)].map(c=>btn(c)).join('')}</div></div>`+
     (people.length?`<div class="crow"><span class="clab">Leute:</span><div class="cscroll">${people.map(([id,c])=>btn(c,['person',id===lc(me)?'me':'',SUBS.has(id)?'sub':'',c.pl&&!c.pl.approved?'pending':''].filter(Boolean).join(' '),` data-p="${esc(id)}" data-name="${esc(c.de)}" title="${esc(c.de)}${id===lc(me)?' (du)':SUBS.has(id)?' – in deinem Alle':''}"`)).join('')}</div></div>`:'');
+  [...$('cats').querySelectorAll('.cscroll')].forEach((r,k)=>{if(keepX[k])r.scrollLeft=keepX[k]});
   for(const b of $('lvls').children)b.setAttribute('aria-pressed',lvls.has(b.dataset.l));
   const p=pool(),cnt={r:0,y:0,g:0,n:0};for(const x of p)cnt[S[x.k]||'n']++;
   const T=[['','Alle',null,cnt.r+cnt.y+cnt.n],['r','lernen','dR',cnt.r],['y','unsicher','dY',cnt.y],['g','gelernt','dG',cnt.g]];
@@ -3380,6 +3392,7 @@ function front(x){
   return `<div class="art ${x.a}">${x.a}</div>${wd}${pl?'<div class="pl">Pl.: '+pl+'</div>':''}`;
 }
 const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC_G=ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),IC_Y=ic('<path d="M9 9a3 3 0 1 1 4.2 2.75c-.8.35-1.2 1-1.2 1.85V14"/><path d="M12 18.5h.01"/>'),IC_R=ic('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>');
 const RATE=`<div class="rate"><button class="g" data-s="g" aria-label="Kenne ich" title="Kenne ich">${ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>')}</button><button class="y" data-s="y" aria-label="Unsicher" title="Unsicher">${ic('<path d="M9 9a3 3 0 1 1 4.2 2.75c-.8.35-1.2 1-1.2 1.85V14"/><path d="M12 18.5h.01"/>')}</button><button class="r" data-s="r" aria-label="Lerne ich noch" title="Lerne ich noch">${ic('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>')}</button></div>`;
 function cardHTML(x,i,enter){
   if(!x)return `<div class="slot" aria-hidden="true"></div>`;
@@ -3423,7 +3436,11 @@ let plp=null,pNoClick=0;
 $('cats').addEventListener('wheel',e=>{const r=e.target.closest('.cscroll');if(!r||r.scrollWidth<=r.clientWidth||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
   const max=r.scrollWidth-r.clientWidth;if((e.deltaY<0&&r.scrollLeft<=0)||(e.deltaY>0&&r.scrollLeft>=max))return;
   e.preventDefault();r.scrollLeft+=e.deltaY},{passive:false});
-$('cats').addEventListener('click',e=>{if(Date.now()<pNoClick)return;const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;save();fill()});
+$('cats').addEventListener('click',e=>{if(Date.now()<pNoClick)return;const b=e.target.closest('button');if(!b)return;const id=b.dataset.c;
+  if(id==='all'||SEL.has('all'))SEL=new Set([id]);
+  else if(SEL.has(id)){SEL.delete(id);if(!SEL.size)SEL.add('all')}
+  else SEL.add(id);
+  save();fill()});
 $('cats').addEventListener('contextmenu',e=>{const b=e.target.closest('button.person');if(!b)return;e.preventDefault();personMenu(b.dataset.p,b.dataset.name,e.clientX,e.clientY)});
 $('cats').addEventListener('pointerdown',e=>{const b=e.target.closest('button.person');if(!b||e.button>0)return;const x0=e.clientX,y0=e.clientY;
   plp={x0,y0,t:setTimeout(()=>{plp=null;pNoClick=Date.now()+800;personMenu(b.dataset.p,b.dataset.name,x0,y0)},550)}});
@@ -3575,8 +3592,8 @@ $('addForm').addEventListener('submit',e=>{
   const label=full(m)+(m.name&&(!x||x.src!=='b')?' → '+m.name:'');
   if(!x){ /* new word */
     const id='u:'+m.name;
-    const local=()=>{const mm={...m,lid:uid()};MINE.push(mm);addMine(mm,'l',mm.lid);rebuildUC();cat=id;save();toast('Saved on this device only (offline): '+label);if(view()==='cards')fill();else renderCats()};
-    if(fb){fb.add(m).then(()=>{cat=id;save();toast('Gespeichert für alle: '+label);if(view()==='cards')fill();else renderCats()}).catch(e=>{if(e&&e.code==='permission-denied')toast('Not saved: your name is not approved yet (or the Firebase rules need updating).',true);else local()})}
+    const local=()=>{const mm={...m,lid:uid()};MINE.push(mm);addMine(mm,'l',mm.lid);rebuildUC();selectOnly(id);save();toast('Saved on this device only (offline): '+label);if(view()==='cards')fill();else renderCats()};
+    if(fb){fb.add(m).then(()=>{selectOnly(id);save();toast('Gespeichert für alle: '+label);if(view()==='cards')fill();else renderCats()}).catch(e=>{if(e&&e.code==='permission-denied')toast('Not saved: your name is not approved yet (or the Firebase rules need updating).',true);else local()})}
     else local();
     return;
   }
@@ -3599,7 +3616,7 @@ $('addForm').addEventListener('submit',e=>{
 });
 function afterEdit(x){
   const i=slots.indexOf(x);
-  if(i>=0&&view()==='cards'){if(x.cat===cat||cat==='all')redrawSlot(i);else replaceSlot(i)}
+  if(i>=0&&view()==='cards'){if(inSel(x))redrawSlot(i);else replaceSlot(i)}
   renderCats();if(view()==='lib')renderLib();if(view()==='verbs')renderVerbs();
 }
 
@@ -3608,7 +3625,7 @@ function renderLib(){
   const q=$('q').value.trim().toLowerCase();
   const g=uniq(W.filter(x=>S[x.k]==='g'&&(!q||(full(x)+' '+x.tr+' '+x.en).toLowerCase().includes(q))));
   const total=uniq(W.filter(x=>S[x.k]==='g')).length;
-  $('rows').innerHTML=g.length?g.map(x=>`<li><span class="w"><span class="${x.a}">${x.a==='v'?'Verb':x.a==='adj'?'Adj.':x.a==='-'?'':x.a}</span> ${esc(x.w)}</span><span class="d">${[x.tr,x.en,x.lv==='mine'?'':x.lv,catName(x)].filter(Boolean).map(esc).join(' · ')}</span><span class="act"><button class="y" data-k="${esc(x.k)}" data-s="y" aria-label="Back to unsicher" title="Zurück: unsicher"></button><button class="r" data-k="${esc(x.k)}" data-s="r" aria-label="Back to lernen" title="Zurück: lerne ich noch"></button></span></li>`).join('')
+  $('rows').innerHTML=g.length?g.map(x=>`<li><span class="w"><span class="${x.a}">${x.a==='v'?'Verb':x.a==='adj'?'Adj.':x.a==='-'?'':x.a}</span> ${esc(x.w)}</span><span class="d">${[x.tr,x.en,x.lv==='mine'?'':x.lv,catName(x)].filter(Boolean).map(esc).join(' · ')}</span><span class="act"><button class="y" data-k="${esc(x.k)}" data-s="y" aria-label="Back to unsicher" title="Zurück: unsicher">${IC_Y}</button><button class="r" data-k="${esc(x.k)}" data-s="r" aria-label="Back to lernen" title="Zurück: lerne ich noch">${IC_R}</button></span></li>`).join('')
     :`<li style="display:block">${total?'No match.':'Nothing here yet. Press the green button on a card you already know.'}</li>`;
 }
 $('q').addEventListener('input',renderLib);
@@ -3672,13 +3689,26 @@ function renderVerbs(){
 $('vq').addEventListener('input',renderVerbs);
 
 /* ---------- article quiz ---------- */
-let q=null,ok=0,all=0,streak=0,answered=false,qOrder=[],qi=0;
+let q=null,ok=0,all=0,streak=0,answered=false,qRecent=[];
 const isN=x=>(x.a==='der'||x.a==='die'||x.a==='das')&&S[x.k]==='g';
 function nouns(){return uniq(W.filter(isN))}
-function newQ(reshuffle){
-  if(reshuffle||qi>=qOrder.length){qOrder=nouns().slice();for(let k=qOrder.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[qOrder[k],qOrder[j]]=[qOrder[j],qOrder[k]]}qi=0}
-  const none=!qOrder.length;$('qEmpty').hidden=!none;$('qPlay').hidden=none;if(none){q=null;return}
-  q=qOrder[qi++];answered=false;
+/* each noun keeps its last 10 answers (1 = right, 0 = wrong).
+   ≥10 answers with ≥80% right → "sicher", leaves the quiz. Wrong answers come back more often. */
+const hist=k=>Q[k]||'';
+const mastered=k=>{const h=hist(k);return h.length>=10&&h.split('').filter(c=>c==='1').length/h.length>=0.8};
+function qWeight(k){const h=hist(k);if(!h)return 1.5;
+  const wrong=h.split('').filter(c=>c==='0').length/h.length;
+  let w=0.3+3*wrong;if(h.endsWith('0'))w+=2;if(h.length>=3&&h.endsWith('111'))w*=0.4;return w}
+function newQ(){
+  const all_=nouns(),open=all_.filter(x=>!mastered(x.k));
+  $('sSure').textContent=all_.length-open.length;
+  const none=!all_.length,done=!none&&!open.length;
+  $('qEmpty').hidden=!none;$('qDone').hidden=!done;$('qPlay').hidden=none||done;if(none||done){q=null;return}
+  let c=open.filter(x=>!qRecent.includes(x.k));if(!c.length)c=open;
+  let t=0;for(const x of c)t+=qWeight(x.k);let r=Math.random()*t;q=c[c.length-1];
+  for(const x of c){r-=qWeight(x.k);if(r<=0){q=x;break}}
+  qRecent.push(q.k);qRecent=qRecent.slice(-Math.min(4,open.length-1));
+  answered=false;
 
   $('qArt').textContent='?';$('qArt').className='qart';
   $('qWord').textContent=q.w;$('qWord').style.setProperty('--n',Math.max(q.w.length,6));
@@ -3688,6 +3718,8 @@ function newQ(reshuffle){
 function answer(g){
   if(answered||!q)return;answered=true;all++;
   const right=g===q.a;if(right){ok++;streak++}else streak=0;
+  Q[q.k]=(hist(q.k)+(right?'1':'0')).slice(-10);save();
+  if(mastered(q.k)){$('sSure').textContent=+$('sSure').textContent+1;toast('„'+q.a+' '+q.w+'“ sitzt! It leaves the quiz.')}
   for(const b of $('qBtns').children){b.disabled=true;if(b.dataset.g===q.a)b.classList.add('ok');else if(b.dataset.g===g)b.classList.add('bad')}
   $('qArt').textContent=q.a;$('qArt').className='qart '+q.a;
   $('qMean').textContent=q.tr+' · '+q.en;
@@ -3695,8 +3727,9 @@ function answer(g){
   $('qNext').hidden=false;$('qNext').focus();
 }
 $('qBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)answer(b.dataset.g)});
-$('qNext').onclick=()=>newQ(false);
-$('sReset').onclick=()=>{ok=all=streak=0;$('sOk').textContent=$('sAll').textContent=$('sStreak').textContent='0';newQ(true)};
+$('qNext').onclick=()=>newQ();
+$('sReset').onclick=()=>{ok=all=streak=0;$('sOk').textContent=$('sAll').textContent=$('sStreak').textContent='0';newQ()};
+$('qAgain').onclick=()=>{for(const x of nouns())delete Q[x.k];save();newQ()};
 
 /* ---------- pages ---------- */
 function route(){
@@ -3705,7 +3738,7 @@ function route(){
   $('cats').hidden=$('bar').hidden=v!=='cards';
   $('trays').hidden=v!=='cards';
   $('navCards').setAttribute('aria-pressed',v==='cards');$('navQuiz').setAttribute('aria-pressed',v==='quiz');$('navVerbs').setAttribute('aria-pressed',v==='verbs');$('navLib').setAttribute('aria-pressed',v==='lib');
-  if(v==='quiz')newQ(true);
+  if(v==='quiz')newQ();
   if(v==='lib')renderLib();
   if(v==='verbs')renderVerbs();
   if(v==='cards')fill();
@@ -3718,7 +3751,7 @@ addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||view()!=='quiz'||!$('modal').hidden)return;
   if(e.key==='1')answer('der');else if(e.key==='2')answer('die');else if(e.key==='3')answer('das');
-  else if(e.key==='Enter'&&answered&&e.target!==$('qNext')){e.preventDefault();newQ(false)}
+  else if(e.key==='Enter'&&answered&&e.target!==$('qNext')){e.preventDefault();newQ()}
 });
 /* ---------- players: name per device, approved by the admin ---------- */
 const PL={},REQ={};const ADMIN_HASH='eeaa3972185dd78e94350ae0f8e4ab8acc721e1f115172c4ce6b908ff04af0b7';   /* SHA-256 of the admin password */
@@ -3813,7 +3846,7 @@ const FB_CFG={apiKey:"AIzaSyCYvx_g1OYIRcln1qMOzGDVnpwAJ6w7ytA",authDomain:"germa
     request:(type,word,m)=>F.addDoc(F.collection(db,'requests'),{type,word,by:me,created:F.serverTimestamp(),...(m?{data:data(m)}:{})}),
     closeRequest:id=>F.deleteDoc(F.doc(db,'requests',id)),
     watchProgress:(id,cb)=>F.onSnapshot(F.doc(db,'progress',id),d=>cb(d.exists()?d.data():null),()=>{}),
-    pushProgress:(id,name,patch,subs)=>{const s={};for(const k in patch)s[k]=patch[k]===null?F.deleteField():patch[k];return F.setDoc(F.doc(db,'progress',id),{name,s,subs},{merge:true})},
+    pushProgress:(id,name,patch,subs,qp)=>{const s={};for(const k in patch)s[k]=patch[k]===null?F.deleteField():patch[k];const d={name,s,subs};if(qp)d.q=qp;return F.setDoc(F.doc(db,'progress',id),d,{merge:true})},
     setAdmin:h=>F.setDoc(F.doc(db,'config','admin'),{hash:h})
   };
   F.onSnapshot(F.collection(db,'requests'),snap=>{
@@ -3844,7 +3877,7 @@ const FB_CFG={apiKey:"AIzaSyCYvx_g1OYIRcln1qMOzGDVnpwAJ6w7ytA",authDomain:"germa
     const v=view();
     if(v==='cards'){
       for(const x of gone){const i=slots.indexOf(x);if(i>=0)replaceSlot(i)}
-      for(const x of edited){const i=slots.indexOf(x);if(i>=0){if(x.cat===cat||cat==='all')redrawSlot(i);else replaceSlot(i)}}
+      for(const x of edited){const i=slots.indexOf(x);if(i>=0){if(inSel(x))redrawSlot(i);else replaceSlot(i)}}
       if(!slots.some(Boolean))fill();else renderCats();
     }else renderCats();
     if(v==='lib')renderLib();if(v==='verbs')renderVerbs();
