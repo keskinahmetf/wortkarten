@@ -28,7 +28,8 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .seg button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
 .cats{display:grid;gap:6px;padding:2px 0 10px}
 .crow{display:flex;gap:6px;overflow-x:auto;align-items:center;scroll-snap-type:x proximity;padding:2px}
-.clab{flex:none;font:700 11px Archivo,sans-serif;color:var(--mute);width:52px}
+.clab{flex:none;font:700 15px Archivo,sans-serif;color:var(--mute);min-width:96px}
+@media(max-width:600px){.clab{min-width:0;font-size:14px}}
 .cats button{flex:none;scroll-snap-align:start;border-radius:999px;border:0;background:var(--panel);padding:0 11px;min-height:32px;display:flex;align-items:center;gap:5px}
 .cats button b{font:700 13px Archivo,sans-serif}
 .cats button span{font-size:11px;color:var(--mute);font-weight:500}
@@ -42,7 +43,7 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .trays button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
 .dG{background:var(--gG)}.dY{background:var(--gY)}.dR{background:var(--gR)}.dN{background:transparent;border:2px solid var(--mute)}
-.grid{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,44vw),1fr));gap:clamp(10px,1.6vw,18px)}
+.grid{position:relative;display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:clamp(10px,1.6vw,18px)}
 .card{position:relative;aspect-ratio:6/5;perspective:1000px;cursor:pointer;container-type:inline-size;border-radius:16px}
 .card:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
@@ -105,7 +106,8 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .qnext{width:100%;margin-top:12px;background:var(--ink);color:var(--bg)}
 .qnote{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
 [hidden]{display:none!important}
-.meBtn{position:relative;min-height:40px;padding:0 14px;border:0;background:var(--panel);font:700 14px Archivo,sans-serif;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meBtn{position:relative;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--panel);display:grid;place-items:center}
+.meBtn svg{width:24px;height:24px}
 .meBtn b{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:var(--die);color:#fff;font:700 11px/18px Inter,sans-serif;text-align:center;padding:0 4px}
 .meBtn.wait{box-shadow:inset 0 0 0 1.5px var(--gY)}
 .plist{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:40vh;overflow:auto}
@@ -118,6 +120,7 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .linkish{border:0;color:var(--mute);text-decoration:underline;padding:0 6px}
 .sheet h3{font:800 16px Archivo,sans-serif}
 .hright{display:flex;align-items:center;gap:10px}
+.hcol{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .libBtn{width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--panel);display:grid;place-items:center}
 .libBtn svg{width:24px;height:24px}
 .libBtn[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
@@ -169,9 +172,9 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
     <h1>Wortkarten</h1>
     <p class="sub">German vocabulary A1–B2 · Türkçe &amp; English</p>
   </div>
+  <div class="hcol"><button class="meBtn" id="meBtn" hidden aria-label="Profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span id="meName" hidden></span><b id="meDot" hidden></b></button>
   <div class="hright"><nav class="seg" aria-label="Pages"><button id="navCards">Karten</button><button id="navQuiz">Artikel Quiz</button><button id="navVerbs">Verben</button></nav>
-  <button class="meBtn" id="meBtn" hidden aria-label="Your name and players"><span id="meName"></span><b id="meDot" hidden></b></button>
-  <button class="libBtn" id="navLib" aria-label="Bibliothek" title="Bibliothek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H19v-5"/><path d="M8 7h7M8 11h5"/></svg></button></div>
+  <button class="libBtn" id="navLib" aria-label="Bibliothek" title="Bibliothek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H19v-5"/><path d="M8 7h7M8 11h5"/></svg></button></div></div>
 </header>
 
 <div class="cats" id="cats" role="group" aria-label="Topics"></div>
@@ -3228,7 +3231,7 @@ const uniq=a=>{const s=new Set();return a.filter(x=>!s.has(x.k)&&s.add(x.k))};
 const CAT=Object.fromEntries(C.map(c=>[c.id,c]));
 const $=s=>document.getElementById(s);
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const PER=12, WT={r:7,n:3,y:1,g:1}, ARTS=['der','die','das','v','adj','-'];
+let PER=12;const WT={r:7,n:3,y:1,g:1}, ARTS=['der','die','das','v','adj','-'];
 let st={};try{st=JSON.parse(localStorage.getItem('wortkarten3')||'{}')}catch(e){}
 const S=st.s&&typeof st.s==='object'?st.s:{};
 const ED=st.ed&&typeof st.ed==='object'?st.ed:{};
@@ -3288,7 +3291,20 @@ function pick(){
   for(const x of c){r-=WT[S[x.k]||'n'];if(r<=0)return x}
   return c[c.length-1];
 }
+/* cards per screen follow the screen width: phone 2×6, tablet 3×4 / 4×3, laptop 5×3 */
+function layout(){
+  const w=$('grid').clientWidth||innerWidth;
+  const cols=w<540?2:w<780?3:w<1040?4:5;
+  $('grid').style.setProperty('--cols',cols);
+  return cols===5?15:12;
+}
+let rsT;
+addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{
+  const n=layout();if(n===PER||view()!=='cards')return;PER=n;
+  if(slots.length>PER){slots=slots.slice(0,PER)}else{while(slots.length<PER){const x=pick();if(!x)break;slots.push(x)}}
+  renderGrid()},150)});
 function fill(){
+  PER=layout();
   slots=[];recent=[];
   for(let i=0;i<PER;i++){const x=pick();if(!x)break;slots.push(x)}
   const ord={r:0,n:1,y:2,g:3};
@@ -3303,8 +3319,8 @@ function renderCats(){
   for(const c of UC)ppl.set(lc(c.de),{id:c.id,de:c.de});
   for(const [id,p] of Object.entries(PL)){if(!ppl.has(id))ppl.set(id,{id:'u:'+p.name,de:p.name});ppl.get(id).pl=p}
   const people=[...ppl.entries()].sort((a,b)=>(b[0]===lc(me))-(a[0]===lc(me))||a[1].de.localeCompare(b[1].de,'de'));
-  $('cats').innerHTML=`<div class="crow"><span class="clab">Themen</span>${[{id:'all',de:'Alle'},...C.filter(c=>!c.hidden)].map(c=>btn(c)).join('')}</div>`+
-    (people.length?`<div class="crow"><span class="clab">Leute</span>${people.map(([id,c])=>btn(c,['person',id===lc(me)?'me':'',SUBS.has(id)?'sub':'',c.pl&&!c.pl.approved?'pending':''].filter(Boolean).join(' '),` data-p="${esc(id)}" data-name="${esc(c.de)}" title="${esc(c.de)}${id===lc(me)?' (du)':SUBS.has(id)?' – in deinem Alle':''}"`)).join('')}</div>`:'');
+  $('cats').innerHTML=`<div class="crow"><span class="clab">Kategorien:</span>${[{id:'all',de:'Alle'},...C.filter(c=>!c.hidden)].map(c=>btn(c)).join('')}</div>`+
+    (people.length?`<div class="crow"><span class="clab">Leute:</span>${people.map(([id,c])=>btn(c,['person',id===lc(me)?'me':'',SUBS.has(id)?'sub':'',c.pl&&!c.pl.approved?'pending':''].filter(Boolean).join(' '),` data-p="${esc(id)}" data-name="${esc(c.de)}" title="${esc(c.de)}${id===lc(me)?' (du)':SUBS.has(id)?' – in deinem Alle':''}"`)).join('')}</div>`:'');
   for(const b of $('lvls').children)b.setAttribute('aria-pressed',lvls.has(b.dataset.l));
   const p=pool(),cnt={r:0,y:0,g:0,n:0};for(const x of p)cnt[S[x.k]||'n']++;
   const T=[['','Alle',null,cnt.r+cnt.y+cnt.n],['r','lernen','dR',cnt.r],['y','unsicher','dY',cnt.y],['g','gelernt','dG',cnt.g]];
@@ -3680,7 +3696,7 @@ function showWait(){
   $('dup').hidden=false;$('dupOk').focus();
 }
 function renderMe(){
-  $('meBtn').hidden=!me;$('meName').textContent=me;
+  $('meBtn').hidden=!me;$('meName').textContent=me;$('meBtn').title=me;$('meBtn').setAttribute('aria-label','Profil: '+me);
   const pend=isAdmin()?Object.values(PL).filter(p=>!p.approved).length+Object.keys(REQ).length:0;
   $('meDot').hidden=!pend;$('meDot').textContent=pend;
   $('meBtn').classList.toggle('wait',!!fb&&!!me&&!approved());
