@@ -27,9 +27,10 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .seg button{border:0;font-family:Archivo,sans-serif;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
 .cats{display:grid;gap:6px;padding:2px 0 10px}
-.crow{display:flex;gap:6px;overflow-x:auto;align-items:center;scroll-snap-type:x proximity;padding:2px}
-.clab{flex:none;font:700 15px Archivo,sans-serif;color:var(--mute);min-width:96px}
-@media(max-width:600px){.clab{min-width:0;font-size:14px}}
+.crow{display:flex;gap:8px;align-items:center}
+.cscroll{display:flex;gap:6px;overflow-x:auto;align-items:center;padding:2px;flex:1}
+.clab{flex:none;font:700 15px Archivo,sans-serif;color:var(--mute)}
+@media(max-width:600px){.clab{font-size:14px}}
 .cats button{flex:none;scroll-snap-align:start;border-radius:999px;border:0;background:var(--panel);padding:0 11px;min-height:32px;display:flex;align-items:center;gap:5px}
 .cats button b{font:700 13px Archivo,sans-serif}
 .cats button span{font-size:11px;color:var(--mute);font-weight:500}
@@ -3319,8 +3320,8 @@ function renderCats(){
   for(const c of UC)ppl.set(lc(c.de),{id:c.id,de:c.de});
   for(const [id,p] of Object.entries(PL)){if(!ppl.has(id))ppl.set(id,{id:'u:'+p.name,de:p.name});ppl.get(id).pl=p}
   const people=[...ppl.entries()].sort((a,b)=>(b[0]===lc(me))-(a[0]===lc(me))||a[1].de.localeCompare(b[1].de,'de'));
-  $('cats').innerHTML=`<div class="crow"><span class="clab">Kategorien:</span>${[{id:'all',de:'Alle'},...C.filter(c=>!c.hidden)].map(c=>btn(c)).join('')}</div>`+
-    (people.length?`<div class="crow"><span class="clab">Leute:</span>${people.map(([id,c])=>btn(c,['person',id===lc(me)?'me':'',SUBS.has(id)?'sub':'',c.pl&&!c.pl.approved?'pending':''].filter(Boolean).join(' '),` data-p="${esc(id)}" data-name="${esc(c.de)}" title="${esc(c.de)}${id===lc(me)?' (du)':SUBS.has(id)?' – in deinem Alle':''}"`)).join('')}</div>`:'');
+  $('cats').innerHTML=`<div class="crow"><span class="clab">Kategorien:</span><div class="cscroll">${[{id:'all',de:'Alle'},...C.filter(c=>!c.hidden)].map(c=>btn(c)).join('')}</div></div>`+
+    (people.length?`<div class="crow"><span class="clab">Leute:</span><div class="cscroll">${people.map(([id,c])=>btn(c,['person',id===lc(me)?'me':'',SUBS.has(id)?'sub':'',c.pl&&!c.pl.approved?'pending':''].filter(Boolean).join(' '),` data-p="${esc(id)}" data-name="${esc(c.de)}" title="${esc(c.de)}${id===lc(me)?' (du)':SUBS.has(id)?' – in deinem Alle':''}"`)).join('')}</div></div>`:'');
   for(const b of $('lvls').children)b.setAttribute('aria-pressed',lvls.has(b.dataset.l));
   const p=pool(),cnt={r:0,y:0,g:0,n:0};for(const x of p)cnt[S[x.k]||'n']++;
   const T=[['','Alle',null,cnt.r+cnt.y+cnt.n],['r','lernen','dR',cnt.r],['y','unsicher','dY',cnt.y],['g','gelernt','dG',cnt.g]];
