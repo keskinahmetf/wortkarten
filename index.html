@@ -40,6 +40,7 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:6px 0 16px}
 .bar .seg button{min-height:38px;padding:0 13px;font-size:14px}
 .tool{min-height:40px;font-size:14px;border-width:1.5px}
+.syncSt{font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap}
 .trays{display:flex;flex-wrap:wrap;gap:6px;margin-inline-start:auto}
 .trays button{display:flex;align-items:center;gap:7px;white-space:nowrap;min-height:38px;padding:0 13px;font-size:14px;border:1.5px solid var(--line);background:var(--panel)}
 .trays button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -184,7 +185,7 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 <div class="cats" id="cats" role="group" aria-label="Topics"></div>
 <div class="bar" id="bar">
   <div class="seg" id="lvls" role="group" aria-label="Levels"><button data-l="A1">A1</button><button data-l="A2">A2</button><button data-l="B1">B1</button><button data-l="B2">B2</button></div>
-  <div class="trays" id="trays"></div>
+  <div class="trays" id="trays"></div><span class="syncSt" id="syncSt" aria-live="polite"></span>
 </div>
 
 <section id="vCards">
@@ -253,6 +254,8 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
   <h2 id="acctT"></h2>
   <p id="acctSt" style="margin:0"></p>
   <form id="renF" autocomplete="off" style="display:flex;gap:8px;align-items:end"><label style="flex:1">Name ändern<input id="renN" maxlength="20" placeholder="z. B. Ahmet"></label><button type="submit">Ändern</button></form>
+  <p id="syncLine" class="note" style="margin:0"></p>
+  <button type="button" id="restoreBtn" hidden></button>
   <div id="admBox" hidden><h3 style="margin:6px 0">Anfragen</h3><ul class="plist" id="rlist"></ul><h3 style="margin:6px 0">Spieler</h3><ul class="plist" id="plist"></ul></div>
   <form id="pinF" autocomplete="off" hidden><label><span id="pinL">Admin-Passwort</span><input id="pin" type="password" autocomplete="current-password"></label><p class="msg" id="pinMsg" style="color:var(--die)"></p><button type="submit">OK</button></form>
   <div class="fbtns"><button type="button" id="admOpen" class="linkish">Admin</button><button type="button" class="save" id="acctClose">Schließen</button></div>
@@ -3272,49 +3275,108 @@ let lvls=new Set(Array.isArray(st.lvls)&&st.lvls.length?st.lvls:['A1','A2','B1',
 let slots=[],recent=[],filt='';
 let me=typeof st.me==='string'?st.me:'';
 let fb=null;   /* Firebase connection, set further down when it loads */
-const saveLocal=()=>{try{localStorage.setItem('wortkarten3',JSON.stringify({sel:[...SEL],lvls:[...lvls],s:S,q:Q,mine:MINE,ed:ED,hide:[...HIDE],me,subs:[...SUBS]}))}catch(e){}};
-const save=()=>{saveLocal();pushSync()};
-/* ---------- progress sync: ✓ ? ✕ and chosen people are stored per player name in Firebase ---------- */
-let synced=null,syncSubs=null,syncT=null,unsubProg=null,syncFor='',syncQ={};
+const T=st.t&&typeof st.t==='object'?st.t:{};        /* when each ✓ ? ✕ mark was last changed (ms) */
+const QT=st.qt&&typeof st.qt==='object'?st.qt:{};     /* when each quiz history last changed */
+let subsT=+st.subst||0;
+let shadow={...S},shadowSubs=JSON.stringify(Array.isArray(st.subs)?st.subs:[]),shadowQ={...Q};
+const saveLocal=()=>{try{localStorage.setItem('wortkarten3',JSON.stringify({sel:[...SEL],lvls:[...lvls],s:S,t:T,q:Q,qt:QT,mine:MINE,ed:ED,hide:[...HIDE],me,subs:[...SUBS],subst:subsT}))}catch(e){}};
+/* keep the biggest set of marks this browser has ever had, as a safety copy */
+function backup(){try{const n=Object.keys(S).length,b=JSON.parse(localStorage.getItem('wk_backup')||'null');
+  if(!b||n>=b.n||Date.now()-b.at>14*864e5)localStorage.setItem('wk_backup',JSON.stringify({n,s:S,at:Date.now(),me}))}catch(e){}}
+const save=()=>{
+  const now=Date.now();
+  for(const k in S)if(shadow[k]!==S[k])T[k]=now;
+  for(const k in shadow)if(!(k in S))T[k]=now;
+  shadow={...S};
+  for(const k in Q)if(shadowQ[k]!==Q[k])QT[k]=now;
+  shadowQ={...Q};
+  const sj=JSON.stringify([...SUBS]);if(sj!==shadowSubs){subsT=now;shadowSubs=sj}
+  saveLocal();backup();pushSync();
+};
+/* ---------- progress sync ----------
+   Marks are stored per player name in Firebase with the time they were made.
+   The newest mark wins. A mark is never removed just because the cloud copy is missing it,
+   so a failed or unconfirmed save can never wipe this device. */
+let R=null,pushedT={},syncT=null,unsubProg=null,syncFor='',syncState='off',syncErrShown=false;
+const OKS=['r','y','g'];
 function startSync(){
   if(!fb||!me)return;
   if(syncFor===pid(me)&&unsubProg)return;
   if(unsubProg)unsubProg();
-  synced=null;syncSubs=null;syncFor=pid(me);
-  unsubProg=fb.watchProgress(syncFor,data=>{
-    const rs=data&&data.s&&typeof data.s==='object'?data.s:{},rsub=Array.isArray(data&&data.subs)?data.subs:null;
-    const rq=data&&data.q&&typeof data.q==='object'?data.q:{};
-    for(const k in rq)if(typeof rq[k]==='string'&&/^[01]{0,10}$/.test(rq[k])&&Q[k]!==rq[k]&&(synced!==null||rq[k].length>=(Q[k]||'').length))Q[k]=rq[k];
-    syncQ={...rq};
-    if(synced===null){                       /* first contact: merge this device into the saved progress */
-      for(const k in rs)if(['r','y','g'].includes(rs[k]))S[k]=rs[k];
-      if(rsub)rsub.forEach(x=>SUBS.add(x));
-      synced={...rs};syncSubs=rsub?rsub.slice():[];
-      saveLocal();pushSync(true);refreshViews();return;
-    }
-    let ch=false;                            /* later: a change made on another device */
-    for(const k in rs)if(S[k]!==rs[k]&&['r','y','g'].includes(rs[k])){S[k]=rs[k];ch=true}
-    for(const k in synced)if(!(k in rs)&&S[k]===synced[k]){delete S[k];ch=true}
-    synced={...rs};
-    if(rsub&&rsub.join('|')!==[...SUBS].join('|')){SUBS.clear();rsub.forEach(x=>SUBS.add(x));ch=true}
-    syncSubs=rsub?rsub.slice():syncSubs;
-    if(ch){saveLocal();refreshViews()}
-  });
+  R=null;pushedT={};syncFor=pid(me);syncState='wait';renderSync();
+  setTimeout(()=>{if(syncState==='wait'){syncState='slow';renderSync()}},8000);
+  unsubProg=fb.watchProgress(syncFor,(data,meta)=>{
+    if(meta.pending)return;                       /* our own unconfirmed save: ignore */
+    if(!data&&meta.fromCache)return;              /* nothing known yet: wait for the server */
+    data=data||{};
+    const rs=data.s&&typeof data.s==='object'?data.s:{},rt=data.t&&typeof data.t==='object'?data.t:{};
+    const rq=data.q&&typeof data.q==='object'?data.q:{};
+    let ch=false;
+    for(const k in rs){if(!OKS.includes(rs[k]))continue;
+      const r=+rt[k]||0,l=+T[k]||0;
+      if(r>l||(r===l&&!(k in S))){if(S[k]!==rs[k]){S[k]=rs[k];ch=true}T[k]=r;shadow[k]=S[k]}}
+    for(const k in rq){if(typeof rq[k]!=='string'||!/^[01]{0,10}$/.test(rq[k]))continue;
+      const r=+rt['q|'+k]||0,l=+QT[k]||0;
+      if(r>l||(r===l&&rq[k].length>(Q[k]||'').length)){Q[k]=rq[k];QT[k]=r;shadowQ[k]=Q[k]}}
+    if(Array.isArray(data.subs)){const r=+rt['#subs']||0;
+      if(R===null&&!r&&!subsT){data.subs.forEach(x=>SUBS.add(x));ch=true}
+      else if(r>subsT){SUBS.clear();data.subs.forEach(x=>SUBS.add(x));subsT=r;ch=true}
+      shadowSubs=JSON.stringify([...SUBS])}
+    const first=R===null;
+    R={s:rs,t:rt,q:rq};
+    if(!meta.fromCache){syncState='ok';syncErrShown=false}
+    renderSync();
+    if(ch){saveLocal();backup();onRemoteChange(first)}
+    pushSync(true);                               /* send anything newer on this device */
+  },err=>syncError(err));
 }
 function pushSync(now){
-  if(!fb||!me||synced===null||syncFor!==pid(me))return;
+  if(!fb||!me||R===null||syncFor!==pid(me))return;
   clearTimeout(syncT);
   syncT=setTimeout(()=>{
-    const patch={};let n=0;
-    for(const k in S)if(synced[k]!==S[k]){patch[k]=S[k];n++}
-    for(const k in synced)if(!(k in S)){patch[k]=null;n++}
-    const subs=[...SUBS],subCh=subs.join('|')!==(syncSubs||[]).join('|');
-    const qp={};let nq=0;for(const k in Q)if(syncQ[k]!==Q[k]){qp[k]=Q[k];syncQ[k]=Q[k];nq++}
-    if(!n&&!subCh&&!nq)return;
-    for(const k in patch){if(patch[k]===null)delete synced[k];else synced[k]=patch[k]}
-    syncSubs=subs;
-    fb.pushProgress(syncFor,me,patch,subs,nq?qp:null).catch(()=>{});
+    const sp={},tp={},qp={},sent=[];let n=0;
+    const keys=new Set([...Object.keys(S),...Object.keys(T)]);
+    for(const k of keys){
+      const l=+T[k]||0,r=+R.t[k]||0;
+      const newer=l>r&&l>(pushedT[k]||0);
+      const legacy=!l&&(k in S)&&!(k in R.s)&&pushedT[k]!==-1;   /* old marks saved before times existed */
+      if(!newer&&!legacy)continue;
+      if(k in S)sp[k]=S[k];else if(k in R.s)sp[k]=null;else continue;
+      tp[k]=l;pushedT[k]=legacy?-1:l;sent.push(k);n++;
+    }
+    for(const k in Q){const l=+QT[k]||0,r=+R.t['q|'+k]||0;
+      if((l>r&&l>(pushedT['q|'+k]||0))||(!l&&!(k in R.q)&&pushedT['q|'+k]!==-1)){qp[k]=Q[k];tp['q|'+k]=l;pushedT['q|'+k]=l||-1;sent.push('q|'+k);n++}}
+    let subs=null;
+    if(subsT>(+R.t['#subs']||0)&&subsT>(pushedT['#subs']||0)){subs=[...SUBS];tp['#subs']=subsT;pushedT['#subs']=subsT;sent.push('#subs');n++}
+    if(!n)return;
+    fb.pushProgress(syncFor,me,sp,tp,subs,Object.keys(qp).length?qp:null)
+      .then(()=>{if(syncState!=='ok'){syncState='ok';renderSync()}})
+      .catch(err=>{for(const k of sent)delete pushedT[k];syncError(err)});
   },now?0:700);
+}
+function syncError(err){
+  syncState='err:'+((err&&err.code)||'unknown');renderSync();
+  if(!syncErrShown){syncErrShown=true;
+    const c=(err&&err.code)||'';
+    toast(c==='resource-exhausted'?'Sync paused: Firebase daily free limit reached. Your progress is safe on this device and uploads later.':
+          c==='permission-denied'?'Sync refused by the Firebase rules (see chat). Your progress is safe on this device.':
+          'Sync problem ('+(c||'offline')+'). Your progress is safe on this device and uploads later.',true)}
+  clearTimeout(syncT);syncT=setTimeout(()=>pushSync(true),60000);    /* try again in a minute */
+}
+function renderSync(){
+  const el=$('syncSt');if(!el)return;
+  el.textContent={off:'',wait:'Sync…',slow:'Sync dauert…',ok:''}[syncState]??'Sync ⚠';
+  el.title=syncState.startsWith('err:')?'Firebase: '+syncState.slice(4):'';
+  if(!$('acct').hidden)renderAcct();
+}
+function onRemoteChange(first){
+  const v=view();
+  if(v==='cards'){                                 /* cards that are now ✓ leave the table */
+    let gone=false;
+    slots.forEach((x,i)=>{if(x&&S[x.k]==='g'&&filt!=='g'){replaceSlot(i);gone=true}});
+    if(!gone)renderCats();
+  }else renderCats();
+  if(v==='lib')renderLib();if(v==='verbs')renderVerbs();
 }
 function refreshViews(){const v=view();renderCats();if(v==='lib')renderLib();if(v==='verbs')renderVerbs()}
 const inLv=x=>x.lv==='mine'||lvls.has(x.lv);
@@ -3787,6 +3849,11 @@ function renderAcct(){
   $('acctT').textContent=me||'Name';
   $('acctSt').textContent=!fb?'Offline: words you add are saved on this device only.':approved()?'Approved – you can add words.':'Waiting for approval by the admin. You can still practise.';
   $('renN').value=me;
+  $('syncLine').textContent=!fb?'':syncState==='ok'?'Fortschritt synchronisiert ✓':syncState.startsWith('err:')?'Sync-Problem: '+syncState.slice(4)+' – your progress is kept on this device.':'Synchronisiere…';
+  let b=null;try{b=JSON.parse(localStorage.getItem('wk_backup')||'null')}catch(e){}
+  const have=Object.keys(S).length;
+  $('restoreBtn').hidden=!(b&&b.n>have+5);
+  if(b)$('restoreBtn').textContent='Fortschritt wiederherstellen ('+b.n+' Markierungen vom '+new Date(b.at).toLocaleDateString('de-DE')+')';
   const adm=isAdmin();$('admBox').hidden=!adm;$('admOpen').hidden=adm||!fb;
   if(adm){
     const ps=Object.entries(PL).sort((a,b)=>(a[1].approved-b[1].approved)||a[1].name.localeCompare(b[1].name,'de'));
@@ -3810,6 +3877,9 @@ $('rlist').addEventListener('click',async e=>{const b=e.target.closest('button')
   }catch(er){b.disabled=false;toast('Could not do it. Update the Firebase rules (see chat).',true)}
 });
 $('meBtn').onclick=()=>{$('pinF').hidden=true;$('pinMsg').textContent='';renderAcct();$('acct').hidden=false};
+$('restoreBtn').onclick=()=>{let b=null;try{b=JSON.parse(localStorage.getItem('wk_backup')||'null')}catch(e){}if(!b)return;
+  let n=0;for(const k in b.s)if(OKS.includes(b.s[k])&&!(k in S)){S[k]=b.s[k];n++}
+  save();toast(n+' Markierungen wiederhergestellt.');renderAcct();if(view()==='cards')fill();else refreshViews()};
 $('acctClose').onclick=()=>{$('acct').hidden=true};
 $('acct').addEventListener('click',e=>{if(e.target===$('acct'))$('acct').hidden=true});
 $('admOpen').onclick=()=>{$('pinL').textContent='Admin-Passwort';$('pin').value='';$('pinF').hidden=false;$('pin').focus()};
@@ -3845,8 +3915,8 @@ const FB_CFG={apiKey:"AIzaSyCYvx_g1OYIRcln1qMOzGDVnpwAJ6w7ytA",authDomain:"germa
     unregister:id=>F.deleteDoc(F.doc(db,'players',id)),
     request:(type,word,m)=>F.addDoc(F.collection(db,'requests'),{type,word,by:me,created:F.serverTimestamp(),...(m?{data:data(m)}:{})}),
     closeRequest:id=>F.deleteDoc(F.doc(db,'requests',id)),
-    watchProgress:(id,cb)=>F.onSnapshot(F.doc(db,'progress',id),d=>cb(d.exists()?d.data():null),()=>{}),
-    pushProgress:(id,name,patch,subs,qp)=>{const s={};for(const k in patch)s[k]=patch[k]===null?F.deleteField():patch[k];const d={name,s,subs};if(qp)d.q=qp;return F.setDoc(F.doc(db,'progress',id),d,{merge:true})},
+    watchProgress:(id,cb,onErr)=>F.onSnapshot(F.doc(db,'progress',id),d=>cb(d.exists()?d.data():null,{fromCache:d.metadata.fromCache,pending:d.metadata.hasPendingWrites}),onErr),
+    pushProgress:(id,name,sp,tp,subs,qp)=>{const d={name,t:tp};const s={};let any=false;for(const k in sp){s[k]=sp[k]===null?F.deleteField():sp[k];any=true}if(any)d.s=s;if(subs)d.subs=subs;if(qp)d.q=qp;return F.setDoc(F.doc(db,'progress',id),d,{merge:true})},
     setAdmin:h=>F.setDoc(F.doc(db,'config','admin'),{hash:h})
   };
   F.onSnapshot(F.collection(db,'requests'),snap=>{
