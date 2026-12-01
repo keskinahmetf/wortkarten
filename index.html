@@ -3304,8 +3304,14 @@ function startSync(){
   if(syncFor===pid(me)&&unsubProg)return;
   if(unsubProg)unsubProg();
   R=null;pushedT={};syncFor=pid(me);syncState='wait';renderSync();
-  setTimeout(()=>{if(syncState==='wait'){syncState='slow';renderSync()}},8000);
-  unsubProg=fb.watchProgress(syncFor,(data,meta)=>{
+  const id=syncFor;
+  /* if the live connection stays silent, ask the server directly: loads the progress or names the problem */
+  const probe=()=>{if(!fb||!fb.probe||syncFor!==id||syncState==='ok')return;
+    fb.probe(id).then(d=>{if(syncFor===id)onSnap(d,{fromCache:false,pending:false})})
+      .catch(err=>{if(syncFor===id)syncError(err)})
+      .finally(()=>{if(syncFor===id&&syncState!=='ok')setTimeout(probe,30000)})};
+  setTimeout(()=>{if(syncState==='wait'){syncState='slow';renderSync()}probe()},6000);
+  const onSnap=(data,meta)=>{
     if(meta.pending)return;                       /* our own unconfirmed save: ignore */
     if(!data&&meta.fromCache)return;              /* nothing known yet: wait for the server */
     data=data||{};
@@ -3328,7 +3334,8 @@ function startSync(){
     renderSync();
     if(ch){saveLocal();backup();onRemoteChange(first)}
     pushSync(true);                               /* send anything newer on this device */
-  },err=>syncError(err));
+  };
+  unsubProg=fb.watchProgress(syncFor,onSnap,err=>syncError(err));
 }
 function pushSync(now){
   if(!fb||!me||R===null||syncFor!==pid(me))return;
@@ -3358,7 +3365,7 @@ function syncError(err){
   syncState='err:'+((err&&err.code)||'unknown');renderSync();
   if(!syncErrShown){syncErrShown=true;
     const c=(err&&err.code)||'';
-    toast(c==='resource-exhausted'?'Sync paused: Firebase daily free limit reached. Your progress is safe on this device and uploads later.':
+    toast(c==='resource-exhausted'?'Sync paused: Firebase daily free limit reached (resets about 09:00). Your progress is safe on this device and uploads later.':
           c==='permission-denied'?'Sync refused by the Firebase rules (see chat). Your progress is safe on this device.':
           'Sync problem ('+(c||'offline')+'). Your progress is safe on this device and uploads later.',true)}
   clearTimeout(syncT);syncT=setTimeout(()=>pushSync(true),60000);    /* try again in a minute */
@@ -3915,6 +3922,7 @@ const FB_CFG={apiKey:"AIzaSyCYvx_g1OYIRcln1qMOzGDVnpwAJ6w7ytA",authDomain:"germa
     unregister:id=>F.deleteDoc(F.doc(db,'players',id)),
     request:(type,word,m)=>F.addDoc(F.collection(db,'requests'),{type,word,by:me,created:F.serverTimestamp(),...(m?{data:data(m)}:{})}),
     closeRequest:id=>F.deleteDoc(F.doc(db,'requests',id)),
+    probe:id=>F.getDocFromServer(F.doc(db,'progress',id)).then(d=>d.exists()?d.data():null),
     watchProgress:(id,cb,onErr)=>F.onSnapshot(F.doc(db,'progress',id),d=>cb(d.exists()?d.data():null,{fromCache:d.metadata.fromCache,pending:d.metadata.hasPendingWrites}),onErr),
     pushProgress:(id,name,sp,tp,subs,qp)=>{const d={name,t:tp};const s={};let any=false;for(const k in sp){s[k]=sp[k]===null?F.deleteField():sp[k];any=true}if(any)d.s=s;if(subs)d.subs=subs;if(qp)d.q=qp;return F.setDoc(F.doc(db,'progress',id),d,{merge:true})},
     setAdmin:h=>F.setDoc(F.doc(db,'config','admin'),{hash:h})
