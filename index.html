@@ -3241,16 +3241,38 @@ B1|der|Nationalfeiertag|Nationalfeiertage|ulusal bayram|national holiday
 A2|die|Sechzigerjahre|Pl|altmışlı yıllar|the sixties
 A2|das|Jubiläum|Jubiläen|yıl dönümü|anniversary
 A2|der|Hochzeitstag|Hochzeitstage|evlilik yıl dönümü|wedding anniversary
-A2|-|Mitternacht||gece yarısı|midnight
 A2|die|Morgenstunde|Morgenstunden|sabah saati|early morning hour
 A2|die|Lebensphase|Lebensphasen|hayat evresi|stage of life
 B1|die|Phase|Phasen|evre|phase
 A2|die|Zeitreise|Zeitreisen|zaman yolculuğu|time travel
 B1|die|Römerzeit|–|Roma dönemi|Roman times
 B1|die|Kaiserzeit|–|imparatorluk dönemi|imperial era
-A2|-|Neujahr||yılbaşı|New Year
-A2|-|Silvester||yılbaşı gecesi|New Year's Eve
-A2|das|Neujahrsfest|Neujahrsfeste|yeni yıl kutlaması|New Year celebration`},
+A2|das|Neujahrsfest|Neujahrsfeste|yeni yıl kutlaması|New Year celebration
+A1|-|Es ist drei Uhr.||Saat üç.|It's three o'clock. (3:00)
+A1|-|halb elf||on buçuk (10:30)|half past ten (10:30)
+A1|-|Viertel nach acht||sekizi çeyrek geçiyor (8:15)|quarter past eight (8:15)
+A1|-|Viertel vor vier||dörde çeyrek var (3:45)|quarter to four (3:45)
+A1|-|zehn nach sieben||yediyi on geçiyor (7:10)|ten past seven (7:10)
+A1|-|fünf vor zwölf||on ikiye beş var (11:55)|five to twelve (11:55)
+A2|-|zwanzig nach neun||dokuzu yirmi geçiyor (9:20)|twenty past nine (9:20)
+A2|-|fünf vor halb sechs||beşi yirmi beş geçiyor (5:25)|twenty-five past five (5:25)
+A2|-|fünf nach halb drei||ikiyi otuz beş geçiyor (2:35)|twenty-five to three (2:35)
+A2|-|vierzehn Uhr dreißig||on dört otuz (14:30)|fourteen thirty (2:30 pm)
+A2|-|zwölf Uhr mittags||öğlen on iki (12:00)|twelve noon
+A2|-|um Mitternacht||gece yarısında (00:00)|at midnight
+A1|-|Wie viel Uhr ist es?||Saat kaç?|What time is it?
+A1|-|Um wie viel Uhr …?||Saat kaçta …?|At what time …?
+A2|-|um halb acht||yedi buçukta (7:30)|at half past seven
+A2|-|kurz nach acht||sekizi biraz geçe|just after eight
+A2|-|gegen sechs Uhr||saat altı civarında|at around six
+A2|-|Es ist schon spät.||Saat geç oldu.|It's already late.
+A2|der|Sonnenaufgang|Sonnenaufgänge|gün doğumu|sunrise
+A2|der|Sonnenuntergang|Sonnenuntergänge|gün batımı|sunset
+A2|die|Uhrzeit|Uhrzeiten|saat (zaman)|time (of day)
+A2|die|Viertelstunde|Viertelstunden|çeyrek saat|quarter of an hour
+A2|die|halbe Stunde|halben Stunden|yarım saat|half an hour
+B1|die|Dämmerung|Dämmerungen|alacakaranlık|dusk, dawn
+B1|der|Zeiger|Zeiger|ibre (saat)|hand (of a clock)`},
 {id:'freizeit',de:'Freizeit & Reisen',tr:'Boş zaman ve seyahat',en:'Leisure & travel',d:`A1|der|Urlaub|Urlaube|tatil|holiday, vacation
 A1|der|Sport|–|spor|sport
 A1|die|Musik|–|müzik|music
@@ -5075,7 +5097,7 @@ function addMine(m,src,ref){
 for(const m of MINE){if(!m.lid)m.lid=uid();addMine(m,'l',m.lid)}
 rebuildUC();
 const okSel=c=>(CAT[c]&&!CAT[c].hidden)||c==='all'||String(c||'').startsWith('u:');
-let SEL=new Set((Array.isArray(st.sel)?st.sel:[st.cat]).map(c=>CAT[c]&&CAT[c].merge||c).filter(okSel));if(!SEL.size)SEL.add('all');
+let SEL=new Set((Array.isArray(st.sel)?st.sel:[st.cat]).map(c=>CAT[c]&&CAT[c].merge||c).filter(okSel).slice(0,1));if(!SEL.size)SEL.add('all');
 const inSel=x=>SEL.has('all')?inAll(x):SEL.has(x.cat);
 const selectOnly=id=>{SEL=new Set([id])};
 let lvls=new Set(Array.isArray(st.lvls)&&st.lvls.length?st.lvls:['A1','A2','B1','B2']);
@@ -5358,10 +5380,7 @@ $('cats').addEventListener('wheel',e=>{const r=e.target.closest('.cscroll');if(!
   const max=r.scrollWidth-r.clientWidth;if((e.deltaY<0&&r.scrollLeft<=0)||(e.deltaY>0&&r.scrollLeft>=max))return;
   e.preventDefault();r.scrollLeft+=e.deltaY},{passive:false});
 $('cats').addEventListener('click',e=>{if(Date.now()<pNoClick)return;const b=e.target.closest('button');if(!b)return;const id=b.dataset.c;
-  const isP=id.startsWith('u:'),selP=[...SEL].some(x=>x.startsWith('u:'));
-  if(id==='all'||SEL.has('all')||isP||selP)SEL=new Set([id]);
-  else if(SEL.has(id)){SEL.delete(id);if(!SEL.size)SEL.add('all')}
-  else SEL.add(id);
+  SEL=new Set([id]);
   save();fill()});
 $('cats').addEventListener('contextmenu',e=>{const b=e.target.closest('button.person');if(!b)return;e.preventDefault();personMenu(b.dataset.p,b.dataset.name,e.clientX,e.clientY)});
 $('cats').addEventListener('pointerdown',e=>{const b=e.target.closest('button.person');if(!b||e.button>0)return;const x0=e.clientX,y0=e.clientY;
