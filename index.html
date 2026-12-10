@@ -62,7 +62,7 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding:2px 0}
 .art{font:700 clamp(15px,9cqi,22px)/1.1 Archivo,sans-serif}
 .der{color:var(--der)}.die{color:var(--die)}.das{color:var(--das)}.v{color:var(--v)}.adj{color:var(--adj)}
-.tag.akk{color:light-dark(#c2410c,#fb923c)}.tag.dat{color:light-dark(#0f766e,#2dd4bf)}
+.tag.aux.s{color:light-dark(#9b8fd6,#c9bff5)}.tag.aux.h{color:light-dark(#d49a52,#f0c48f)}.tag.aux.f{color:light-dark(#6aaac0,#a9d6e5)}.tag.akk{color:light-dark(#c2410c,#fb923c)}.tag.dat{color:light-dark(#0f766e,#2dd4bf)}
 .tag{font:700 11.5px Archivo,sans-serif;border:1.5px solid currentColor;border-radius:6px;padding:1px 6px}
 .word{font:800 clamp(15px,calc(185cqi / var(--n)),30px)/1.1 Archivo,sans-serif;hyphens:auto;overflow-wrap:anywhere}
 .pl{color:var(--mute);font-size:13px;margin-top:2px}
@@ -3661,18 +3661,18 @@ A2|die|Stille|–|sessizlik|silence
 A2|die|Begegnung|Begegnungen|karşılaşma|encounter
 A2|der|Gefallen|Gefallen|iyilik|favour
 B1|der|Handkuss|Handküsse|el öpme|kiss on the hand
-A2|-|enttäuscht||hayal kırıklığına uğramış|disappointed
-A2|-|gestresst||stresli|stressed
-A2|-|entspannt||rahat|relaxed
-A2|-|aufgeregt||heyecanlı|excited, nervous
-A2|-|genervt||sinirlenmiş|annoyed
+A2|-|enttäuscht (sein)||hayal kırıklığına uğramış|disappointed|gefuehle:enttäuscht
+A2|-|gestresst (sein)||stresli|stressed|gefuehle:gestresst
+A2|-|entspannt (sein)||rahat|relaxed|gefuehle:entspannt
+A2|-|aufgeregt (sein)||heyecanlı|excited, nervous|gefuehle:aufgeregt
+A2|-|genervt (sein)||sinirlenmiş|annoyed|gefuehle:genervt
 A2|-|nervig||sinir bozucu|annoying
-A2|-|unglücklich||mutsuz, şanssız|unhappy, unlucky
-A2|-|beleidigt||kırgın, alınmış|offended
-B1|-|melancholisch||melankolik|melancholic
-B1|-|befreundet||arkadaş olan|friends (with)
-A2|-|unzufrieden||memnun olmayan|dissatisfied
-A2|-|unsicher||emin olmayan|unsure, insecure
+A2|-|unglücklich (sein)||mutsuz, şanssız|unhappy, unlucky|gefuehle:unglücklich
+A2|-|beleidigt (sein)||kırgın, alınmış|offended|gefuehle:beleidigt
+B1|-|melancholisch (sein)||melankolik|melancholic|gefuehle:melancholisch
+B1|-|befreundet (sein)||arkadaş olan|friends (with)|gefuehle:befreundet
+A2|-|unzufrieden (sein)||memnun olmayan|dissatisfied|gefuehle:unzufrieden
+A2|-|unsicher (sein)||emin olmayan|unsure, insecure|gefuehle:unsicher
 A2|der|Albtraum|Albträume|kâbus|nightmare
 B1|die|Erleichterung|Erleichterungen|rahatlama|relief
 B1|die|Persönlichkeit|Persönlichkeiten|kişilik|personality
@@ -3685,15 +3685,50 @@ B1|-|lebhaft||canlı, hareketli|lively
 B1|-|lächerlich||gülünç|ridiculous
 B1|-|rücksichtslos||düşüncesiz|inconsiderate
 A2|-|winzig||minicik|tiny
-B1|-|zornig||öfkeli|angry
+B1|-|zornig (sein)||öfkeli|angry|gefuehle:zornig
 A2|-|brav||uslu|good, well-behaved
 A2|-|herrlich||harika, muhteşem|wonderful
 B1|v|bewundern|hat bewundert|hayran olmak|to admire
 B1|v|sich schämen|hat geschämt|utanmak|to be ashamed
-A2|v|Angst haben|hat Angst gehabt|korkmak|to be afraid
-A2|v|Unrecht haben|hat Unrecht gehabt|haksız olmak|to be wrong
-B1|adj|schüchtern||utangaç|shy|business:schüchtern
-B1|adj|ungeduldig||sabırsız|impatient|business:ungeduldig`},
+A2|-|Angst (haben)||korkmak|to be afraid|gefuehle:Angst haben
+A2|-|Unrecht (haben)||haksız olmak|to be wrong|gefuehle:Unrecht haben
+B1|-|schüchtern (sein)||utangaç|shy|business:schüchtern
+B1|-|ungeduldig (sein)||sabırsız|impatient|business:ungeduldig
+A1|-|glücklich (sein)||mutlu olmak|to be happy
+A1|-|traurig (sein)||üzgün olmak|to be sad
+A2|-|zufrieden (sein)||memnun olmak|to be satisfied
+A2|-|verliebt (sein)||âşık olmak|to be in love
+A2|-|wütend (sein)||öfkeli olmak|to be furious
+A2|-|sauer (sein)||kızgın olmak (günlük)|to be cross
+A1|-|froh (sein)||sevinçli olmak|to be glad
+A1|-|müde (sein)||yorgun olmak|to be tired
+A2|-|nervös (sein)||gergin olmak|to be nervous
+A2|-|überrascht (sein)||şaşırmış olmak|to be surprised
+A2|-|stolz (sein)||gururlu olmak|to be proud
+A2|-|eifersüchtig (sein)||kıskanç olmak|to be jealous
+A2|-|einsam (sein)||yalnız olmak (yalnızlık hissi)|to be lonely
+A2|-|verwirrt (sein)||kafası karışık olmak|to be confused
+A2|-|erleichtert (sein)||rahatlamış olmak|to be relieved
+A1|-|Hunger (haben)||acıkmak, aç olmak|to be hungry
+A1|-|Durst (haben)||susamak|to be thirsty
+A2|-|Recht (haben)||haklı olmak|to be right
+A2|-|Schuld (haben)||suçlu olmak|to be to blame
+A2|-|Pech (haben)||şanssız olmak|to be unlucky
+A2|-|Glück (haben)||şanslı olmak|to be lucky
+A2|-|Lust (haben)||canı istemek|to feel like it
+A2|-|Spaß (haben)||eğlenmek|to have fun
+A2|-|Sorgen (haben)||endişeli olmak|to be worried
+B1|-|Heimweh (haben)||memleketini özlemek|to be homesick
+B1|-|Mitleid (haben)||birine acımak|to feel sorry for sb
+A2|-|Langeweile (haben)||canı sıkılmak|to be bored
+A2|-|allein (sich fühlen)||kendini yalnız hissetmek|to feel alone
+A2|-|gut (sich fühlen)||kendini iyi hissetmek|to feel good
+A2|-|schlecht (sich fühlen)||kendini kötü hissetmek|to feel bad
+A2|-|wohl (sich fühlen)||kendini rahat hissetmek|to feel comfortable
+A2|-|krank (sich fühlen)||kendini hasta hissetmek|to feel ill
+B1|-|unwohl (sich fühlen)||kendini rahatsız hissetmek|to feel uneasy
+B1|-|ausgeschlossen (sich fühlen)||kendini dışlanmış hissetmek|to feel left out
+B1|-|überfordert (sich fühlen)||kendini bunalmış hissetmek|to feel overwhelmed`},
 {id:'laender',de:'Länder & Regionen',tr:'Ülkeler ve bölgeler',en:'Countries & regions',d:`B1|die|Region|Regionen|bölge|region|mix:Region
 A2|der|Norden|–|kuzey|north|natur:Norden
 A2|der|Osten|–|doğu|east|natur:Osten
@@ -6206,7 +6241,7 @@ function front(x){
   const wd=`<div class="word" lang="de" style="--n:${Math.max(x.w.length,5)}">${esc(x.w)}</div>`;
   if(x.a==='v')return `<span class="tag v">Verb</span>${wd}${x.p?'<div class="pl">Perfekt: '+esc(x.p)+'</div>':''}`;
   if(x.a==='adj')return `<span class="tag adj">Adj.</span>${wd}${x.p&&x.p!=='–'?'<div class="pl">Komparativ: '+esc(x.p)+'</div>':''}`;
-  if(x.a==='-'){const m=x.w.match(/^(.*?) \+ (Akk|Dat)\.$/);if(m)return `<span class="tag ${m[2].toLowerCase()}">${m[2]}.</span><div class="word" lang="de" style="--n:${Math.max(m[1].length,5)}">${esc(m[1])}</div>`;return wd}
+  if(x.a==='-'){const h=x.w.match(/^(.*?) \((sein|haben|sich fühlen)\)$/);if(h)return `<span class="tag aux ${h[2]==='sein'?'s':h[2]==='haben'?'h':'f'}">${h[2]}</span><div class="word" lang="de" style="--n:${Math.max(h[1].length,5)}">${esc(h[1])}</div>`;const m=x.w.match(/^(.*?) \+ (Akk|Dat)\.$/);if(m)return `<span class="tag ${m[2].toLowerCase()}">${m[2]}.</span><div class="word" lang="de" style="--n:${Math.max(m[1].length,5)}">${esc(m[1])}</div>`;return wd}
   const pl=!x.p?'':x.p==='–'?'kein Plural':x.p==='Pl'?'nur Plural':'die '+esc(x.p);
   return `<div class="art ${x.a}">${x.a}</div>${wd}${pl?'<div class="pl">Pl.: '+pl+'</div>':''}`;
 }
