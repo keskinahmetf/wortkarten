@@ -67,7 +67,11 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .pl{color:var(--mute);font-size:13px;margin-top:2px}
 .tr{font:800 clamp(16px,11cqi,26px)/1.15 Archivo,sans-serif}
 .en{font-weight:600;font-size:clamp(13px,7.5cqi,17px);color:var(--mute);margin-top:6px}
-.rate{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.rate{display:flex;justify-content:center;gap:10px;margin:8px 0 6px;flex:none}
+.back .body{min-height:0;overflow:hidden;justify-content:safe center}
+.xxlong .tr{font-size:clamp(11.5px,6cqi,15px)}.xxlong .en{font-size:clamp(10.5px,5.2cqi,12.5px);margin-top:3px}
+.long .tr{font-size:clamp(14px,8.5cqi,20px)}.long .en{font-size:clamp(11.5px,6.5cqi,15px)}
+.xlong .tr{font-size:clamp(12.5px,7cqi,17px)}.xlong .en{font-size:clamp(11px,5.8cqi,13.5px);margin-top:4px}
 .rate button{width:22px;height:22px;min-height:0;padding:0;border:0;border-radius:50%;position:relative;transition:transform .15s;display:grid;place-items:center;color:#fff}
 .rate button svg{width:12px;height:12px}
 .rate button::after{content:"";position:absolute;inset:-8px}
@@ -3784,63 +3788,88 @@ A2|der|Deutsche|Deutschen|Alman (erkek)|German (m)
 A2|adj|türkisch||Türk, Türkçe|Turkish
 A2|adj|deutsch||Alman, Almanca|German
 A2|adj|europäisch||Avrupalı|European`},
-{id:'wissen',de:'Allgemeinwissen',tr:'Genel kültür',en:'General knowledge',d:`A2|-|Friedrich Merz||Almanya Başbakanı (Bundeskanzler, CDU, 2025'ten beri)|German Chancellor (CDU, since 2025)
-A2|-|Frank-Walter Steinmeier||Almanya Cumhurbaşkanı (Mart 2027'ye kadar)|German Federal President (until March 2027)
-B1|-|Lars Klingbeil||Başbakan yardımcısı ve Maliye Bakanı (SPD)|Vice Chancellor & Finance Minister (SPD)
-B1|-|Julia Klöckner||Federal Meclis Başkanı (CDU)|President of the Bundestag (CDU)
-B1|-|Markus Söder||Bavyera Eyalet Başbakanı (CSU)|Minister-President of Bavaria (CSU)
-B1|-|Cem Özdemir||Baden-Württemberg Eyalet Başbakanı (Yeşiller), Türk kökenli ilk eyalet başbakanı|Minister-President of Baden-Württemberg (Greens), first of Turkish origin
-A2|-|Ursula von der Leyen||AB Komisyonu Başkanı (Alman)|President of the European Commission (German)
-A2|-|Angela Merkel||eski Başbakan (2005–2021), ilk kadın şansölye|former Chancellor (2005–2021), first female chancellor
-B1|-|Olaf Scholz||eski Başbakan (2021–2025, SPD)|former Chancellor (2021–2025, SPD)
-B1|-|Helmut Kohl||Almanya'nın birleşmesindeki şansölye (1982–1998)|Chancellor of reunification (1982–1998)
-B1|-|Konrad Adenauer||Federal Almanya'nın ilk şansölyesi (1949–1963)|first Chancellor of West Germany (1949–1963)
-B1|-|Willy Brandt||şansölye, Nobel Barış Ödülü (1971)|Chancellor, Nobel Peace Prize (1971)
-B1|-|Otto von Bismarck||Alman İmparatorluğu'nun kurucusu, ilk şansölye (1871)|founder of the German Empire, first chancellor (1871)
-A2|-|Adolf Hitler||Nazi diktatörü (1933–1945), II. Dünya Savaşı ve Holokost|Nazi dictator (1933–1945), WWII and the Holocaust
-B1|-|Sophie Scholl||Nazilere karşı direnişçi öğrenci (Beyaz Gül)|student resistance fighter against the Nazis (White Rose)
-A2|-|Anne Frank||Nazilerden saklanan Yahudi kız, ünlü günlüğün yazarı|Jewish girl who hid from the Nazis, famous diary
-A2|-|Mustafa Kemal Atatürk||Türkiye Cumhuriyeti'nin kurucusu (1923)|founder of the Republic of Turkey (1923)
-A2|-|Johann Wolfgang von Goethe||en ünlü Alman yazar ve şair (Faust)|most famous German writer and poet (Faust)
-B1|-|Friedrich Schiller||ünlü Alman şair ve oyun yazarı|famous German poet and playwright
-A2|-|Ludwig van Beethoven||ünlü Alman besteci (9. Senfoni)|famous German composer (9th Symphony)
-B1|-|Johann Sebastian Bach||Barok dönem Alman besteci|German Baroque composer
-A2|-|Albert Einstein||fizikçi, görelilik teorisi|physicist, theory of relativity
-B1|-|Karl Marx||filozof ve ekonomist, Komünist Manifesto|philosopher and economist, Communist Manifesto
-B1|-|Martin Luther||Reform hareketini başlatan rahip, İncil'i Almancaya çevirdi|started the Reformation, translated the Bible into German
-B1|-|Johannes Gutenberg||matbaanın mucidi|inventor of the printing press
-B1|-|Carl Benz||otomobilin mucidi (1886)|inventor of the automobile (1886)
-B1|-|Immanuel Kant||Aydınlanma çağının ünlü filozofu|famous Enlightenment philosopher
-A2|-|der Mauerfall||Berlin Duvarı'nın yıkılışı (9 Kasım 1989)|fall of the Berlin Wall (9 Nov 1989)
-A2|-|der Tag der Deutschen Einheit||Alman Birliği Günü (3 Ekim, resmi tatil)|German Unity Day (3 October, public holiday)
-B1|-|die Wiedervereinigung||Doğu ve Batı Almanya'nın birleşmesi (1990)|reunification of East and West Germany (1990)
-B1|-|die DDR||Doğu Almanya (1949–1990)|East Germany (GDR, 1949–1990)
-B1|-|die BRD||Federal Almanya Cumhuriyeti|Federal Republic of Germany
-B1|-|der Zweite Weltkrieg||II. Dünya Savaşı (1939–1945)|Second World War (1939–1945)
-B1|-|der Holocaust||Nazilerin Yahudi soykırımı|the Holocaust
-A2|-|das Brandenburger Tor||Berlin'in simgesi olan tarihi kapı|Brandenburg Gate, symbol of Berlin
-A2|-|der Reichstag||Federal Meclis'in binası (Berlin)|Reichstag building, seat of the Bundestag
-A2|-|Schloss Neuschwanstein||Bavyera'daki ünlü masal şatosu|famous fairy-tale castle in Bavaria
-A2|-|das Oktoberfest||Münih'teki dünyanın en büyük halk festivali|Munich's beer festival, world's largest folk festival
-A2|-|die Tagesschau||en bilinen TV haber programı (ARD, 20:00)|best-known TV news programme (ARD, 8 pm)
-B1|-|der Tatort||pazar akşamları yayınlanan ünlü polisiye dizi|famous Sunday-night crime series
-A2|-|die Bundesliga||Almanya'nın birinci futbol ligi|Germany's top football league
-A2|-|FC Bayern München||Almanya'nın en başarılı futbol kulübü|Germany's most successful football club
-B1|-|Franz Beckenbauer||efsanevi futbolcu ve teknik direktör, "Der Kaiser"|legendary footballer and coach, "Der Kaiser"
-B1|-|Helene Fischer||en ünlü Schlager şarkıcısı|most famous Schlager singer
-B1|-|Herbert Grönemeyer||ünlü Alman rock/pop şarkıcısı|famous German rock/pop singer
-B1|-|Rammstein||dünyaca ünlü Alman rock grubu|world-famous German metal band
-B1|-|Fatih Akin||Türk kökenli Alman film yönetmeni|German film director of Turkish origin
-A2|-|SAP||Avrupa'nın en büyük yazılım şirketi (Walldorf)|Europe's largest software company (Walldorf)
-A2|-|Siemens||teknoloji ve sanayi şirketi (Münih)|technology and industrial company (Munich)
-A2|-|Volkswagen||Avrupa'nın en büyük otomobil üreticisi (Wolfsburg)|Europe's largest carmaker (Wolfsburg)
-A2|-|BMW||otomobil üreticisi (Münih)|carmaker (Munich)
-A2|-|Mercedes-Benz||otomobil üreticisi (Stuttgart)|carmaker (Stuttgart)
-B1|-|Bosch||dünyanın en büyük otomotiv tedarikçisi (Stuttgart)|world's largest automotive supplier (Stuttgart)
-A2|-|Adidas||spor giyim markası (Herzogenaurach)|sportswear brand (Herzogenaurach)
-A2|-|die Deutsche Bahn||Alman demiryolları|German national railway
-A2|-|Lufthansa||Alman havayolu şirketi|German airline
-A2|-|Aldi und Lidl||Alman indirim marketleri|German discount supermarkets`},
+{id:'wissen',de:'Allgemeinwissen',tr:'Genel kültür',en:'General knowledge',d:`A2|-|Friedrich Merz||Almanya Başbakanı (CDU)|
+A2|-|Frank-Walter Steinmeier||Cumhurbaşkanı (Mart 2027'ye kadar)|
+B1|-|Lars Klingbeil||Başbakan yardımcısı, Maliye Bakanı|
+B1|-|Julia Klöckner||Federal Meclis Başkanı|
+B1|-|Markus Söder||Bavyera Eyalet Başbakanı|
+B1|-|Cem Özdemir||Baden-Württemberg Başbakanı, Türk kökenli|
+A2|-|Ursula von der Leyen||AB Komisyonu Başkanı|
+A2|-|Angela Merkel||eski Başbakan (2005–2021)|
+B1|-|Olaf Scholz||eski Başbakan (2021–2025)|
+B1|-|Helmut Kohl||birleşme dönemi şansölyesi|
+B1|-|Konrad Adenauer||Federal Almanya'nın ilk şansölyesi|
+B1|-|Willy Brandt||şansölye, Nobel Barış Ödülü|
+B1|-|Otto von Bismarck||Alman İmparatorluğu kurucusu|
+A2|-|Adolf Hitler||Nazi diktatörü (1933–1945)|
+B1|-|Sophie Scholl||Nazilere karşı direnişçi öğrenci|
+A2|-|Anne Frank||Nazilerden saklanan Yahudi kız, günlüğü|
+A2|-|Mustafa Kemal Atatürk||Türkiye Cumhuriyeti'nin kurucusu|
+A2|-|Johann Wolfgang von Goethe||en ünlü Alman şair (Faust)|
+B1|-|Friedrich Schiller||ünlü Alman şair|
+A2|-|Ludwig van Beethoven||ünlü Alman besteci|
+B1|-|Johann Sebastian Bach||Barok dönem besteci|
+A2|-|Albert Einstein||fizikçi, görelilik teorisi (Ulm doğumlu)|
+B1|-|Karl Marx||filozof, Komünist Manifesto|
+B1|-|Martin Luther||Reform hareketinin başlatıcısı|
+B1|-|Johannes Gutenberg||matbaanın mucidi|
+B1|-|Carl Benz||otomobilin mucidi|
+B1|-|Immanuel Kant||Aydınlanma filozofu|
+A2|-|der Mauerfall||Berlin Duvarı'nın yıkılışı (1989)|
+A2|-|der Tag der Deutschen Einheit||Alman Birliği Günü (3 Ekim)|
+B1|-|die Wiedervereinigung||Almanya'nın birleşmesi (1990)|
+B1|-|die DDR||Doğu Almanya (1949–1990)|
+B1|-|die BRD||Federal Almanya Cumhuriyeti|
+B1|-|der Zweite Weltkrieg||II. Dünya Savaşı (1939–1945)|
+B1|-|der Holocaust||Yahudi soykırımı|
+A2|-|das Brandenburger Tor||Berlin'in simgesi|
+A2|-|der Reichstag||Federal Meclis binası|
+A2|-|Schloss Neuschwanstein||Bavyera'daki masal şatosu|
+A2|-|das Oktoberfest||Münih'teki ünlü halk festivali|
+A2|-|die Tagesschau||en bilinen TV haberleri (20:00)|
+B1|-|der Tatort||ünlü pazar akşamı polisiye dizisi|
+A2|-|die Bundesliga||Almanya'nın birinci futbol ligi|
+A2|-|FC Bayern München||en başarılı Alman futbol kulübü|
+B1|-|Franz Beckenbauer||efsanevi futbolcu|
+B1|-|Helene Fischer||ünlü Schlager şarkıcısı|
+B1|-|Herbert Grönemeyer||ünlü Alman şarkıcı|
+B1|-|Rammstein||ünlü Alman rock grubu|
+B1|-|Fatih Akin||Türk kökenli film yönetmeni|
+A2|-|SAP||yazılım şirketi (Walldorf)|
+A2|-|Siemens||teknoloji şirketi (Münih)|
+A2|-|Volkswagen||otomobil üreticisi (Wolfsburg)|
+A2|-|BMW||otomobil üreticisi (Münih)|
+A2|-|Mercedes-Benz||otomobil üreticisi (Stuttgart)|
+B1|-|Bosch||otomotiv ve teknoloji (Stuttgart)|
+A2|-|Adidas||spor giyim markası|
+A2|-|die Deutsche Bahn||Alman demiryolları|
+A2|-|Lufthansa||Alman havayolu|
+A2|-|Aldi und Lidl||indirim marketleri|
+A2|-|Harry Mergel||Heilbronn Belediye Başkanı (SPD)|
+A2|-|Dieter Schwarz||Lidl ve Kaufland'ın sahibi, Almanya'nın en zengini, Heilbronnlu|
+A2|-|die Schwarz Gruppe||Lidl ve Kaufland'ın ana şirketi (Neckarsulm)|
+A2|-|Kaufland||süpermarket zinciri (Neckarsulm)|
+B1|-|Schwarz Digits||Schwarz Gruppe'nin IT şirketi (bulut: STACKIT)|
+B1|-|die Dieter Schwarz Stiftung||Dieter Schwarz'ın vakfı, Heilbronn'da eğitim ve bilim|
+B1|-|der IPAI||Heilbronn'daki yapay zekâ inovasyon parkı|
+B1|-|der Bildungscampus||Heilbronn'daki üniversite kampüsü (TUM, DHBW)|
+A2|-|die experimenta||Heilbronn'daki bilim merkezi|
+A2|-|Audi Neckarsulm||Audi'nin büyük fabrikası (Neckarsulm)|
+B1|-|Würth||vida ve montaj malzemesi devi (Künzelsau)|
+B1|-|TeamViewer||uzaktan erişim yazılımı (Göppingen)|
+B1|-|Porsche||spor otomobil üreticisi (Stuttgart)|
+A2|-|der Neckar||Heilbronn ve Stuttgart'tan geçen nehir|
+B1|-|Das Käthchen von Heilbronn||Heilbronn'un simgesi, Kleist'in oyunu|
+B1|-|der 4. Dezember 1944||Heilbronn'un bombalanması, şehir yıkıldı|
+B1|-|die Grüne Hauptstadt Europas 2027||Heilbronn'un AB çevre ödülü|
+A2|-|Stuttgart||Baden-Württemberg'in başkenti|
+B1|-|Winfried Kretschmann||eski BW başbakanı (2011–2026), ilk Yeşil eyalet başbakanı|
+B1|-|Gottlieb Daimler||otomobilin öncülerinden, BW'li mucit|
+B1|-|Robert Bosch||Bosch şirketinin kurucusu (Stuttgart)|
+B1|-|Graf Zeppelin||zeplinin mucidi (Friedrichshafen)|
+B1|-|1952||Baden-Württemberg eyaletinin kuruluşu|
+B1|-|"Wir können alles. Außer Hochdeutsch."||BW'nin ünlü reklam sloganı (Şivemiz var ama her şeyi yaparız)|
+B1|-|Schwäbisch||Baden-Württemberg'de konuşulan Alman lehçesi|`},
 {id:'politik',de:'Bürokratie & Politik',tr:'Bürokrasi ve siyaset',en:'Bureaucracy & politics',d:`B1|die|Behörde|Behörden|resmi daire|public authority|stadt:Behörde
 B1|das|Amt|Ämter|resmi daire, makam|office, authority|stadt:Amt
 B1|die|Botschaft|Botschaften|büyükelçilik; mesaj|embassy; message|stadt:Botschaft
@@ -5897,11 +5926,12 @@ function front(x){
 const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const IC_G=ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),IC_Y=ic('<path d="M9 9a3 3 0 1 1 4.2 2.75c-.8.35-1.2 1-1.2 1.85V14"/><path d="M12 18.5h.01"/>'),IC_R=ic('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>');
 const RATE=`<div class="rate"><button class="g" data-s="g" aria-label="Kenne ich" title="Kenne ich">${ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>')}</button><button class="y" data-s="y" aria-label="Unsicher" title="Unsicher">${ic('<path d="M9 9a3 3 0 1 1 4.2 2.75c-.8.35-1.2 1-1.2 1.85V14"/><path d="M12 18.5h.01"/>')}</button><button class="r" data-s="r" aria-label="Lerne ich noch" title="Lerne ich noch">${ic('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>')}</button></div>`;
+const backCls=x=>{const n=Math.max((x.tr||'').length,(x.en||'').length);return n>60?' xxlong':n>30?' xlong':n>18?' long':''};
 function cardHTML(x,i,enter){
   if(!x)return `<div class="slot" aria-hidden="true"></div>`;
   return `<div class="card${enter?' enter':''}" tabindex="0" role="button" aria-label="${esc(full(x))}, flip" data-i="${i}"><div class="in">
 <div class="face"><div class="body">${front(x)}</div></div>
-<div class="face back"><div class="body"><div class="tr" lang="tr">${esc(x.tr)}</div><div class="en" lang="en">${esc(x.en)}</div>${RATE}</div></div>
+<div class="face back"><div class="body${backCls(x)}"><div class="tr" lang="tr">${esc(x.tr)}</div>${x.en?`<div class="en" lang="en">${esc(x.en)}</div>`:''}</div>${RATE}</div>
 </div></div>`;
 }
 /* ---------- stats of a person (shown above their cards when only that person is selected) ---------- */
