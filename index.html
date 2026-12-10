@@ -6241,7 +6241,7 @@ function front(x){
   const wd=`<div class="word" lang="de" style="--n:${Math.max(x.w.length,5)}">${esc(x.w)}</div>`;
   if(x.a==='v')return `<span class="tag v">Verb</span>${wd}${x.p?'<div class="pl">Perfekt: '+esc(x.p)+'</div>':''}`;
   if(x.a==='adj')return `<span class="tag adj">Adj.</span>${wd}${x.p&&x.p!=='–'?'<div class="pl">Komparativ: '+esc(x.p)+'</div>':''}`;
-  if(x.a==='-'){const h=x.w.match(/^(.*?) \((sein|haben|sich fühlen)\)$/);if(h)return `<span class="tag aux ${h[2]==='sein'?'s':h[2]==='haben'?'h':'f'}">${h[2]}</span><div class="word" lang="de" style="--n:${Math.max(h[1].length,5)}">${esc(h[1])}</div>`;const m=x.w.match(/^(.*?) \+ (Akk|Dat)\.$/);if(m)return `<span class="tag ${m[2].toLowerCase()}">${m[2]}.</span><div class="word" lang="de" style="--n:${Math.max(m[1].length,5)}">${esc(m[1])}</div>`;return wd}
+  if(x.a==='-'){const h=x.w.match(/^(.*?) \((sein|haben|sich fühlen)\)$/);if(h){const t=h[2]==='sich fühlen'?'sich '+h[1]+' fühlen':h[1]+' '+h[2];return `<div class="word" lang="de" style="--n:${Math.max(t.length,5)}">${esc(t)}</div>`}const m=x.w.match(/^(.*?) \+ (Akk|Dat)\.$/);if(m)return `<span class="tag ${m[2].toLowerCase()}">${m[2]}.</span><div class="word" lang="de" style="--n:${Math.max(m[1].length,5)}">${esc(m[1])}</div>`;return wd}
   const pl=!x.p?'':x.p==='–'?'kein Plural':x.p==='Pl'?'nur Plural':'die '+esc(x.p);
   return `<div class="art ${x.a}">${x.a}</div>${wd}${pl?'<div class="pl">Pl.: '+pl+'</div>':''}`;
 }
