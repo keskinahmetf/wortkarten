@@ -156,6 +156,7 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .ppie2 .pie{width:112px;height:112px}
 @media(max-width:900px){.pgrid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pgrid3>.pbox:last-child{grid-column:1/-1}}
 @media(max-width:560px){.pgrid3{grid-template-columns:minmax(0,1fr)}}
+.bar.person #lvls,.bar.person #trays{display:none}
 .pwrap.on{background:var(--panel);border-radius:16px;padding:14px 16px}
 .pwT{font:800 18px Archivo,sans-serif;margin:0 0 12px}
 .pmain{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
@@ -504,7 +505,24 @@ A2|-|Zum Wohl!||Şerefe!|Cheers!
 A2|-|Zimmer frei||Boş oda var|Rooms available
 A2|-|Frohe Weihnachten!||Mutlu Noeller!|Merry Christmas!
 A2|-|Das stimmt.||Doğru.|That's right.
-A2|-|Herr Ober!||Garson!|Waiter!`},
+A2|-|Herr Ober!||Garson!|Waiter!
+A1|-|Achtung!||Dikkat!|Attention! Watch out!|mix:Achtung!
+B1|-|Bescheid sagen||haber vermek|to let someone know|mix:Bescheid sagen
+B1|-|Bescheid geben||haber vermek|to let someone know|mix:Bescheid geben
+A1|-|bitte||lütfen; buyurun|please; you're welcome|mix:bitte
+A1|-|danke||teşekkürler|thank you|mix:danke
+A1|-|egal||fark etmez|doesn't matter|mix:egal
+A1|-|hallo||merhaba|hello|mix:hallo
+A1|-|nein||hayır|no|mix:nein
+A1|-|prima||harika|great|mix:prima
+A2|-|schade||yazık|a pity|mix:schade
+A1|-|super||süper|great|mix:super
+B1|-|getrennt leben||ayrı yaşamak|to live apart|mix:getrennt leben
+A2|-|willkommen||hoş geldiniz|welcome|mix:willkommen
+A2|-|Prost!||Şerefe!|Cheers!|mix:Prost!
+A2|-|Verzeihung!||Affedersiniz!|Excuse me! Sorry!|mix:Verzeihung!
+A1|-|Servus!||Merhaba!/Hoşça kal! (Güney Almanya)|Hi!/Bye! (southern German)|mix:Servus!
+A2|-|zu Besuch||ziyarette|visiting|mix:zu Besuch`},
 {id:'tiere',de:'Tiere',tr:'Hayvanlar',en:'Animals',d:`A1|der|Hund|Hunde|köpek|dog
 A1|die|Katze|Katzen|kedi|cat
 A1|der|Vogel|Vögel|kuş|bird
@@ -564,7 +582,56 @@ A2|-|pflegeleicht||bakımı kolay|easy to look after
 B1|-|domestiziert||evcilleştirilmiş|domesticated
 A2|der|Wellensittich|Wellensittiche|muhabbet kuşu|budgie
 A2|die|Wespe|Wespen|eşek arısı|wasp
-A2|die|Gans|Gänse|kaz|goose`},
+A2|die|Gans|Gänse|kaz|goose
+A2|das|Lamm|Lämmer|kuzu|lamb
+B1|der|Widder|Widder|koç|ram
+B1|der|Schafbock|Schafböcke|koç|ram
+A2|das|Kalb|Kälber|buzağı|calf
+A2|der|Stier|Stiere|boğa|bull
+B1|der|Bulle|Bullen|boğa|bull
+B1|der|Ochse|Ochsen|öküz|ox
+B1|das|Zicklein|Zicklein|oğlak|kid (young goat)
+B1|der|Ziegenbock|Ziegenböcke|teke|billy goat
+B1|das|Fohlen|Fohlen|tay|foal
+B1|die|Stute|Stuten|kısrak|mare
+B1|der|Hengst|Hengste|aygır|stallion
+B1|das|Ferkel|Ferkel|domuz yavrusu|piglet
+B1|die|Sau|Säue|dişi domuz|sow
+B1|der|Eber|Eber|erkek domuz|boar
+A2|die|Henne|Hennen|tavuk (dişi)|hen
+A2|der|Welpe|Welpen|köpek yavrusu|puppy
+B1|die|Hündin|Hündinnen|dişi köpek|female dog, bitch
+B1|der|Rüde|Rüden|erkek köpek|male dog
+B1|der|Kater|Kater|erkek kedi|tomcat
+B1|das|Jungtier|Jungtiere|yavru hayvan|young animal
+B1|das|Weibchen|Weibchen|dişi (hayvan)|female (animal)
+B1|das|Männchen|Männchen|erkek (hayvan)|male (animal)
+B1|die|Löwin|Löwinnen|dişi aslan|lioness
+B1|der|Erpel|Erpel|erkek ördek|drake
+B1|das|Entenküken|Entenküken|ördek yavrusu|duckling
+B1|das|Häschen|Häschen|tavşan yavrusu|bunny
+B1|das|Rehkitz|Rehkitze|karaca yavrusu|fawn
+A2|das|Reh|Rehe|karaca|roe deer
+B1|der|Hirsch|Hirsche|geyik|stag, deer
+B1|die|Herde|Herden|sürü|herd, flock
+B1|der|Stall|Ställe|ahır|stable, barn
+B1|v|streicheln|hat gestreichelt|okşamak|to stroke, pet
+B1|v|Gassi gehen|ist Gassi gegangen|köpeği gezdirmek|to walk the dog
+B1|v|miauen|hat miaut|miyavlamak|to meow
+B1|v|schnurren|hat geschnurrt|mırlamak|to purr
+B1|v|wedeln|hat gewedelt|kuyruk sallamak|to wag
+B1|die|Leine|Leinen|tasma kayışı|lead, leash
+B1|das|Halsband|Halsbänder|tasma|collar
+B1|der|Napf|Näpfe|mama kabı|bowl (for pets)
+B1|das|Katzenklo|Katzenklos|kedi tuvaleti|litter box
+B1|die|Pfote|Pfoten|pati|paw
+A2|der|Schwanz|Schwänze|kuyruk|tail
+B1|das|Fell|Felle|post, kürk|fur, coat
+B1|die|Feder|Federn|tüy|feather
+B1|der|Schnabel|Schnäbel|gaga|beak
+B1|die|Kralle|Krallen|pençe|claw
+B1|der|Huf|Hufe|toynak|hoof
+B1|das|Junge|Jungen|hayvan yavrusu|young (of an animal)`},
 {id:'gemuese',de:'Gemüse',tr:'Sebzeler',en:'Vegetables',hidden:true,merge:'essen',d:`A1|die|Kartoffel|Kartoffeln|patates|potato
 A1|die|Tomate|Tomaten|domates|tomato
 A1|die|Zwiebel|Zwiebeln|soğan|onion
@@ -2473,7 +2540,7 @@ A2|der|Briefumschlag|Briefumschläge|zarf|envelope
 A2|die|Theke|Theken|tezgâh|counter
 A2|der|Schlussverkauf|Schlussverkäufe|sezon sonu indirimi|end-of-season sale
 A2|-|inbegriffen||dahil|included`},
-{id:'technik',de:'Medien & Technik',tr:'Medya ve teknoloji',en:'Media & technology',d:`A2|der|Absender|Absender|gönderen|sender
+{id:'technik',de:'Medien & Technik',tr:'Medya ve teknoloji',en:'Media & technology',hidden:true,d:`A2|der|Absender|Absender|gönderen|sender
 A1|der|Anruf|Anrufe|telefon görüşmesi|phone call
 A2|der|Anrufbeantworter|Anrufbeantworter|telesekreter|answering machine
 B1|die|Ansage|Ansagen|anons, duyuru|announcement
@@ -2560,31 +2627,20 @@ B1|das|Medium|Medien|medya aracı|medium
 A2|der|Buchverlag|Buchverlage|yayınevi|publishing house
 A2|das|Filmteam|Filmteams|film ekibi|film crew`},
 {id:'mix',de:'',tr:'',en:'',hidden:true,d:`B1|die|Abbildung|Abbildungen|resim, şekil|illustration, figure
-A1|-|aber||ama, fakat|but
 A2|der|Abfall|Abfälle|çöp, atık|waste, rubbish
 B1|der|Abfalleimer|Abfalleimer|çöp kovası|rubbish bin
 B1|das|Abonnement|Abonnements|abonelik|subscription
 B1|der|Abschluss|Abschlüsse|bitiriş, diploma|completion, degree
 B1|der|Abschnitt|Abschnitte|bölüm, kısım|section, paragraph
-B1|-|abwärts||aşağı doğru|downwards
-A1|-|Achtung!||Dikkat!|Attention! Watch out!
 A2|die|Ahnung|–|fikir, sezgi|idea, notion
 B1|die|Aktion|Aktionen|eylem; kampanya|action; campaign
 B1|die|Aktivität|Aktivitäten|etkinlik, aktivite|activity
 B1|der|Alarm|Alarme|alarm|alarm
-A1|-|allein||yalnız, tek başına|alone
-B1|-|allerdings||ancak, gerçi|however, though
 B1|der|Alltag|–|gündelik hayat|everyday life
-B1|-|als||-dığında; olarak; -den (daha)|when; as; than
-B1|-|als ob||sanki|as if
-A1|-|also||yani, o halde|so, therefore
 A2|das|Alter|–|yaş; yaşlılık|age; old age
 B1|die|Alternative|Alternativen|alternatif, seçenek|alternative
 B1|der|Anbieter|Anbieter|sağlayıcı, satıcı|provider
-B1|-|andererseits||öte yandan|on the other hand
 B1|die|Änderung|Änderungen|değişiklik|change
-B1|-|anders||farklı, başka türlü|different(ly)
-B1|-|anfangs||başlangıçta|at first
 B1|die|Angabe|Angaben|bilgi, beyan|information, detail
 B1|die|Anlage|Anlagen|tesis; ek (belge)|facility; attachment
 B1|die|Anleitung|Anleitungen|talimat, kılavuz|instructions
@@ -2596,129 +2652,70 @@ A2|die|Anzeige|Anzeigen|ilan; şikâyet|advertisement; report
 B1|das|Apartment|Apartments|daire, stüdyo|apartment
 B1|die|Art|Arten|tür; tarz|kind, type; way
 A2|der|Artikel|Artikel|makale; artikel|article
-A1|-|auch||de, da, ayrıca|also, too
-A1|-|auf||üzerine, üstünde|on, onto
 B1|die|Aufforderung|Aufforderungen|talep, çağrı|request, demand
 B1|die|Aufnahme|Aufnahmen|kayıt; kabul|recording; admission
 B1|der|Auftritt|Auftritte|sahne performansı|appearance, performance
-B1|-|aufwärts||yukarı doğru|upwards
-A1|-|aus||-den; dışarı|from, out of
 B1|der|Ausdruck|Ausdrücke|ifade; çıktı|expression; printout
-B1|-|auseinander||ayrı, birbirinden|apart
 B1|die|Ausgabe|Ausgaben|harcama; baskı|expense; edition
 A2|die|Auskunft|Auskünfte|bilgi; danışma|information
 B1|die|Ausnahme|Ausnahmen|istisna|exception
-B1|-|ausschließlich||yalnızca|exclusively
-A2|-|außen||dışarıda, dış|outside
-B1|-|außerhalb||dışında|outside (of)
-A2|-|außer||-den başka, hariç|except
-A2|-|außerdem||ayrıca|besides, in addition
 B1|die|Aussicht|Aussichten|manzara; olasılık|view; prospect
 B1|die|Auswahl|–|seçim, çeşit|selection, choice
 A2|der|Automat|Automaten|otomat|vending machine
-A1|-|bald||yakında|soon
-B1|-|bar||nakit|in cash
 B1|der|Bedarf|–|ihtiyaç|need, demand
 B1|die|Bedeutung|Bedeutungen|anlam; önem|meaning; importance
 B1|die|Bedienungsanleitung|Bedienungsanleitungen|kullanım kılavuzu|operating instructions
 B1|die|Begründung|Begründungen|gerekçe|reason, justification
-A1|-|bei||yanında; -de|at, near, with
-B1|-|beinahe||neredeyse|almost
 A1|das|Beispiel|Beispiele|örnek|example
 B1|der|Beitrag|Beiträge|katkı; aidat; yazı|contribution; fee; article
 A2|der|Bekannte|Bekannten|tanıdık|acquaintance
 B1|die|Beratung|Beratungen|danışma|advice, counselling
 B1|der|Bereich|Bereiche|alan, bölge|area, field
-B1|-|bereits||zaten, çoktan|already
 A2|der|Bericht|Berichte|rapor, haber|report
 B1|die|Beschäftigung|Beschäftigungen|meşguliyet; iş|occupation; employment
 B1|der|Bescheid|Bescheide|bildirim, karar|notification
-B1|-|Bescheid sagen||haber vermek|to let someone know
-B1|-|Bescheid geben||haber vermek|to let someone know
 B1|die|Beschreibung|Beschreibungen|tarif, açıklama|description
-A2|-|besonders||özellikle|especially
 B1|die|Besserung|–|iyileşme|improvement, recovery
 B1|die|Bestätigung|Bestätigungen|onay|confirmation
 A2|der|Besuch|Besuche|ziyaret|visit
 B1|der|Betreuer|Betreuer|bakıcı, sorumlu|carer, supervisor
 B1|die|Betreuung|–|bakım, gözetim|care, supervision
-A2|-|bevor||-meden önce|before
 B1|die|Bewegung|Bewegungen|hareket|movement
 A1|das|Bild|Bilder|resim|picture
-A1|-|bis||-e kadar|until
-A2|-|bisher||şimdiye kadar|so far
-A1|-|ein bisschen||biraz|a bit
 A1|die|Bitte|Bitten|rica|request
-A1|-|bitte||lütfen; buyurun|please; you're welcome
 A2|das|Blatt|Blätter|yaprak; kâğıt|leaf; sheet
 B1|der|Blick|Blicke|bakış; manzara|look; view
-A2|-|bloß||sadece|only, just
 A2|der|Boden|Böden|zemin, yer; toprak|floor, ground
 B1|die|Breite|Breiten|genişlik|width
 B1|die|Broschüre|Broschüren|broşür|brochure
 B1|das|Buffet|Buffets|büfe, açık büfe|buffet
 B1|die|Bürste|Bürsten|fırça|brush
 B1|die|Chance|Chancen|şans, fırsat|chance
-B1|-|dabei||bu sırada; yanında|at the same time; with it
-B1|-|dafür||bunun için; buna karşılık|for it; in return
-B1|-|dagegen||buna karşı|against it
-B1|-|daher||bu yüzden|therefore
-B1|-|dahin||oraya|there (to that place)
-A2|-|damals||o zamanlar|back then
-A2|-|damit||onunla; -sın diye|with it; so that
-A2|-|danach||ondan sonra|afterwards
-A2|-|daneben||yanında|next to it
 B1|der|Dank|–|teşekkür|thanks
-A1|-|danke||teşekkürler|thank you
-A1|-|dann||sonra, o zaman|then
 B1|die|Darstellung|Darstellungen|gösterim, tasvir|representation
-A2|-|dass||-dığı, ki|that
 B1|der|Gedanke|Gedanken|düşünce|thought
-A2|-|denn||çünkü|because
-A2|-|deshalb||bu yüzden|therefore
-A2|-|deswegen||bu nedenle|for that reason
 B1|das|Detail|Details|ayrıntı|detail
 B1|der|Dialog|Dialoge|diyalog|dialogue
 B1|der|Dienst|Dienste|hizmet, görev|service, duty
-A2|-|diesmal||bu sefer|this time
 A2|das|Ding|Dinge|şey|thing
 B1|die|Diskussion|Diskussionen|tartışma|discussion
 B1|die|Distanz|Distanzen|mesafe|distance
-A2|-|doch||yine de; hayır, -dır (itiraz)|but; yes (contradicting)
 B1|der|Doktor|Doktoren|doktor|doctor
 B1|das|Dokument|Dokumente|belge|document
-A1|-|dort||orada|there
-A2|-|dorthin||oraya|(to) there
-A2|-|draußen||dışarıda|outside
 B1|der|Dreck|–|kir, pislik|dirt
 B1|die|Droge|Drogen|uyuşturucu|drug
-A2|-|drüben||karşıda|over there
 B1|der|Druck|–|baskı; basınç|pressure; print
-A1|-|durch||içinden; sayesinde|through
-B1|-|durcheinander||karmakarışık|in a mess
 B1|der|Durchschnitt|Durchschnitte|ortalama|average
-A2|-|eben||az önce; işte|just; simply
-B1|-|ebenfalls||aynı şekilde|likewise
-B1|-|ebenso||aynı şekilde|just as
-A1|-|egal||fark etmez|doesn't matter
-B1|-|eher||daha çok; daha erken|rather; sooner
-A2|-|eigentlich||aslında|actually
 B1|die|Eile|–|acele|hurry
-B1|-|einerseits||bir yandan|on the one hand
 B1|der|Einfall|Einfälle|fikir, aklına gelen|idea
 B1|die|Einführung|Einführungen|giriş, tanıtım|introduction
-A2|-|einmal||bir kez|once
 B1|die|Einnahme|Einnahmen|gelir; alma (ilaç)|income; taking
-B1|-|einschließlich||dahil|including
 A2|der|Eintritt|–|giriş; giriş ücreti|entry; admission
 B1|die|Einzelheit|Einzelheiten|ayrıntı|detail
 B1|der|Empfang|Empfänge|resepsiyon; karşılama|reception
 B1|die|Empfehlung|Empfehlungen|tavsiye|recommendation
-A2|-|endlich||nihayet|finally
 B1|die|Entfernung|Entfernungen|mesafe|distance
-A2|-|entlang||boyunca|along
 A2|die|Entschuldigung|Entschuldigungen|özür|apology, excuse
-B1|-|entweder ... oder||ya ... ya da|either ... or
 B1|das|Ereignis|Ereignisse|olay|event
 B1|die|Erfindung|Erfindungen|icat|invention
 B1|die|Erhöhung|Erhöhungen|artış|increase
@@ -2728,19 +2725,12 @@ A2|die|Erlaubnis|Erlaubnisse|izin|permission
 B1|das|Erlebnis|Erlebnisse|yaşantı, deneyim|experience
 B1|die|Eröffnung|Eröffnungen|açılış|opening
 B1|der|Ersatz|–|yedek, ikame|replacement
-A2|-|erst||ilk önce; ancak|first; only
 B1|die|Erzählung|Erzählungen|hikâye, anlatı|story
 B1|die|Erziehung|–|terbiye, yetiştirme|upbringing
-A2|-|etwa||yaklaşık|about, approximately
-A1|-|etwas||bir şey; biraz|something; a little
-B1|-|eventuell||belki|possibly
 B1|der|Export|Exporte|ihracat|export
-A2|-|extra||ayrıca; özel olarak|extra; specially
 B1|die|Fachleute|Pl|uzmanlar|experts
 B1|der|Faktor|Faktoren|faktör|factor
 B1|der|Fall|Fälle|durum; dava|case
-A2|-|falls||eğer, -dığı takdirde|in case, if
-A2|-|fast||neredeyse|almost
 A2|der|Fehler|Fehler|hata|mistake
 A2|das|Feuer|Feuer|ateş, yangın|fire
 A2|das|Feuerzeug|Feuerzeuge|çakmak|lighter
@@ -2752,97 +2742,56 @@ B1|die|Forderung|Forderungen|talep|demand
 B1|die|Förderung|Förderungen|destek, teşvik|support, funding
 B1|die|Form|Formen|biçim, şekil|form, shape
 B1|die|Fortsetzung|Fortsetzungen|devam|continuation
-A2|-|im Freien||açık havada|outdoors
 B1|die|Führung|Führungen|rehberli tur; yönetim|guided tour; leadership
-A1|-|für||için|for
 B1|der|Gang|Gänge|koridor; vites|corridor; gear
-A1|-|ganz||bütün; tamamen|whole; quite
 B1|das|Gas|Gase|gaz|gas
 A1|der|Gast|Gäste|misafir|guest
 B1|das|Gebiet|Gebiete|bölge, alan|area, region
 B1|die|Gebrauchsanweisung|Gebrauchsanweisungen|kullanma talimatı|instructions for use
 A2|die|Gefahr|Gefahren|tehlike|danger
-A2|-|gegen||-e karşı|against
 B1|der|Gegner|Gegner|rakip|opponent
 B1|der|Gegensatz|Gegensätze|zıtlık|contrast, opposite
 B1|der|Gegenstand|Gegenstände|nesne, eşya|object
 B1|das|Gegenteil|Gegenteile|zıt, karşıt|opposite
-A2|-|gegenüber||karşısında|opposite
 B1|das|Geheimnis|Geheimnisse|sır|secret
-A2|-|genauso||aynen öyle|just as
-A2|-|genug||yeterli|enough
-A2|-|gerade||şu anda; düz|just now; straight
-A2|-|geradeaus||dümdüz|straight ahead
 A2|die|Geschichte|Geschichten|tarih; hikâye|history; story
 B1|das|Geschlecht|Geschlechter|cinsiyet|sex, gender
 A2|der|Geschmack|Geschmäcker|tat; zevk|taste
 A2|das|Gespräch|Gespräche|konuşma, görüşme|conversation
-A1|-|gestern||dün|yesterday
 A2|das|Gewicht|Gewichte|ağırlık, kilo|weight
 B1|der|Gewinn|Gewinne|kâr; ikramiye|profit; prize
 B1|das|Gewissen|–|vicdan|conscience
 B1|die|Gewohnheit|Gewohnheiten|alışkanlık|habit
 B1|das|Gift|Gifte|zehir|poison
-A1|-|gleich||hemen; aynı|right away; same
-A2|-|gleichfalls||size de|likewise, same to you
-A2|-|gleichzeitig||aynı anda|at the same time
 A2|der|Glückwunsch|Glückwünsche|tebrik|congratulations
 B1|der|Gott|Götter|tanrı|god
 B1|die|Grafik|Grafiken|grafik|graphic, chart
 B1|die|Gratulation|Gratulationen|tebrik|congratulation
-A2|-|gratis||bedava|free of charge
 A1|die|Gruppe|Gruppen|grup|group
 A1|der|Gruß|Grüße|selam|greeting
-A1|-|halb||yarım|half
-A2|-|halbtags||yarım gün|part-time
 A2|die|Hälfte|Hälften|yarı|half
-A1|-|hallo||merhaba|hello
-A2|-|halt||işte (dolgu)|just, simply
 B1|der|Halt|Halte|durak; destek|stop; hold
 B1|der|Handel|–|ticaret|trade
-A2|-|häufig||sık sık|frequent(ly)
-A2|-|heim||eve|home(wards)
 B1|das|Heim|Heime|yurt; yuva|home, hostel
 B1|der|Held|Helden|kahraman|hero
 A1|die|Hilfe|Hilfen|yardım|help
-B1|-|hierher||buraya|(to) here
-A2|-|hinten||arkada|at the back
-B1|-|hinterher||sonradan; arkasından|afterwards; behind
 B1|die|Höhe|Höhen|yükseklik|height
-B1|-|höchstens||en fazla|at most
-A2|-|hoffentlich||umarım|hopefully
 B1|der|Hörer|Hörer|dinleyici; ahize|listener; receiver
 A2|die|Hütte|Hütten|kulübe|hut
-A1|-|immer||her zaman|always
 B1|der|Import|Importe|ithalat|import
-B1|-|indem||-erek|by (doing)
 B1|die|Industrie|Industrien|sanayi|industry
 A1|die|Information|Informationen|bilgi|information
 B1|der|Inhalt|Inhalte|içerik|content
-B1|-|inklusive||dahil|including
-A2|-|innen||içeride|inside
-B1|-|innerhalb||içinde|within
 B1|das|Inserat|Inserate|ilan|advertisement
-B1|-|insgesamt||toplam|in total
 B1|das|Institut|Institute|enstitü|institute
 B1|die|Intelligenz|–|zekâ|intelligence
 A2|das|Interesse|Interessen|ilgi|interest
-B1|-|inzwischen||bu arada|meanwhile
-A2|-|irgendwann||bir ara|sometime
-A2|-|jederzeit||her zaman|at any time
-A2|-|jedes Mal||her seferinde|every time
-B1|-|jedoch||ancak|however
-A2|-|jemals||hiç, bir zaman|ever
-A2|-|jemand||birisi|somebody
-A1|-|jetzt||şimdi|now
-B1|-|jeweils||her biri, her defasında|each, each time
 B1|die|Kabine|Kabinen|kabin|cabin, booth
 B1|der|Kampf|Kämpfe|mücadele|fight
 A1|die|Karte|Karten|kart; harita; bilet|card; map; ticket
 B1|die|Chipkarte|Chipkarten|çipli kart|chip card
 B1|die|Kassette|Kassetten|kaset|cassette
 B1|die|Katastrophe|Katastrophen|felaket|disaster
-A2|-|kaum||neredeyse hiç|hardly
 B1|die|Kommunikation|–|iletişim|communication
 B1|der|Konflikt|Konflikte|çatışma|conflict
 B1|der|König|Könige|kral|king
@@ -2858,14 +2807,11 @@ A2|das|Kreuz|Kreuze|haç; çarpı|cross
 B1|die|Krise|Krisen|kriz|crisis
 B1|die|Kritik|Kritiken|eleştiri|criticism
 B1|der|Kunststoff|Kunststoffe|plastik|plastic
-B1|-|kürzlich||geçenlerde|recently
 B1|die|Lage|Lagen|konum; durum|location; situation
 A2|das|Lager|Lager|depo; kamp|warehouse; camp
 B1|die|Länge|Längen|uzunluk|length
-B1|-|längst||çoktan|long ago
 A2|der|Lärm|–|gürültü|noise
 A1|das|Leben|Leben|hayat|life
-A2|-|leider||maalesef|unfortunately
 B1|die|Leistung|Leistungen|performans, başarı|performance, achievement
 A2|der|Leiter|Leiter|yönetici, müdür|manager, head
 B1|die|Leitung|Leitungen|yönetim; hat, boru|management; line, pipe
@@ -2873,74 +2819,33 @@ A2|die|Leiter|Leitern|merdiven (seyyar)|ladder
 B1|der|Leser|Leser|okuyucu|reader
 A1|das|Licht|Lichter|ışık|light
 B1|die|Linie|Linien|çizgi; hat|line; route
-A1|-|links||solda|on the left
 A2|die|Liste|Listen|liste|list
 B1|die|Literatur|–|edebiyat|literature
 A2|das|Loch|Löcher|delik|hole
 B1|die|Lüge|Lügen|yalan|lie
-A1|-|mal||-ce bir (rica); kere|just; times
 A2|das|Mal|Male|kez|time (occasion)
-A1|-|man||insan (genel özne)|one, you (impersonal)
-A1|-|manchmal||bazen|sometimes
 B1|der|Mangel|Mängel|eksiklik; kusur|lack; defect
 A2|die|Mappe|Mappen|dosya, klasör|folder
 B1|das|Material|Materialien|malzeme|material
-A1|-|mehr||daha fazla|more
-B1|-|mehrere||birkaç|several
-B1|-|meinetwegen||bana göre olur|as far as I'm concerned
-A2|-|meist||çoğunlukla|mostly
 B1|die|Meldung|Meldungen|bildiri, haber|report, notification
 A2|die|Menge|Mengen|miktar; kalabalık|amount; crowd
 B1|die|Messe|Messen|fuar; ayin|trade fair; mass
 B1|die|Methode|Methoden|yöntem|method
-A2|-|mindestens||en az|at least
-A1|-|mit||ile|with
-B1|-|miteinander||birbiriyle|with each other
 A2|das|Mitglied|Mitglieder|üye|member
 A1|die|Mitte|Mitten|orta|middle
 B1|das|Mittel|Mittel|araç; ilaç|means; remedy
-A2|-|mitten||ortasında|in the middle
-B1|-|mittlerweile||bu arada, artık|meanwhile, by now
 B1|die|Mobilität|–|hareketlilik|mobility
 B1|das|Modell|Modelle|model|model
-B1|-|möglichst||mümkün olduğunca|as ... as possible
 B1|die|Mühe|Mühen|zahmet|effort, trouble
 B1|die|Müllabfuhr|–|çöp toplama|refuse collection
-A1|-|nach||-e doğru; -den sonra|to; after
 A2|der|Nachbar|Nachbarn|komşu|neighbour
-B1|-|nachdem||-dikten sonra|after
 B1|die|Nachfrage|Nachfragen|talep|demand
-A2|-|nachher||sonra|afterwards
 A2|die|Nadel|Nadeln|iğne|needle
 B1|die|Nähe|–|yakınlık|vicinity
-B1|-|nämlich||yani, çünkü|namely, because
-A2|-|natürlich||tabii ki; doğal|of course; natural
-A1|-|neben||yanında|next to
-A2|-|nebenan||yan tarafta|next door
-B1|-|nebenbei||yan iş olarak; bu arada|on the side; by the way
-A1|-|nein||hayır|no
 A2|die|Neuigkeit|Neuigkeiten|yenilik, haber|news
-B1|-|neulich||geçenlerde|recently
-A1|-|nicht||değil|not
 A2|der|Nichtraucher|Nichtraucher|sigara içmeyen|non-smoker
-A1|-|nichts||hiçbir şey|nothing
-A1|-|nie||asla|never
-A2|-|niemand||hiç kimse|nobody
-B1|-|nirgends||hiçbir yerde|nowhere
-B1|-|nirgendwo||hiçbir yerde|nowhere
-A1|-|noch||hâlâ; daha|still; yet
-A2|-|noch mal||bir daha|once more
-B1|-|nochmals||tekrar|again
-A2|-|normalerweise||normalde|normally
 A2|die|Notiz|Notizen|not|note
 A1|die|Nummer|Nummern|numara|number
-A2|-|nun||şimdi|now
-A1|-|nur||sadece|only
-A2|-|oben||yukarıda|above, upstairs
-A2|-|obwohl||-e rağmen|although
-A1|-|oder||veya|or
-B1|-|offenbar||görünüşe göre|apparently
-A1|-|ohne||-sız|without
 A2|der|Ordner|Ordner|klasör|folder
 A2|die|Ordnung|–|düzen|order
 B1|die|Organisation|Organisationen|organizasyon|organisation
@@ -2949,26 +2854,20 @@ A1|das|Paar|Paare|çift|pair, couple
 A1|das|Papier|Papiere|kâğıt|paper
 A2|das|Parfüm|Parfüms|parfüm|perfume
 A2|der|Partner|Partner|ortak, partner|partner
-B1|-|pauschal||götürü|all-inclusive, flat-rate
 A1|die|Pause|Pausen|mola|break
 A2|das|Pech|–|şanssızlık|bad luck
-B1|-|per||ile, yoluyla|by, via
 A1|die|Person|Personen|kişi|person
 B1|die|Pflicht|Pflichten|görev, yükümlülük|duty
 A2|der|Plan|Pläne|plan|plan
 B1|die|Planung|Planungen|planlama|planning
 A2|das|Plastik|–|plastik|plastic
-A2|-|plötzlich||aniden|suddenly
 B1|die|Präsentation|Präsentationen|sunum|presentation
-A1|-|prima||harika|great
-A2|-|pro||başına|per
 B1|die|Produktion|Produktionen|üretim|production
 A2|das|Projekt|Projekte|proje|project
 B1|der|Prozess|Prozesse|süreç; dava|process; trial
 B1|das|Publikum|–|seyirci|audience
 A2|der|Punkt|Punkte|nokta; puan|point; full stop
 A2|die|Qualität|Qualitäten|kalite|quality
-B1|-|quer||çapraz|across
 B1|der|Rand|Ränder|kenar|edge
 A2|der|Rat|–|tavsiye|advice
 A2|der|Raucher|Raucher|sigara içen|smoker
@@ -2976,22 +2875,17 @@ A2|der|Raum|Räume|oda; alan|room; space
 B1|die|Reaktion|Reaktionen|tepki|reaction
 B1|die|Realität|Realitäten|gerçeklik|reality
 B1|die|Recherche|Recherchen|araştırma|research
-B1|-|recht||oldukça|quite
-A1|-|rechts||sağda|on the right
-B1|-|rechtzeitig||zamanında|in time
 B1|die|Rede|Reden|konuşma, nutuk|speech
 A2|die|Regel|Regeln|kural|rule
 A2|die|Reihe|Reihen|sıra|row
 B1|die|Reihenfolge|Reihenfolgen|sıralama|order, sequence
 B1|der|Rekord|Rekorde|rekor|record
-B1|-|relativ||nispeten|relatively
 A2|die|Reparatur|Reparaturen|tamir|repair
 A2|der|Rest|Reste|kalan, artık|rest, remainder
 A2|die|Richtung|Richtungen|yön|direction
 B1|das|Risiko|Risiken|risk|risk
 A2|die|Rolle|Rollen|rol; rulo|role; roll
 B1|die|Rückkehr|–|dönüş|return
-A2|-|rückwärts||geriye doğru|backwards
 A2|die|Ruhe|–|sessizlik, huzur|quiet, peace
 B1|die|Runde|Runden|tur|round, lap
 B1|der|Saal|Säle|salon|hall
@@ -2999,9 +2893,7 @@ A1|die|Sache|Sachen|şey, eşya|thing
 B1|der|Sack|Säcke|çuval|sack
 A2|die|Saison|Saisons|sezon|season
 B1|der|Salon|Salons|salon|salon
-B1|-|sämtliche||bütün|all
 A2|die|Schachtel|Schachteln|kutu|box
-A2|-|schade||yazık|a pity
 B1|der|Schaden|Schäden|zarar, hasar|damage
 A2|der|Schalter|Schalter|şalter; gişe|switch; counter
 A2|der|Schatten|Schatten|gölge|shadow, shade
@@ -3009,47 +2901,26 @@ B1|die|Scheibe|Scheiben|dilim; cam|slice; pane
 B1|der|Schein|Scheine|banknot; belge|banknote; certificate
 A2|das|Schild|Schilder|levha, tabela|sign
 A2|der|Schlaf|–|uyku|sleep
-B1|-|schließlich||sonunda|finally
 A2|der|Schluss|Schlüsse|son|end
 A2|der|Schmutz|–|kir|dirt
-A1|-|schon||zaten, artık|already
 A2|das|Schreiben|Schreiben|yazı, mektup|letter (official)
 B1|die|Schrift|Schriften|yazı|writing, script
 A2|der|Schritt|Schritte|adım|step
 B1|die|Schuld|–|suç, kabahat|guilt, fault
-B1|-|schuld||suçlu (olmak)|to blame
 B1|der|Schutz|–|koruma|protection
 B1|die|Schwierigkeit|Schwierigkeiten|zorluk|difficulty
-A1|-|sehr||çok|very
-A2|-|seit||-den beri|since, for
-A2|-|seitdem||o zamandan beri|since then
 A1|die|Seite|Seiten|sayfa; taraf|page; side
-A2|-|selbst||kendisi; bile|oneself; even
-B1|-|selber||kendisi|oneself
-B1|-|selbstverständlich||elbette|of course
-A2|-|selten||nadiren|rarely
 A2|die|Serie|Serien|dizi|series
 B1|der|Service|–|hizmet, servis|service
 A2|die|Sicherheit|Sicherheiten|güvenlik|security, safety
 B1|der|Sinn|Sinne|anlam; duyu|meaning; sense
 A2|die|Situation|Situationen|durum|situation
 A2|der|Sitz|Sitze|koltuk; merkez|seat; headquarters
-B1|-|sobald||-ır -maz|as soon as
-B1|-|sodass||böylece|so that
-A1|-|sofort||hemen|immediately
-A2|-|sogar||hatta|even
-B1|-|solange||-dığı sürece|as long as
-A2|-|sondern||aksine, bilakis|but (rather)
-A2|-|sonst||yoksa; başka|otherwise; else
-A2|-|sowieso||zaten|anyway
-A2|-|spätestens||en geç|at the latest
 B1|die|Spur|Spuren|iz; şerit|trace; lane
-B1|-|ständig||sürekli|constantly
 A2|der|Star|Stars|yıldız (ünlü)|star (celebrity)
 A2|der|Start|Starts|başlangıç; kalkış|start; take-off
 A2|die|Station|Stationen|istasyon; servis (hastane)|station; ward
 B1|die|Statistik|Statistiken|istatistik|statistics
-A2|-|statt||yerine|instead of
 B1|der|Staub|–|toz|dust
 A2|der|Stempel|Stempel|mühür, damga|stamp
 B1|der|Stil|Stile|üslup, stil|style
@@ -3060,7 +2931,6 @@ B1|das|Studio|Studios|stüdyo|studio
 B1|die|Stufe|Stufen|basamak; seviye|step; level
 B1|die|Sucht|Süchte|bağımlılık|addiction
 B1|das|Suchtmittel|Suchtmittel|bağımlılık yapıcı madde|addictive substance
-A1|-|super||süper|great
 B1|das|Symbol|Symbole|sembol|symbol
 B1|das|System|Systeme|sistem|system
 B1|die|Szene|Szenen|sahne|scene
@@ -3068,7 +2938,6 @@ B1|die|Tabelle|Tabellen|tablo|table, chart
 A2|das|Talent|Talente|yetenek|talent
 B1|die|Tat|Taten|eylem; suç|deed; crime
 B1|die|Tatsache|Tatsachen|gerçek, olgu|fact
-B1|-|tatsächlich||gerçekten|actually, really
 A2|das|Teil|Teile|parça|part (piece)
 A2|der|Teil|Teile|kısım|part (portion)
 A2|die|Teilnahme|Teilnahmen|katılım|participation
@@ -3082,33 +2951,15 @@ A2|der|Tod|Tode|ölüm|death
 A1|die|Toilette|Toiletten|tuvalet|toilet
 A2|das|Tor|Tore|kapı (büyük); gol|gate; goal
 B1|der|Tote|Toten|ölü|dead person
-B1|-|total||tamamen|totally
 B1|der|Transport|Transporte|taşıma|transport
 A2|der|Treffpunkt|Treffpunkte|buluşma yeri|meeting point
-B1|-|getrennt leben||ayrı yaşamak|to live apart
-A2|-|trotz||-e rağmen|despite
-A2|-|trotzdem||yine de|nevertheless
 A2|das|Tuch|Tücher|bez, örtü|cloth
 A2|der|Typ|Typen|tip; adam|type; guy
-A1|-|über||üzerinde; hakkında|over, above; about
-A2|-|überall||her yerde|everywhere
-B1|-|überhaupt||hiç; zaten|at all; anyway
-A2|-|übermorgen||öbür gün|the day after tomorrow
 B1|die|Überschrift|Überschriften|başlık|heading
 B1|der|Übersetzer|Übersetzer|çevirmen|translator
 A2|die|Übersetzung|Übersetzungen|çeviri|translation
-A2|-|übrigens||bu arada|by the way
-B1|-|umgekehrt||tersine|the other way round
-B1|-|umso||o kadar|all the more
-A2|-|umsonst||bedava; boşuna|for free; in vain
-B1|-|unbedingt||mutlaka|absolutely
-A1|-|und||ve|and
-A2|-|ungefähr||yaklaşık|approximately
 B1|das|Unglück|Unglücke|kaza; talihsizlik|accident; misfortune
-A1|-|unter||altında|under
 B1|die|Unterstützung|Unterstützungen|destek|support
-A2|-|unterwegs||yolda|on the way
-B1|-|ursprünglich||aslen, başlangıçta|originally
 A2|die|Verabredung|Verabredungen|randevu, buluşma|appointment, date
 B1|der|Abschied|Abschiede|veda|farewell
 B1|die|Verantwortung|Verantwortungen|sorumluluk|responsibility
@@ -3121,125 +2972,58 @@ B1|der|Verlag|Verlage|yayınevi|publisher
 A2|der|Verlierer|Verlierer|kaybeden|loser
 B1|der|Verlust|Verluste|kayıp|loss
 B1|die|Vermittlung|Vermittlungen|aracılık|mediation, agency
-B1|-|vermutlich||muhtemelen|presumably
 B1|die|Versammlung|Versammlungen|toplantı, meclis|meeting, assembly
 B1|der|Versuch|Versuche|deneme|attempt
 B1|der|Vertreter|Vertreter|temsilci|representative
 B1|die|Vertretung|Vertretungen|vekâlet; temsilcilik|substitute; representation
-A2|-|vielleicht||belki|perhaps
 A2|die|Visitenkarte|Visitenkarten|kartvizit|business card
-B1|-|völlig||tamamen|completely
-A1|-|von||-den; -in|from; of
-B1|-|voneinander||birbirinden|from each other
-A1|-|vor||önünde; önce|in front of; before, ago
-B1|-|vor allem||özellikle|above all
-B1|-|voraus||önde, ileride|ahead
-B1|-|voraussichtlich||muhtemelen|probably, expected
 B1|die|Vorbereitung|Vorbereitungen|hazırlık|preparation
-A2|-|vorgestern||evvelsi gün|the day before yesterday
-A2|-|vorher||önceden|before(hand)
-A2|-|vorhin||az önce|a moment ago
 A2|der|Vorschlag|Vorschläge|öneri|suggestion
 B1|die|Vorschrift|Vorschriften|kural, yönetmelik|regulation
 A2|die|Vorsicht|–|dikkat|caution
 B1|die|Vorstellung|Vorstellungen|gösteri; hayal; tanıtım|performance; idea; introduction
 B1|der|Vortrag|Vorträge|konferans, sunum|talk, lecture
-A2|-|vorwärts||ileri|forwards
 B1|der|Vorwurf|Vorwürfe|suçlama, sitem|reproach
 B1|die|Wahrheit|Wahrheiten|gerçek|truth
-A2|-|während||sırasında; -ken|during; while
-A2|-|wahrscheinlich||muhtemelen|probably
-A1|-|wann||ne zaman|when
-A1|-|warum||neden|why
-A1|-|was||ne|what
 A1|der|Weg|Wege|yol|way, path
-A2|-|wegen||yüzünden|because of
-A2|-|weil||çünkü|because
 A1|die|Welt|Welten|dünya|world
-B1|-|wenigstens||en azından|at least
-A2|-|wenn||eğer; -dığında|if; when
-A1|-|wer||kim|who
 B1|das|Werk|Werke|eser; fabrika|work; factory
 B1|der|Wert|Werte|değer|value
-B1|-|weshalb||neden|why
 B1|der|Wettbewerb|Wettbewerbe|yarışma; rekabet|competition
-A1|-|wie||nasıl; gibi|how; like
 B1|die|Wiederholung|Wiederholungen|tekrar|repetition
-A2|-|wieso||neden|why
-A1|-|wie viel||ne kadar|how much
-A2|-|willkommen||hoş geldiniz|welcome
 B1|die|Wirkung|Wirkungen|etki|effect
-A2|-|wirklich||gerçekten|really
 B1|die|Wirklichkeit|–|gerçeklik|reality
 B1|der|Wirt|Wirte|meyhaneci, işletmeci|landlord (pub)
 B1|das|Wissen|–|bilgi|knowledge
 B1|die|Wissenschaft|Wissenschaften|bilim|science
 A2|der|Witz|Witze|fıkra, şaka|joke
-A1|-|woher||nereden|where from
-A1|-|wohin||nereye|where to
-B1|-|wohl||muhtemelen; iyi|probably; well
 B1|der|Wohnsitz|Wohnsitze|ikametgâh|place of residence
-B1|-|worüber||ne hakkında|about what
-B1|-|worum||ne hakkında|what ... about
 B1|das|Wunder|Wunder|mucize|miracle
 A1|die|Zahl|Zahlen|sayı|number
 B1|die|Anzahl|–|sayı, miktar|number, quantity
 B1|das|Zeichen|Zeichen|işaret|sign
 A2|die|Zeichnung|Zeichnungen|çizim|drawing
 A2|die|Zeile|Zeilen|satır|line
-A2|-|zurzeit||şu sıralar|at the moment
 A1|der|Zettel|Zettel|kâğıt parçası, not|note, slip of paper
-A2|-|ziemlich||oldukça|quite, rather
 A2|die|Zigarette|Zigaretten|sigara|cigarette
 B1|die|Zone|Zonen|bölge|zone
-A2|-|zuerst||önce|first
 B1|der|Zufall|Zufälle|tesadüf|coincidence
-B1|-|zufällig||tesadüfen|by chance
 B1|der|Zugang|Zugänge|erişim; giriş|access
 A2|der|Zuhörer|Zuhörer|dinleyici|listener
-A2|-|zuletzt||en son|last, finally
-B1|-|zumindest||en azından|at least
-B1|-|zunächst||ilk önce|first of all
 B1|die|Zusammenarbeit|–|iş birliği|cooperation
 A2|der|Zuschauer|Zuschauer|seyirci|spectator
 B1|der|Zuschlag|Zuschläge|ek ücret|surcharge
 B1|der|Zustand|Zustände|durum|condition, state
 B1|die|Zustimmung|Zustimmungen|onay|approval
-A1|-|zwischen||arasında|between
-A2|-|derselbe||aynı|the same
-A2|-|drinnen||içeride|inside
 B1|die|Fantasie|Fantasien|hayal gücü|imagination
-A2|-|gar nicht||hiç|not at all
-A1|-|gern||seve seve|gladly
-A1|-|heute||bugün|today
-A2|-|irgendein||herhangi bir|some, any
-A1|-|jeder||her|every, each
-A2|-|lange||uzun süre|for a long time
-A2|-|die meisten||çoğu|most
-A1|-|oft||sık sık|often
-A2|-|ein paar||birkaç|a few
-A2|-|Prost!||Şerefe!|Cheers!
 B1|der|Ratschlag|Ratschläge|öğüt|piece of advice
-A2|-|so viel wie||kadar çok|as much as
 A2|das|Stück|Stücke|parça; oyun|piece; play
 B1|die|Träne|Tränen|gözyaşı|tear
 B1|der|Tropfen|Tropfen|damla|drop
 B1|die|Überzeugung|Überzeugungen|kanaat, inanç|conviction
-A2|-|Verzeihung!||Affedersiniz!|Excuse me! Sorry!
-A1|-|viel||çok|much, a lot
 B1|das|Virus|Viren|virüs|virus
-B1|-|im Voraus||önceden|in advance
-A2|-|vorne||önde|at the front
-A2|-|welcher||hangi|which
-A1|-|wenig||az|little, few
 B1|das|Zeug|–|şey, eşya|stuff
-B1|-|zwar ... aber||gerçi ... ama|admittedly ... but
 B1|der|Hinweis|Hinweise|ipucu, uyarı|hint, note
-A2|-|werktags||iş günlerinde|on weekdays
-A1|-|morgens||sabahları|in the morning
-A1|-|mittags||öğlen|at midday
-A1|-|abends||akşamları|in the evening
-A1|-|nachts||geceleri|at night
 A1|der|Meter|Meter|metre|metre
 A1|der|Kilometer|Kilometer|kilometre|kilometre
 A1|das|Kilo|Kilos|kilo|kilo
@@ -3258,77 +3042,7 @@ A2|der|Stadtrand|Stadtränder|şehrin kenarı|outskirts
 A2|der|Rückweg|Rückwege|dönüş yolu|way back
 A2|der|Kinderspielplatz|Kinderspielplätze|çocuk oyun parkı|playground
 A2|die|Altersangabe|Altersangaben|yaş bilgisi|age (stated)
-A2|der|Steckbrief|Steckbriefe|kişisel profil|profile
-A2|-|rauf||yukarı|up
-A1|-|schon mal||önceden, daha önce|before, ever
-A2|-|je||her biri, başına|each, per
-A2|-|nix||hiçbir şey (günlük)|nothing (coll.)
-A2|-|nur noch||sadece, artık yalnızca|only (now)
-A2|-|worüber?||ne hakkında?|about what?
-A2|-|schon lange||uzun zamandır|for a long time
-A2|-|irgendwas||bir şey|something
-A1|-|Servus!||Merhaba!/Hoşça kal! (Güney Almanya)|Hi!/Bye! (southern German)
-A2|-|zu Besuch||ziyarette|visiting
-A2|-|usw.||vb.|etc.
-A2|-|beide||her ikisi|both
-A2|-|manche||bazı|some
-A2|-|nicht nur … sondern auch||sadece … değil … de|not only … but also
-A2|-|unten||aşağıda|below
-A2|-|wovon?||neden, ne hakkında?|about what?
-A2|-|daran||onu, ona (dair)|about it, of it
-A2|-|irgendwie||bir şekilde|somehow
-A2|-|früher||eskiden|in the past
-A2|-|live||canlı|live
-A2|-|hintereinander||art arda|one after another
-A2|-|vorn||önde|at the front
-A2|-|dadurch||bu sayede|because of that
-A1|-|Bis dann!||Görüşürüz!|See you then!
-A1|-|Hi!||Selam!|Hi!
-A2|-|ob||-ip -ipmediği|whether, if
-A2|-|an … vorbei||… yanından|past …
-A2|-|um … herum||… etrafında|around …
-A2|-|ansonsten||onun dışında|otherwise
-A2|-|entweder … oder||ya … ya da|either … or
-B1|-|und so weiter||ve saire|and so on
-A2|-|erstens||birincisi|firstly
-A2|-|da||burada; o zaman|there; then
-A2|-|hier und da||orada burada|here and there
-A2|-|was für ein||ne tür bir|what kind of
-A2|-|plus||artı|plus
-A2|-|selbe||aynı|same
-A2|-|dahinter||arkasında|behind it
-A2|-|womit?||ne ile?|with what?
-A2|-|bestens||çok iyi|excellent(ly)
-A2|-|worauf?||neye?|on what? for what?
-A2|-|auch wenn||-se bile|even if
-A2|-|auf keinen Fall||asla, kesinlikle hayır|under no circumstances
-A2|-|um … zu||… için, -mek için|in order to
-A2|-|wozu?||ne için?|what for?
-A2|-|näher||daha yakın|closer
-A2|-|abschließend||son olarak|in conclusion
-A2|-|na gut||peki, tamam|all right then
-A2|-|na ja||eh, neyse|oh well
-A2|-|immer wenn||her ne zaman|whenever
-A2|-|einzig||tek|only, sole
-A2|-|Acht geben||dikkat etmek|to pay attention
-A2|-|ab und zu||ara sıra|now and again
-A2|-|noch nicht||henüz değil|not yet
-A2|-|nicht mehr||artık değil|no longer
-A2|-|anderthalb||bir buçuk|one and a half
-A2|-|einige||birkaç|some, a few
-A2|-|einander||birbirini|each other
-A2|-|irgendwo||bir yerde|somewhere
-B1|-|heutzutage||günümüzde|nowadays
-B1|-|vor Kurzem||kısa süre önce|recently
-B1|-|weder … noch||ne … ne de|neither … nor
-B1|-|sowohl … als auch||hem … hem de|both … and
-B1|-|äußerst||son derece|extremely
-B1|-|zwar||gerçi|indeed, admittedly
-A2|-|d. h.||yani|i.e.
-A2|-|das Dutzend||düzine|dozen
-A2|-|dort drüben||şurada, karşıda|over there
-A2|-|hin und zurück||gidiş dönüş|there and back, return
-A2|-|außer Betrieb||arızalı, çalışmıyor|out of order`},
+A2|der|Steckbrief|Steckbriefe|kişisel profil|profile`},
 {id:'natur',de:'Natur & Wetter',tr:'Doğa ve hava',en:'Nature & weather',d:`A1|das|Wetter|–|hava (durumu)|weather
 A1|die|Sonne|Sonnen|güneş|sun
 A1|der|Regen|–|yağmur|rain
@@ -3525,7 +3239,45 @@ A2|die|Uhrzeit|Uhrzeiten|saat (zaman)|time (of day)
 A2|die|Viertelstunde|Viertelstunden|çeyrek saat|quarter of an hour
 A2|die|halbe Stunde|halben Stunden|yarım saat|half an hour
 B1|die|Dämmerung|Dämmerungen|alacakaranlık|dusk, dawn
-B1|der|Zeiger|Zeiger|ibre (saat)|hand (of a clock)`},
+B1|der|Zeiger|Zeiger|ibre (saat)|hand (of a clock)
+A1|-|ab 21:30||21:30'dan itibaren|from 9:30 pm (onwards)
+A1|-|bis 21:30||21:30'a kadar|until 9:30 pm
+A1|-|um 21:30||saat 21:30'da|at 9:30 pm
+A1|-|von 9 bis 17 Uhr||9'dan 17'ye kadar|from 9 am to 5 pm
+A2|-|zwischen 8 und 10 Uhr||8 ile 10 arasında|between 8 and 10
+A2|-|gegen 21:30||21:30 civarında|around 9:30 pm
+A2|-|kurz vor 21:30||21:30'dan az önce|shortly before 9:30 pm
+A2|-|kurz nach 21:30||21:30'u biraz geçe|shortly after 9:30 pm
+A2|-|vor 21:30||21:30'dan önce|before 9:30 pm
+A2|-|nach 21:30||21:30'dan sonra|after 9:30 pm
+A2|-|spätestens um 21:30||en geç 21:30'da|at 9:30 pm at the latest
+A2|-|frühestens um 21:30||en erken 21:30'da|at 9:30 pm at the earliest
+A2|-|bis spätestens Freitag||en geç cumaya kadar|by Friday at the latest
+A2|-|ab Montag||pazartesiden itibaren|from Monday (on)
+A2|-|bis Montag||pazartesiye kadar|until Monday
+A2|-|seit Montag||pazartesiden beri|since Monday
+A2|-|ab morgen||yarından itibaren|from tomorrow
+A2|-|ab sofort||hemen şimdiden itibaren|with immediate effect
+A2|-|ab jetzt||şu andan itibaren|from now on
+A2|-|bis jetzt||şimdiye kadar|until now, so far
+A2|-|bis auf Weiteres||ikinci bir duyuruya kadar|until further notice
+A2|-|seit drei Jahren||üç yıldır|for three years (and still)
+A2|-|vor drei Jahren||üç yıl önce|three years ago
+A2|-|in drei Tagen||üç gün sonra|in three days
+A2|-|nach drei Tagen||üç gün sonra (geçmişte)|after three days
+A2|-|für drei Tage||üç günlüğüne|for three days
+A2|-|innerhalb von drei Tagen||üç gün içinde|within three days
+A2|-|am Montag||pazartesi günü|on Monday
+A2|-|im Mai||mayısta|in May
+A2|-|im Sommer||yazın|in summer
+A2|-|am Wochenende||hafta sonunda|at the weekend
+A2|-|in der Nacht||gece|at night
+A2|-|über Nacht||gece boyunca|overnight
+A2|-|rund um die Uhr||24 saat, gece gündüz|around the clock
+B1|-|von Montag bis Freitag||pazartesiden cumaya kadar|Monday to Friday
+B1|-|vom 1. bis zum 5. Mai||1-5 Mayıs arası|from 1 to 5 May
+B1|-|bis zum 5. Mai||5 Mayıs'a kadar|until 5 May
+B1|-|ab dem 1. Mai||1 Mayıs'tan itibaren|from 1 May`},
 {id:'reisen',de:'Reisen & Urlaub',tr:'Seyahat ve tatil',en:'Travel & holidays',d:`A2|die|Ferienwohnung|Ferienwohnungen|tatil evi|holiday flat|zuhause:Ferienwohnung
 A2|das|Hotel|Hotels|otel|hotel|stadt:Hotel
 B1|die|Unterkunft|Unterkünfte|konaklama yeri|accommodation|stadt:Unterkunft
@@ -4032,6 +3784,63 @@ A2|der|Deutsche|Deutschen|Alman (erkek)|German (m)
 A2|adj|türkisch||Türk, Türkçe|Turkish
 A2|adj|deutsch||Alman, Almanca|German
 A2|adj|europäisch||Avrupalı|European`},
+{id:'wissen',de:'Allgemeinwissen',tr:'Genel kültür',en:'General knowledge',d:`A2|-|Friedrich Merz||Almanya Başbakanı (Bundeskanzler, CDU, 2025'ten beri)|German Chancellor (CDU, since 2025)
+A2|-|Frank-Walter Steinmeier||Almanya Cumhurbaşkanı (Mart 2027'ye kadar)|German Federal President (until March 2027)
+B1|-|Lars Klingbeil||Başbakan yardımcısı ve Maliye Bakanı (SPD)|Vice Chancellor & Finance Minister (SPD)
+B1|-|Julia Klöckner||Federal Meclis Başkanı (CDU)|President of the Bundestag (CDU)
+B1|-|Markus Söder||Bavyera Eyalet Başbakanı (CSU)|Minister-President of Bavaria (CSU)
+B1|-|Cem Özdemir||Baden-Württemberg Eyalet Başbakanı (Yeşiller), Türk kökenli ilk eyalet başbakanı|Minister-President of Baden-Württemberg (Greens), first of Turkish origin
+A2|-|Ursula von der Leyen||AB Komisyonu Başkanı (Alman)|President of the European Commission (German)
+A2|-|Angela Merkel||eski Başbakan (2005–2021), ilk kadın şansölye|former Chancellor (2005–2021), first female chancellor
+B1|-|Olaf Scholz||eski Başbakan (2021–2025, SPD)|former Chancellor (2021–2025, SPD)
+B1|-|Helmut Kohl||Almanya'nın birleşmesindeki şansölye (1982–1998)|Chancellor of reunification (1982–1998)
+B1|-|Konrad Adenauer||Federal Almanya'nın ilk şansölyesi (1949–1963)|first Chancellor of West Germany (1949–1963)
+B1|-|Willy Brandt||şansölye, Nobel Barış Ödülü (1971)|Chancellor, Nobel Peace Prize (1971)
+B1|-|Otto von Bismarck||Alman İmparatorluğu'nun kurucusu, ilk şansölye (1871)|founder of the German Empire, first chancellor (1871)
+A2|-|Adolf Hitler||Nazi diktatörü (1933–1945), II. Dünya Savaşı ve Holokost|Nazi dictator (1933–1945), WWII and the Holocaust
+B1|-|Sophie Scholl||Nazilere karşı direnişçi öğrenci (Beyaz Gül)|student resistance fighter against the Nazis (White Rose)
+A2|-|Anne Frank||Nazilerden saklanan Yahudi kız, ünlü günlüğün yazarı|Jewish girl who hid from the Nazis, famous diary
+A2|-|Mustafa Kemal Atatürk||Türkiye Cumhuriyeti'nin kurucusu (1923)|founder of the Republic of Turkey (1923)
+A2|-|Johann Wolfgang von Goethe||en ünlü Alman yazar ve şair (Faust)|most famous German writer and poet (Faust)
+B1|-|Friedrich Schiller||ünlü Alman şair ve oyun yazarı|famous German poet and playwright
+A2|-|Ludwig van Beethoven||ünlü Alman besteci (9. Senfoni)|famous German composer (9th Symphony)
+B1|-|Johann Sebastian Bach||Barok dönem Alman besteci|German Baroque composer
+A2|-|Albert Einstein||fizikçi, görelilik teorisi|physicist, theory of relativity
+B1|-|Karl Marx||filozof ve ekonomist, Komünist Manifesto|philosopher and economist, Communist Manifesto
+B1|-|Martin Luther||Reform hareketini başlatan rahip, İncil'i Almancaya çevirdi|started the Reformation, translated the Bible into German
+B1|-|Johannes Gutenberg||matbaanın mucidi|inventor of the printing press
+B1|-|Carl Benz||otomobilin mucidi (1886)|inventor of the automobile (1886)
+B1|-|Immanuel Kant||Aydınlanma çağının ünlü filozofu|famous Enlightenment philosopher
+A2|-|der Mauerfall||Berlin Duvarı'nın yıkılışı (9 Kasım 1989)|fall of the Berlin Wall (9 Nov 1989)
+A2|-|der Tag der Deutschen Einheit||Alman Birliği Günü (3 Ekim, resmi tatil)|German Unity Day (3 October, public holiday)
+B1|-|die Wiedervereinigung||Doğu ve Batı Almanya'nın birleşmesi (1990)|reunification of East and West Germany (1990)
+B1|-|die DDR||Doğu Almanya (1949–1990)|East Germany (GDR, 1949–1990)
+B1|-|die BRD||Federal Almanya Cumhuriyeti|Federal Republic of Germany
+B1|-|der Zweite Weltkrieg||II. Dünya Savaşı (1939–1945)|Second World War (1939–1945)
+B1|-|der Holocaust||Nazilerin Yahudi soykırımı|the Holocaust
+A2|-|das Brandenburger Tor||Berlin'in simgesi olan tarihi kapı|Brandenburg Gate, symbol of Berlin
+A2|-|der Reichstag||Federal Meclis'in binası (Berlin)|Reichstag building, seat of the Bundestag
+A2|-|Schloss Neuschwanstein||Bavyera'daki ünlü masal şatosu|famous fairy-tale castle in Bavaria
+A2|-|das Oktoberfest||Münih'teki dünyanın en büyük halk festivali|Munich's beer festival, world's largest folk festival
+A2|-|die Tagesschau||en bilinen TV haber programı (ARD, 20:00)|best-known TV news programme (ARD, 8 pm)
+B1|-|der Tatort||pazar akşamları yayınlanan ünlü polisiye dizi|famous Sunday-night crime series
+A2|-|die Bundesliga||Almanya'nın birinci futbol ligi|Germany's top football league
+A2|-|FC Bayern München||Almanya'nın en başarılı futbol kulübü|Germany's most successful football club
+B1|-|Franz Beckenbauer||efsanevi futbolcu ve teknik direktör, "Der Kaiser"|legendary footballer and coach, "Der Kaiser"
+B1|-|Helene Fischer||en ünlü Schlager şarkıcısı|most famous Schlager singer
+B1|-|Herbert Grönemeyer||ünlü Alman rock/pop şarkıcısı|famous German rock/pop singer
+B1|-|Rammstein||dünyaca ünlü Alman rock grubu|world-famous German metal band
+B1|-|Fatih Akin||Türk kökenli Alman film yönetmeni|German film director of Turkish origin
+A2|-|SAP||Avrupa'nın en büyük yazılım şirketi (Walldorf)|Europe's largest software company (Walldorf)
+A2|-|Siemens||teknoloji ve sanayi şirketi (Münih)|technology and industrial company (Munich)
+A2|-|Volkswagen||Avrupa'nın en büyük otomobil üreticisi (Wolfsburg)|Europe's largest carmaker (Wolfsburg)
+A2|-|BMW||otomobil üreticisi (Münih)|carmaker (Munich)
+A2|-|Mercedes-Benz||otomobil üreticisi (Stuttgart)|carmaker (Stuttgart)
+B1|-|Bosch||dünyanın en büyük otomotiv tedarikçisi (Stuttgart)|world's largest automotive supplier (Stuttgart)
+A2|-|Adidas||spor giyim markası (Herzogenaurach)|sportswear brand (Herzogenaurach)
+A2|-|die Deutsche Bahn||Alman demiryolları|German national railway
+A2|-|Lufthansa||Alman havayolu şirketi|German airline
+A2|-|Aldi und Lidl||Alman indirim marketleri|German discount supermarkets`},
 {id:'politik',de:'Bürokratie & Politik',tr:'Bürokrasi ve siyaset',en:'Bureaucracy & politics',d:`B1|die|Behörde|Behörden|resmi daire|public authority|stadt:Behörde
 B1|das|Amt|Ämter|resmi daire, makam|office, authority|stadt:Amt
 B1|die|Botschaft|Botschaften|büyükelçilik; mesaj|embassy; message|stadt:Botschaft
@@ -4152,52 +3961,53 @@ B1|v|sich ummelden|hat umgemeldet|adres değişikliği bildirmek|to register a c
 B2|v|beglaubigen|hat beglaubigt|onaylamak (noter)|to certify
 B2|v|abschieben|hat abgeschoben|sınır dışı etmek|to deport
 B2|v|einbürgern|hat eingebürgert|vatandaşlığa almak|to naturalise
-B1|-|einen Antrag stellen||başvuru yapmak|to submit an application`},
-{id:'gesellschaft',de:'Gesellschaft',tr:'Toplum ve devlet',en:'Society & state',d:`B1|die|Gesellschaft|Gesellschaften|toplum; şirket|society; company
-B1|die|Polizei|–|polis|police
+B1|-|einen Antrag stellen||başvuru yapmak|to submit an application
+B1|die|Polizei|–|polis|police|gesellschaft:Polizei
+B1|die|Freiheit|Freiheiten|özgürlük|freedom|gesellschaft:Freiheit
+B2|die|Wirtschaft|Wirtschaften|ekonomi|economy|gesellschaft:Wirtschaft
+B2|die|Maßnahme|Maßnahmen|önlem|measure|gesellschaft:Maßnahme
+B2|die|Gerechtigkeit|–|adalet|justice|gesellschaft:Gerechtigkeit
+B2|das|Gericht|Gerichte|mahkeme; yemek|court; dish|gesellschaft:Gericht
+B2|das|Verbrechen|Verbrechen|suç|crime|gesellschaft:Verbrechen
+B2|die|Armut|–|yoksulluk|poverty|gesellschaft:Armut
+B2|der|Wohlstand|–|refah|prosperity|gesellschaft:Wohlstand
+B2|die|Umfrage|Umfragen|anket|survey|gesellschaft:Umfrage
+A2|der|Ausländer|Ausländer|yabancı|foreigner|gesellschaft:Ausländer
+B1|die|Bevölkerung|Bevölkerungen|nüfus, halk|population|gesellschaft:Bevölkerung
+A2|der|Krieg|Kriege|savaş|war|gesellschaft:Krieg
+B1|die|Mehrwertsteuer|–|KDV|VAT|gesellschaft:Mehrwertsteuer
+B1|die|Öffentlichkeit|–|kamuoyu|public|gesellschaft:Öffentlichkeit
+B1|das|Opfer|Opfer|kurban|victim|gesellschaft:Opfer
+A2|die|Strafe|Strafen|ceza|punishment, fine|gesellschaft:Strafe
+A2|der|Streik|Streiks|grev|strike|gesellschaft:Streik
+B1|der|Täter|Täter|fail, suçlu|culprit|gesellschaft:Täter
+B1|das|Urteil|Urteile|karar, hüküm|judgement, verdict|gesellschaft:Urteil
+A2|das|Verbot|Verbote|yasak|ban|gesellschaft:Verbot
+B1|der|Verbrecher|Verbrecher|suçlu|criminal|gesellschaft:Verbrecher
+B1|der|Zeuge|Zeugen|tanık|witness|gesellschaft:Zeuge
+B1|der|Frieden|–|barış|peace|gesellschaft:Frieden
+B1|die|Kriminalpolizei|–|cinayet masası, emniyet|criminal police|gesellschaft:Kriminalpolizei
+A2|der|Gastarbeiter|Gastarbeiter|misafir işçi|guest worker|gesellschaft:Gastarbeiter
+A2|der|Kriminelle|Kriminellen|suçlu|criminal|gesellschaft:Kriminelle
+B1|die|Geldstrafe|Geldstrafen|para cezası|fine|gesellschaft:Geldstrafe`},
+{id:'gesellschaft',hidden:true,de:'Gesellschaft',tr:'Toplum ve devlet',en:'Society & state',d:`B1|die|Gesellschaft|Gesellschaften|toplum; şirket|society; company
 B1|die|Werbung|–|reklam|advertising
 B1|die|Nachricht|Nachrichten|haber; mesaj|news; message
 B1|die|Zeitung|Zeitungen|gazete|newspaper
-B1|die|Freiheit|Freiheiten|özgürlük|freedom
-B2|die|Wirtschaft|Wirtschaften|ekonomi|economy
 B2|das|Einkommen|Einkommen|gelir|income
-B2|die|Maßnahme|Maßnahmen|önlem|measure
-B2|die|Gerechtigkeit|–|adalet|justice
-B2|das|Gericht|Gerichte|mahkeme; yemek|court; dish
-B2|das|Verbrechen|Verbrechen|suç|crime
-B2|die|Armut|–|yoksulluk|poverty
-B2|der|Wohlstand|–|refah|prosperity
 B2|die|Vielfalt|–|çeşitlilik|diversity
 B2|die|Herkunft|–|köken|origin
 B2|die|Gemeinschaft|Gemeinschaften|topluluk|community
-B2|die|Umfrage|Umfragen|anket|survey
-A2|der|Ausländer|Ausländer|yabancı|foreigner
-B1|die|Bevölkerung|Bevölkerungen|nüfus, halk|population
 A2|der|Dieb|Diebe|hırsız|thief
 B1|der|Einbrecher|Einbrecher|hırsız (ev)|burglar
 B1|der|Einbruch|Einbrüche|hırsızlık (ev)|burglary
 A2|die|Feuerwehr|Feuerwehren|itfaiye|fire brigade
 B1|die|Gewalt|Gewalten|şiddet; güç|violence; power
 A2|die|Heimat|–|memleket, vatan|home(land)
-A2|der|Krieg|Kriege|savaş|war
 A2|die|Kultur|Kulturen|kültür|culture
-B1|die|Mehrwertsteuer|–|KDV|VAT
 A2|der|Notruf|Notrufe|acil çağrı|emergency call
-B1|die|Öffentlichkeit|–|kamuoyu|public
-B1|das|Opfer|Opfer|kurban|victim
 B1|die|Religion|Religionen|din|religion
-A2|die|Strafe|Strafen|ceza|punishment, fine
-A2|der|Streik|Streiks|grev|strike
-B1|der|Täter|Täter|fail, suçlu|culprit
 A2|die|Tradition|Traditionen|gelenek|tradition
-B1|das|Urteil|Urteile|karar, hüküm|judgement, verdict
-A2|das|Verbot|Verbote|yasak|ban
-B1|der|Verbrecher|Verbrecher|suçlu|criminal
-B1|der|Zeuge|Zeugen|tanık|witness
-B1|der|Frieden|–|barış|peace
-B1|die|Kriminalpolizei|–|cinayet masası, emniyet|criminal police
-A2|der|Gastarbeiter|Gastarbeiter|misafir işçi|guest worker
-A2|der|Kriminelle|Kriminellen|suçlu|criminal
 A2|der|Prominente|Prominenten|ünlü|celebrity
 A2|der|Senior|Senioren|yaşlı|senior citizen
 A2|die|Seniorin|Seniorinnen|yaşlı (kadın)|senior citizen (f)
@@ -4215,7 +4025,6 @@ B1|der|Kulturknigge|–|kültürel görgü kuralları|cultural etiquette
 A2|die|Konfliktsituation|Konfliktsituationen|çatışma durumu|conflict situation
 A2|die|Lebenssituation|Lebenssituationen|yaşam durumu|life situation
 A2|der|Wartende|Wartenden|bekleyen kişi|person waiting
-B1|die|Geldstrafe|Geldstrafen|para cezası|fine
 B1|die|Rettung|Rettungen|kurtarma|rescue
 B1|v|drohen|hat gedroht|tehdit etmek|to threaten
 B1|v|ertrinken|ist ertrunken|boğulmak|to drown
@@ -5081,6 +4890,342 @@ B1|v|sich bessern|hat gebessert|düzelmek|to improve
 B1|v|lehren|hat gelehrt|öğretmek|to teach
 A2|v|Lust haben|hat Lust gehabt|canı istemek|to feel like
 B1|v|ahnen|hat geahnt|sezmek|to suspect`},
+{id:'klein',de:'Kleine Wörter',tr:'Küçük kelimeler (edat, bağlaç, zarf)',en:'Little words (prepositions, conjunctions, adverbs)',d:`A1|-|aber||ama, fakat|but|mix:aber
+B1|-|abwärts||aşağı doğru|downwards|mix:abwärts
+A1|-|allein||yalnız, tek başına|alone|mix:allein
+B1|-|allerdings||ancak, gerçi|however, though|mix:allerdings
+B1|-|als||-dığında; olarak; -den (daha)|when; as; than|mix:als
+B1|-|als ob||sanki|as if|mix:als ob
+A1|-|also||yani, o halde|so, therefore|mix:also
+B1|-|andererseits||öte yandan|on the other hand|mix:andererseits
+B1|-|anders||farklı, başka türlü|different(ly)|mix:anders
+B1|-|anfangs||başlangıçta|at first|mix:anfangs
+A1|-|auch||de, da, ayrıca|also, too|mix:auch
+A1|-|auf||üzerine, üstünde|on, onto|mix:auf
+B1|-|aufwärts||yukarı doğru|upwards|mix:aufwärts
+A1|-|aus||-den; dışarı|from, out of|mix:aus
+B1|-|auseinander||ayrı, birbirinden|apart|mix:auseinander
+B1|-|ausschließlich||yalnızca|exclusively|mix:ausschließlich
+A2|-|außen||dışarıda, dış|outside|mix:außen
+B1|-|außerhalb||dışında|outside (of)|mix:außerhalb
+A2|-|außer||-den başka, hariç|except|mix:außer
+A2|-|außerdem||ayrıca|besides, in addition|mix:außerdem
+A1|-|bald||yakında|soon|mix:bald
+B1|-|bar||nakit|in cash|mix:bar
+A1|-|bei||yanında; -de|at, near, with|mix:bei
+B1|-|beinahe||neredeyse|almost|mix:beinahe
+B1|-|bereits||zaten, çoktan|already|mix:bereits
+A2|-|besonders||özellikle|especially|mix:besonders
+A2|-|bevor||-meden önce|before|mix:bevor
+A1|-|bis||-e kadar|until|mix:bis
+A2|-|bisher||şimdiye kadar|so far|mix:bisher
+A1|-|ein bisschen||biraz|a bit|mix:ein bisschen
+A2|-|bloß||sadece|only, just|mix:bloß
+B1|-|dabei||bu sırada; yanında|at the same time; with it|mix:dabei
+B1|-|dafür||bunun için; buna karşılık|for it; in return|mix:dafür
+B1|-|dagegen||buna karşı|against it|mix:dagegen
+B1|-|daher||bu yüzden|therefore|mix:daher
+B1|-|dahin||oraya|there (to that place)|mix:dahin
+A2|-|damals||o zamanlar|back then|mix:damals
+A2|-|damit||onunla; -sın diye|with it; so that|mix:damit
+A2|-|danach||ondan sonra|afterwards|mix:danach
+A2|-|daneben||yanında|next to it|mix:daneben
+A1|-|dann||sonra, o zaman|then|mix:dann
+A2|-|dass||-dığı, ki|that|mix:dass
+A2|-|denn||çünkü|because|mix:denn
+A2|-|deshalb||bu yüzden|therefore|mix:deshalb
+A2|-|deswegen||bu nedenle|for that reason|mix:deswegen
+A2|-|diesmal||bu sefer|this time|mix:diesmal
+A2|-|doch||yine de; hayır, -dır (itiraz)|but; yes (contradicting)|mix:doch
+A1|-|dort||orada|there|mix:dort
+A2|-|dorthin||oraya|(to) there|mix:dorthin
+A2|-|draußen||dışarıda|outside|mix:draußen
+A2|-|drüben||karşıda|over there|mix:drüben
+A1|-|durch||içinden; sayesinde|through|mix:durch
+B1|-|durcheinander||karmakarışık|in a mess|mix:durcheinander
+A2|-|eben||az önce; işte|just; simply|mix:eben
+B1|-|ebenfalls||aynı şekilde|likewise|mix:ebenfalls
+B1|-|ebenso||aynı şekilde|just as|mix:ebenso
+B1|-|eher||daha çok; daha erken|rather; sooner|mix:eher
+A2|-|eigentlich||aslında|actually|mix:eigentlich
+B1|-|einerseits||bir yandan|on the one hand|mix:einerseits
+A2|-|einmal||bir kez|once|mix:einmal
+B1|-|einschließlich||dahil|including|mix:einschließlich
+A2|-|endlich||nihayet|finally|mix:endlich
+A2|-|entlang||boyunca|along|mix:entlang
+B1|-|entweder ... oder||ya ... ya da|either ... or|mix:entweder ... oder
+A2|-|erst||ilk önce; ancak|first; only|mix:erst
+A2|-|etwa||yaklaşık|about, approximately|mix:etwa
+A1|-|etwas||bir şey; biraz|something; a little|mix:etwas
+B1|-|eventuell||belki|possibly|mix:eventuell
+A2|-|extra||ayrıca; özel olarak|extra; specially|mix:extra
+A2|-|falls||eğer, -dığı takdirde|in case, if|mix:falls
+A2|-|fast||neredeyse|almost|mix:fast
+A2|-|im Freien||açık havada|outdoors|mix:im Freien
+A1|-|für||için|for|mix:für
+A1|-|ganz||bütün; tamamen|whole; quite|mix:ganz
+A2|-|gegen||-e karşı|against|mix:gegen
+A2|-|gegenüber||karşısında|opposite|mix:gegenüber
+A2|-|genauso||aynen öyle|just as|mix:genauso
+A2|-|genug||yeterli|enough|mix:genug
+A2|-|gerade||şu anda; düz|just now; straight|mix:gerade
+A2|-|geradeaus||dümdüz|straight ahead|mix:geradeaus
+A1|-|gestern||dün|yesterday|mix:gestern
+A1|-|gleich||hemen; aynı|right away; same|mix:gleich
+A2|-|gleichfalls||size de|likewise, same to you|mix:gleichfalls
+A2|-|gleichzeitig||aynı anda|at the same time|mix:gleichzeitig
+A2|-|gratis||bedava|free of charge|mix:gratis
+A1|-|halb||yarım|half|mix:halb
+A2|-|halbtags||yarım gün|part-time|mix:halbtags
+A2|-|halt||işte (dolgu)|just, simply|mix:halt
+A2|-|häufig||sık sık|frequent(ly)|mix:häufig
+A2|-|heim||eve|home(wards)|mix:heim
+B1|-|hierher||buraya|(to) here|mix:hierher
+A2|-|hinten||arkada|at the back|mix:hinten
+B1|-|hinterher||sonradan; arkasından|afterwards; behind|mix:hinterher
+B1|-|höchstens||en fazla|at most|mix:höchstens
+A2|-|hoffentlich||umarım|hopefully|mix:hoffentlich
+A1|-|immer||her zaman|always|mix:immer
+B1|-|indem||-erek|by (doing)|mix:indem
+B1|-|inklusive||dahil|including|mix:inklusive
+A2|-|innen||içeride|inside|mix:innen
+B1|-|innerhalb||içinde|within|mix:innerhalb
+B1|-|insgesamt||toplam|in total|mix:insgesamt
+B1|-|inzwischen||bu arada|meanwhile|mix:inzwischen
+A2|-|irgendwann||bir ara|sometime|mix:irgendwann
+A2|-|jederzeit||her zaman|at any time|mix:jederzeit
+A2|-|jedes Mal||her seferinde|every time|mix:jedes Mal
+B1|-|jedoch||ancak|however|mix:jedoch
+A2|-|jemals||hiç, bir zaman|ever|mix:jemals
+A2|-|jemand||birisi|somebody|mix:jemand
+A1|-|jetzt||şimdi|now|mix:jetzt
+B1|-|jeweils||her biri, her defasında|each, each time|mix:jeweils
+A2|-|kaum||neredeyse hiç|hardly|mix:kaum
+B1|-|kürzlich||geçenlerde|recently|mix:kürzlich
+B1|-|längst||çoktan|long ago|mix:längst
+A2|-|leider||maalesef|unfortunately|mix:leider
+A1|-|links||solda|on the left|mix:links
+A1|-|mal||-ce bir (rica); kere|just; times|mix:mal
+A1|-|man||insan (genel özne)|one, you (impersonal)|mix:man
+A1|-|manchmal||bazen|sometimes|mix:manchmal
+A1|-|mehr||daha fazla|more|mix:mehr
+B1|-|mehrere||birkaç|several|mix:mehrere
+B1|-|meinetwegen||bana göre olur|as far as I'm concerned|mix:meinetwegen
+A2|-|meist||çoğunlukla|mostly|mix:meist
+A2|-|mindestens||en az|at least|mix:mindestens
+A1|-|mit||ile|with|mix:mit
+B1|-|miteinander||birbiriyle|with each other|mix:miteinander
+A2|-|mitten||ortasında|in the middle|mix:mitten
+B1|-|mittlerweile||bu arada, artık|meanwhile, by now|mix:mittlerweile
+B1|-|möglichst||mümkün olduğunca|as ... as possible|mix:möglichst
+A1|-|nach||-e doğru; -den sonra|to; after|mix:nach
+B1|-|nachdem||-dikten sonra|after|mix:nachdem
+A2|-|nachher||sonra|afterwards|mix:nachher
+B1|-|nämlich||yani, çünkü|namely, because|mix:nämlich
+A2|-|natürlich||tabii ki; doğal|of course; natural|mix:natürlich
+A1|-|neben||yanında|next to|mix:neben
+A2|-|nebenan||yan tarafta|next door|mix:nebenan
+B1|-|nebenbei||yan iş olarak; bu arada|on the side; by the way|mix:nebenbei
+B1|-|neulich||geçenlerde|recently|mix:neulich
+A1|-|nicht||değil|not|mix:nicht
+A1|-|nichts||hiçbir şey|nothing|mix:nichts
+A1|-|nie||asla|never|mix:nie
+A2|-|niemand||hiç kimse|nobody|mix:niemand
+B1|-|nirgends||hiçbir yerde|nowhere|mix:nirgends
+B1|-|nirgendwo||hiçbir yerde|nowhere|mix:nirgendwo
+A1|-|noch||hâlâ; daha|still; yet|mix:noch
+A2|-|noch mal||bir daha|once more|mix:noch mal
+B1|-|nochmals||tekrar|again|mix:nochmals
+A2|-|normalerweise||normalde|normally|mix:normalerweise
+A2|-|nun||şimdi|now|mix:nun
+A1|-|nur||sadece|only|mix:nur
+A2|-|oben||yukarıda|above, upstairs|mix:oben
+A2|-|obwohl||-e rağmen|although|mix:obwohl
+A1|-|oder||veya|or|mix:oder
+B1|-|offenbar||görünüşe göre|apparently|mix:offenbar
+A1|-|ohne||-sız|without|mix:ohne
+B1|-|pauschal||götürü|all-inclusive, flat-rate|mix:pauschal
+B1|-|per||ile, yoluyla|by, via|mix:per
+A2|-|plötzlich||aniden|suddenly|mix:plötzlich
+A2|-|pro||başına|per|mix:pro
+B1|-|quer||çapraz|across|mix:quer
+B1|-|recht||oldukça|quite|mix:recht
+A1|-|rechts||sağda|on the right|mix:rechts
+B1|-|rechtzeitig||zamanında|in time|mix:rechtzeitig
+B1|-|relativ||nispeten|relatively|mix:relativ
+A2|-|rückwärts||geriye doğru|backwards|mix:rückwärts
+B1|-|sämtliche||bütün|all|mix:sämtliche
+B1|-|schließlich||sonunda|finally|mix:schließlich
+A1|-|schon||zaten, artık|already|mix:schon
+B1|-|schuld||suçlu (olmak)|to blame|mix:schuld
+A1|-|sehr||çok|very|mix:sehr
+A2|-|seit||-den beri|since, for|mix:seit
+A2|-|seitdem||o zamandan beri|since then|mix:seitdem
+A2|-|selbst||kendisi; bile|oneself; even|mix:selbst
+B1|-|selber||kendisi|oneself|mix:selber
+B1|-|selbstverständlich||elbette|of course|mix:selbstverständlich
+A2|-|selten||nadiren|rarely|mix:selten
+B1|-|sobald||-ır -maz|as soon as|mix:sobald
+B1|-|sodass||böylece|so that|mix:sodass
+A1|-|sofort||hemen|immediately|mix:sofort
+A2|-|sogar||hatta|even|mix:sogar
+B1|-|solange||-dığı sürece|as long as|mix:solange
+A2|-|sondern||aksine, bilakis|but (rather)|mix:sondern
+A2|-|sonst||yoksa; başka|otherwise; else|mix:sonst
+A2|-|sowieso||zaten|anyway|mix:sowieso
+A2|-|spätestens||en geç|at the latest|mix:spätestens
+B1|-|ständig||sürekli|constantly|mix:ständig
+A2|-|statt||yerine|instead of|mix:statt
+B1|-|tatsächlich||gerçekten|actually, really|mix:tatsächlich
+B1|-|total||tamamen|totally|mix:total
+A2|-|trotz||-e rağmen|despite|mix:trotz
+A2|-|trotzdem||yine de|nevertheless|mix:trotzdem
+A1|-|über||üzerinde; hakkında|over, above; about|mix:über
+A2|-|überall||her yerde|everywhere|mix:überall
+B1|-|überhaupt||hiç; zaten|at all; anyway|mix:überhaupt
+A2|-|übermorgen||öbür gün|the day after tomorrow|mix:übermorgen
+A2|-|übrigens||bu arada|by the way|mix:übrigens
+B1|-|umgekehrt||tersine|the other way round|mix:umgekehrt
+B1|-|umso||o kadar|all the more|mix:umso
+A2|-|umsonst||bedava; boşuna|for free; in vain|mix:umsonst
+B1|-|unbedingt||mutlaka|absolutely|mix:unbedingt
+A1|-|und||ve|and|mix:und
+A2|-|ungefähr||yaklaşık|approximately|mix:ungefähr
+A1|-|unter||altında|under|mix:unter
+A2|-|unterwegs||yolda|on the way|mix:unterwegs
+B1|-|ursprünglich||aslen, başlangıçta|originally|mix:ursprünglich
+B1|-|vermutlich||muhtemelen|presumably|mix:vermutlich
+A2|-|vielleicht||belki|perhaps|mix:vielleicht
+B1|-|völlig||tamamen|completely|mix:völlig
+A1|-|von||-den; -in|from; of|mix:von
+B1|-|voneinander||birbirinden|from each other|mix:voneinander
+A1|-|vor||önünde; önce|in front of; before, ago|mix:vor
+B1|-|vor allem||özellikle|above all|mix:vor allem
+B1|-|voraus||önde, ileride|ahead|mix:voraus
+B1|-|voraussichtlich||muhtemelen|probably, expected|mix:voraussichtlich
+A2|-|vorgestern||evvelsi gün|the day before yesterday|mix:vorgestern
+A2|-|vorher||önceden|before(hand)|mix:vorher
+A2|-|vorhin||az önce|a moment ago|mix:vorhin
+A2|-|vorwärts||ileri|forwards|mix:vorwärts
+A2|-|während||sırasında; -ken|during; while|mix:während
+A2|-|wahrscheinlich||muhtemelen|probably|mix:wahrscheinlich
+A1|-|wann||ne zaman|when|mix:wann
+A1|-|warum||neden|why|mix:warum
+A1|-|was||ne|what|mix:was
+A2|-|wegen||yüzünden|because of|mix:wegen
+A2|-|weil||çünkü|because|mix:weil
+B1|-|wenigstens||en azından|at least|mix:wenigstens
+A2|-|wenn||eğer; -dığında|if; when|mix:wenn
+A1|-|wer||kim|who|mix:wer
+B1|-|weshalb||neden|why|mix:weshalb
+A1|-|wie||nasıl; gibi|how; like|mix:wie
+A2|-|wieso||neden|why|mix:wieso
+A1|-|wie viel||ne kadar|how much|mix:wie viel
+A2|-|wirklich||gerçekten|really|mix:wirklich
+A1|-|woher||nereden|where from|mix:woher
+A1|-|wohin||nereye|where to|mix:wohin
+B1|-|wohl||muhtemelen; iyi|probably; well|mix:wohl
+B1|-|worüber||ne hakkında|about what|mix:worüber
+B1|-|worum||ne hakkında|what ... about|mix:worum
+A2|-|zurzeit||şu sıralar|at the moment|mix:zurzeit
+A2|-|ziemlich||oldukça|quite, rather|mix:ziemlich
+A2|-|zuerst||önce|first|mix:zuerst
+B1|-|zufällig||tesadüfen|by chance|mix:zufällig
+A2|-|zuletzt||en son|last, finally|mix:zuletzt
+B1|-|zumindest||en azından|at least|mix:zumindest
+B1|-|zunächst||ilk önce|first of all|mix:zunächst
+A1|-|zwischen||arasında|between|mix:zwischen
+A2|-|derselbe||aynı|the same|mix:derselbe
+A2|-|drinnen||içeride|inside|mix:drinnen
+A2|-|gar nicht||hiç|not at all|mix:gar nicht
+A1|-|gern||seve seve|gladly|mix:gern
+A1|-|heute||bugün|today|mix:heute
+A2|-|irgendein||herhangi bir|some, any|mix:irgendein
+A1|-|jeder||her|every, each|mix:jeder
+A2|-|lange||uzun süre|for a long time|mix:lange
+A2|-|die meisten||çoğu|most|mix:die meisten
+A1|-|oft||sık sık|often|mix:oft
+A2|-|ein paar||birkaç|a few|mix:ein paar
+A2|-|so viel wie||kadar çok|as much as|mix:so viel wie
+A1|-|viel||çok|much, a lot|mix:viel
+B1|-|im Voraus||önceden|in advance|mix:im Voraus
+A2|-|vorne||önde|at the front|mix:vorne
+A2|-|welcher||hangi|which|mix:welcher
+A1|-|wenig||az|little, few|mix:wenig
+B1|-|zwar ... aber||gerçi ... ama|admittedly ... but|mix:zwar ... aber
+A2|-|werktags||iş günlerinde|on weekdays|mix:werktags
+A1|-|morgens||sabahları|in the morning|mix:morgens
+A1|-|mittags||öğlen|at midday|mix:mittags
+A1|-|abends||akşamları|in the evening|mix:abends
+A1|-|nachts||geceleri|at night|mix:nachts
+A2|-|rauf||yukarı|up|mix:rauf
+A1|-|schon mal||önceden, daha önce|before, ever|mix:schon mal
+A2|-|je||her biri, başına|each, per|mix:je
+A2|-|nix||hiçbir şey (günlük)|nothing (coll.)|mix:nix
+A2|-|nur noch||sadece, artık yalnızca|only (now)|mix:nur noch
+A2|-|worüber?||ne hakkında?|about what?|mix:worüber?
+A2|-|schon lange||uzun zamandır|for a long time|mix:schon lange
+A2|-|irgendwas||bir şey|something|mix:irgendwas
+A2|-|usw.||vb.|etc.|mix:usw.
+A2|-|beide||her ikisi|both|mix:beide
+A2|-|manche||bazı|some|mix:manche
+A2|-|nicht nur … sondern auch||sadece … değil … de|not only … but also|mix:nicht nur … sondern auch
+A2|-|unten||aşağıda|below|mix:unten
+A2|-|wovon?||neden, ne hakkında?|about what?|mix:wovon?
+A2|-|daran||onu, ona (dair)|about it, of it|mix:daran
+A2|-|irgendwie||bir şekilde|somehow|mix:irgendwie
+A2|-|früher||eskiden|in the past|mix:früher
+A2|-|live||canlı|live|mix:live
+A2|-|hintereinander||art arda|one after another|mix:hintereinander
+A2|-|vorn||önde|at the front|mix:vorn
+A2|-|dadurch||bu sayede|because of that|mix:dadurch
+A1|-|Bis dann!||Görüşürüz!|See you then!|mix:Bis dann!
+A1|-|Hi!||Selam!|Hi!|mix:Hi!
+A2|-|ob||-ip -ipmediği|whether, if|mix:ob
+A2|-|an … vorbei||… yanından|past …|mix:an … vorbei
+A2|-|um … herum||… etrafında|around …|mix:um … herum
+A2|-|ansonsten||onun dışında|otherwise|mix:ansonsten
+A2|-|entweder … oder||ya … ya da|either … or|mix:entweder … oder
+B1|-|und so weiter||ve saire|and so on|mix:und so weiter
+A2|-|erstens||birincisi|firstly|mix:erstens
+A2|-|da||burada; o zaman|there; then|mix:da
+A2|-|hier und da||orada burada|here and there|mix:hier und da
+A2|-|was für ein||ne tür bir|what kind of|mix:was für ein
+A2|-|plus||artı|plus|mix:plus
+A2|-|selbe||aynı|same|mix:selbe
+A2|-|dahinter||arkasında|behind it|mix:dahinter
+A2|-|womit?||ne ile?|with what?|mix:womit?
+A2|-|bestens||çok iyi|excellent(ly)|mix:bestens
+A2|-|worauf?||neye?|on what? for what?|mix:worauf?
+A2|-|auch wenn||-se bile|even if|mix:auch wenn
+A2|-|auf keinen Fall||asla, kesinlikle hayır|under no circumstances|mix:auf keinen Fall
+A2|-|um … zu||… için, -mek için|in order to|mix:um … zu
+A2|-|wozu?||ne için?|what for?|mix:wozu?
+A2|-|näher||daha yakın|closer|mix:näher
+A2|-|abschließend||son olarak|in conclusion|mix:abschließend
+A2|-|na gut||peki, tamam|all right then|mix:na gut
+A2|-|na ja||eh, neyse|oh well|mix:na ja
+A2|-|immer wenn||her ne zaman|whenever|mix:immer wenn
+A2|-|einzig||tek|only, sole|mix:einzig
+A2|-|Acht geben||dikkat etmek|to pay attention|mix:Acht geben
+A2|-|ab und zu||ara sıra|now and again|mix:ab und zu
+A2|-|noch nicht||henüz değil|not yet|mix:noch nicht
+A2|-|nicht mehr||artık değil|no longer|mix:nicht mehr
+A2|-|anderthalb||bir buçuk|one and a half|mix:anderthalb
+A2|-|einige||birkaç|some, a few|mix:einige
+A2|-|einander||birbirini|each other|mix:einander
+A2|-|irgendwo||bir yerde|somewhere|mix:irgendwo
+B1|-|heutzutage||günümüzde|nowadays|mix:heutzutage
+B1|-|vor Kurzem||kısa süre önce|recently|mix:vor Kurzem
+B1|-|weder … noch||ne … ne de|neither … nor|mix:weder … noch
+B1|-|sowohl … als auch||hem … hem de|both … and|mix:sowohl … als auch
+B1|-|äußerst||son derece|extremely|mix:äußerst
+B1|-|zwar||gerçi|indeed, admittedly|mix:zwar
+A2|-|d. h.||yani|i.e.|mix:d. h.
+A2|-|das Dutzend||düzine|dozen|mix:das Dutzend
+A2|-|dort drüben||şurada, karşıda|over there|mix:dort drüben
+A2|-|hin und zurück||gidiş dönüş|there and back, return|mix:hin und zurück
+A2|-|außer Betrieb||arızalı, çalışmıyor|out of order|mix:außer Betrieb`},
 {id:'adjektive',de:'Adjektive',tr:'Sıfatlar',en:'Adjectives',d:`A1|adj|groß|größer|büyük; uzun boylu|big; tall
 A1|adj|klein|kleiner|küçük|small
 A1|adj|gut|besser|iyi|good
@@ -5765,6 +5910,7 @@ const masteredH=h=>typeof h==='string'&&h.length>=10&&h.split('').filter(c=>c===
 function personStats(){
   const box=$('pstats');
   const only=SEL.size===1?[...SEL][0]:'';
+  $('bar').classList.toggle('person',only.startsWith('u:')&&!filt);
   if(!only.startsWith('u:')||filt){box.hidden=true;$('pwrap').classList.remove('on');$('pwT').hidden=true;return}
   const name=only.slice(2),id=lc(name),self=id===lc(me);
   let s,q,t;
@@ -5839,7 +5985,7 @@ $('cats').addEventListener('wheel',e=>{const r=e.target.closest('.cscroll');if(!
   const max=r.scrollWidth-r.clientWidth;if((e.deltaY<0&&r.scrollLeft<=0)||(e.deltaY>0&&r.scrollLeft>=max))return;
   e.preventDefault();r.scrollLeft+=e.deltaY},{passive:false});
 $('cats').addEventListener('click',e=>{if(Date.now()<pNoClick)return;const b=e.target.closest('button');if(!b)return;const id=b.dataset.c;
-  SEL=new Set([id]);
+  SEL=new Set([id]);if(id.startsWith('u:'))filt='';
   save();fill()});
 $('cats').addEventListener('contextmenu',e=>{const b=e.target.closest('button.person');if(!b)return;e.preventDefault();personMenu(b.dataset.p,b.dataset.name,e.clientX,e.clientY)});
 $('cats').addEventListener('pointerdown',e=>{const b=e.target.closest('button.person');if(!b||e.button>0)return;const x0=e.clientX,y0=e.clientY;
