@@ -3848,7 +3848,7 @@ A2|v|vermissen|hat vermisst|özlemek|to miss|verben:vermissen
 A1|adj|süß||tatlı|sweet|adjektive:süß
 A2|adj|treu||sadık|loyal|adjektive:treu
 A2|adj|verliebt||âşık|in love|adjektive:verliebt`},
-{id:'wissen',de:'Allgemeinwissen',tr:'Genel kültür',en:'General knowledge',d:`A2|-|Friedrich Merz||Almanya Başbakanı (CDU)|
+{id:'wissen',de:'Kultur',tr:'Genel kültür',en:'General knowledge',d:`A2|-|Friedrich Merz||Almanya Başbakanı (CDU)|
 A2|-|Frank-Walter Steinmeier||Cumhurbaşkanı (Mart 2027'ye kadar)|
 B1|-|Lars Klingbeil||Başbakan yardımcısı, Maliye Bakanı|
 B1|-|Julia Klöckner||Federal Meclis Başkanı|
@@ -5374,7 +5374,36 @@ B1|-|sich verstehen mit + Dat.||biriyle iyi anlaşmak|to get on with
 B1|-|anfangen mit + Dat.||-e başlamak|to start with
 B1|-|aufhören mit + Dat.||-i bırakmak|to stop (doing)
 B1|-|rechnen mit + Dat.||-i beklemek, hesaba katmak|to expect, count on
-B1|-|gratulieren zu + Dat.||-i kutlamak|to congratulate on`},
+B1|-|gratulieren zu + Dat.||-i kutlamak|to congratulate on
+B1|-|greifen zu + Dat.||-e uzanmak, başvurmak|to reach for, resort to
+B1|-|zählen zu + Dat.||-den sayılmak, arasında olmak|to be among
+B1|-|sich freuen mit + Dat.||biriyle beraber sevinmek|to be happy for sb
+B1|-|lachen über + Akk.||bir şeye gülmek|to laugh about
+B1|-|ankommen auf + Akk.||-e bağlı olmak (Es kommt auf … an)|to depend on
+B1|-|sich unterhalten mit + Dat.||biriyle sohbet etmek|to chat with
+B1|-|sich halten an + Akk.||bir kurala uymak|to stick to, follow
+B2|-|gewinnen an + Dat.||(önem vb.) kazanmak|to gain in (importance)
+B1|-|hinweisen auf + Akk.||-e dikkat çekmek, belirtmek|to point out
+B2|-|sich auswirken auf + Akk.||-i etkilemek|to have an impact on
+B1|-|sich versöhnen mit + Dat.||biriyle barışmak|to make up with
+B1|-|sich anfreunden mit + Dat.||biriyle arkadaş olmak|to make friends with
+B1|-|sich erkundigen nach + Dat.||bir şey hakkında bilgi almak|to enquire about
+B1|-|sich erkundigen bei + Dat.||birinden bilgi almak|to ask sb (for information)
+B1|-|vorbereitet sein auf + Akk.||-e hazır olmak|to be prepared for
+B1|-|umgehen mit + Dat.||bir şeyle başa çıkmak|to deal with, handle
+B1|-|nachdenken über + Akk.||üzerine düşünmek|to think about, reflect on
+B1|-|sich aufregen über + Akk.||-e sinirlenmek|to get upset about
+B1|-|sich begeistern für + Akk.||-e bayılmak|to be enthusiastic about
+B1|-|begeistert sein von + Dat.||-e hayran olmak|to be thrilled with
+B1|-|verzichten auf + Akk.||-den vazgeçmek|to do without, give up
+B1|-|Verständnis haben für + Akk.||-e anlayış göstermek|to understand, sympathise with
+B1|-|unabhängig sein von + Dat.||-den bağımsız olmak|to be independent of
+B1|-|weiterleiten an + Akk.||-e iletmek|to forward to
+B1|-|beitragen zu + Dat.||-e katkıda bulunmak|to contribute to
+B1|-|denken über + Akk.||hakkında düşünmek (fikir)|to think about (opinion)
+B1|-|sorgen für + Akk.||-i sağlamak; -e bakmak|to provide for, take care of
+B1|-|sich wundern über + Akk.||-e şaşırmak|to be surprised at
+B2|-|verfügen über + Akk.||-e sahip olmak|to have at one's disposal`},
 {id:'adjektive',de:'Adjektive',tr:'Sıfatlar',en:'Adjectives',d:`A1|adj|groß|größer|büyük; uzun boylu|big; tall
 A1|adj|klein|kleiner|küçük|small
 A1|adj|gut|besser|iyi|good
@@ -6014,7 +6043,7 @@ function fill(){
 function renderCats(){
   if(SEL.size===1&&[...SEL][0]===('u:'+me)&&view()==='cards')setTimeout(personStats,0);
   const n=id=>uniq(W.filter(x=>(id==='all'?inAll(x):x.cat===id)&&inLv(x)&&S[x.k]!=='g')).length;
-  const btn=(c,cls,extra)=>`<button data-c="${esc(c.id)}" aria-pressed="${SEL.has(c.id)}"${cls?` class="${cls}"`:''}${extra||''}><b>${esc(c.de)}</b><span>${n(c.id)}</span></button>`;
+  const btn=(c,cls,extra)=>`<button data-c="${esc(c.id)}" aria-pressed="${SEL.has(c.id)}"${cls?` class="${cls}"`:''}${extra||''}><b>${esc(c.de)}</b>${cls&&cls.includes('person')?'':`<span>${n(c.id)}</span>`}</button>`;
   /* people: registered players + anyone who already has words */
   const ppl=new Map();
   for(const c of UC)ppl.set(lc(c.de),{id:c.id,de:c.de});
