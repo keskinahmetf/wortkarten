@@ -62,6 +62,7 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding:2px 0}
 .art{font:700 clamp(15px,9cqi,22px)/1.1 Archivo,sans-serif}
 .der{color:var(--der)}.die{color:var(--die)}.das{color:var(--das)}.v{color:var(--v)}.adj{color:var(--adj)}
+.tag.akk{color:light-dark(#c2410c,#fb923c)}.tag.dat{color:light-dark(#0f766e,#2dd4bf)}
 .tag{font:700 11.5px Archivo,sans-serif;border:1.5px solid currentColor;border-radius:6px;padding:1px 6px}
 .word{font:800 clamp(15px,calc(185cqi / var(--n)),30px)/1.1 Archivo,sans-serif;hyphens:auto;overflow-wrap:anywhere}
 .pl{color:var(--mute);font-size:13px;margin-top:2px}
@@ -348,7 +349,7 @@ header{position:relative}
 {
 const C=[
 
-{id:'alltag',de:'Alltagssätze',tr:'Günlük konuşma',en:'Daily talk',d:`A1|-|Guten Morgen!||Günaydın!|Good morning!
+{id:'alltag',de:'Dialog',tr:'Günlük konuşma',en:'Daily talk',d:`A1|-|Guten Morgen!||Günaydın!|Good morning!
 A1|-|Guten Abend!||İyi akşamlar!|Good evening!
 A1|-|Gute Nacht!||İyi geceler!|Good night!
 A1|-|Wie geht's?||Nasılsın?|How are you?
@@ -1182,7 +1183,7 @@ A2|adj|orange|–|turuncu|orange
 A2|adj|bunt|–|renkli|colourful
 A2|adj|hell|heller|açık (renk)|light, bright
 A2|adj|dunkel|dunkler|koyu|dark`},
-{id:'schule',de:'Schule & Studium',tr:'Okul',en:'School & study',d:`A1|die|Schule|Schulen|okul|school
+{id:'schule',de:'Schule',tr:'Okul',en:'School & study',d:`A1|die|Schule|Schulen|okul|school
 A1|der|Lehrer|Lehrer|öğretmen (erkek)|teacher (male)
 A1|die|Lehrerin|Lehrerinnen|öğretmen (kadın)|teacher (female)
 A1|der|Schüler|Schüler|öğrenci (erkek)|pupil (male)
@@ -1345,7 +1346,7 @@ B1|v|sitzen bleiben|ist sitzen geblieben|sınıfta kalmak|to repeat a year
 A2|v|falten|hat gefaltet|katlamak|to fold
 B1|-|mangelhaft||yetersiz|poor, inadequate
 B1|das|Abitur|Abiture|lise bitirme sınavı|school-leaving exam (Abitur)|business:Abitur`},
-{id:'arbeit',de:'Arbeit & Beruf',tr:'İş ve meslek',en:'Work & jobs',d:`A1|die|Arbeit|Arbeiten|iş|work
+{id:'arbeit',de:'Beruf',tr:'İş ve meslek',en:'Work & jobs',d:`A1|die|Arbeit|Arbeiten|iş|work
 A1|der|Arzt|Ärzte|doktor (erkek)|doctor (male)
 A1|die|Ärztin|Ärztinnen|doktor (kadın)|doctor (female)
 A1|das|Büro|Büros|ofis|office
@@ -1506,7 +1507,7 @@ B1|-|Jura||hukuk (bölümü)|law (subject)
 A2|der|Seemann|Seeleute|denizci|sailor
 A2|v|babysitten|hat gebabysittet|çocuk bakmak|to babysit
 B1|v|ausbilden|hat ausgebildet|yetiştirmek, eğitmek|to train`},
-{id:'interview',de:'Vorstellungsgespräch',tr:'İş görüşmesi',en:'Job interview',d:`B1|die|Bewerbung|Bewerbungen|iş başvurusu|job application|arbeit:Bewerbung
+{id:'interview',de:'Interview',tr:'İş görüşmesi',en:'Job interview',d:`B1|die|Bewerbung|Bewerbungen|iş başvurusu|job application|arbeit:Bewerbung
 B1|der|Lebenslauf|Lebensläufe|özgeçmiş|CV, résumé|arbeit:Lebenslauf
 B1|das|Vorstellungsgespräch|Vorstellungsgespräche|iş görüşmesi|job interview|arbeit:Vorstellungsgespräch
 B2|das|Unternehmen|Unternehmen|şirket, işletme|company, enterprise|arbeit:Unternehmen
@@ -2128,7 +2129,7 @@ B1|die|Spiegelung|Spiegelungen|yansıma|reflection
 B1|die|Ebenenreihenfolge|–|katman sırası|layer order
 B1|-|in den Vordergrund bringen||öne getirmek|to bring to front
 B1|-|in den Hintergrund stellen||arkaya göndermek|to send to back`},
-{id:'verkehr',de:'Fahrzeuge & Verkehr',tr:'Taşıtlar ve trafik',en:'Vehicles & traffic',d:`A1|das|Auto|Autos|araba|car
+{id:'verkehr',de:'Verkehr',tr:'Taşıtlar ve trafik',en:'Vehicles & traffic',d:`A1|das|Auto|Autos|araba|car
 A1|der|Bus|Busse|otobüs|bus
 A1|der|Zug|Züge|tren|train
 A1|das|Fahrrad|Fahrräder|bisiklet|bicycle
@@ -2243,7 +2244,7 @@ B1|v|entwerten|hat entwertet|(bileti) damgalamak|to validate (a ticket)
 B1|v|zusammenstoßen|ist zusammengestoßen|çarpışmak|to collide
 A2|v|trampen|ist getrampt|otostop yapmak|to hitchhike
 B1|v|sich verfahren|hat sich verfahren|(araçla) yolunu kaybetmek|to get lost (driving)|business:sich verfahren`},
-{id:'koerper',de:'Körper & Gesundheit',tr:'Vücut ve sağlık',en:'Body & health',d:`A1|der|Kopf|Köpfe|baş, kafa|head
+{id:'koerper',de:'Gesundheit',tr:'Vücut ve sağlık',en:'Body & health',d:`A1|der|Kopf|Köpfe|baş, kafa|head
 A1|die|Hand|Hände|el|hand
 A1|das|Auge|Augen|göz|eye
 A1|das|Ohr|Ohren|kulak|ear
@@ -2489,7 +2490,7 @@ A2|das|Kaufhaus|Kaufhäuser|büyük mağaza|department store
 A2|die|Großstadt|Großstädte|büyük şehir|city
 A2|die|Stadtrundfahrt|Stadtrundfahrten|şehir turu|city tour
 A2|die|Aula|Aulen|okul salonu|assembly hall`},
-{id:'einkaufen',de:'Einkaufen & Geld',tr:'Alışveriş ve para',en:'Shopping & money',d:`B1|das|Angebot|Angebote|teklif; indirimli ürün|offer
+{id:'einkaufen',de:'Einkaufen',tr:'Alışveriş ve para',en:'Shopping & money',d:`B1|das|Angebot|Angebote|teklif; indirimli ürün|offer
 A2|die|Bankleitzahl|Bankleitzahlen|banka kodu|bank code
 A2|das|Bargeld|–|nakit para|cash
 A2|der|Beleg|Belege|fiş, belge|receipt
@@ -3282,7 +3283,7 @@ B1|-|von Montag bis Freitag||pazartesiden cumaya kadar|Monday to Friday
 B1|-|vom 1. bis zum 5. Mai||1-5 Mayıs arası|from 1 to 5 May
 B1|-|bis zum 5. Mai||5 Mayıs'a kadar|until 5 May
 B1|-|ab dem 1. Mai||1 Mayıs'tan itibaren|from 1 May`},
-{id:'reisen',de:'Reisen & Urlaub',tr:'Seyahat ve tatil',en:'Travel & holidays',d:`A2|die|Ferienwohnung|Ferienwohnungen|tatil evi|holiday flat|zuhause:Ferienwohnung
+{id:'reisen',de:'Reisen',tr:'Seyahat ve tatil',en:'Travel & holidays',d:`A2|die|Ferienwohnung|Ferienwohnungen|tatil evi|holiday flat|zuhause:Ferienwohnung
 A2|das|Hotel|Hotels|otel|hotel|stadt:Hotel
 B1|die|Unterkunft|Unterkünfte|konaklama yeri|accommodation|stadt:Unterkunft
 A2|das|Reisebüro|Reisebüros|seyahat acentesi|travel agency|stadt:Reisebüro
@@ -3603,9 +3604,8 @@ A2|die|Bettwäsche|–|nevresim takımı|bed linen
 A2|v|plaudern|hat geplaudert|sohbet etmek|to chat
 B1|v|schmücken|hat geschmückt|süslemek|to decorate
 B1|v|vorziehen|hat vorgezogen|tercih etmek|to prefer`},
-{id:'gefuehle',de:'Gefühle & Beziehungen',tr:'Duygular ve ilişkiler',en:'Feelings & relationships',d:`A1|der|Freund|Freunde|arkadaş; erkek arkadaş|friend; boyfriend
+{id:'gefuehle',de:'Gefühle',tr:'Duygular ve ilişkiler',en:'Feelings & relationships',d:`A1|der|Freund|Freunde|arkadaş; erkek arkadaş|friend; boyfriend
 A1|die|Freundin|Freundinnen|arkadaş; kız arkadaş|friend; girlfriend
-A2|die|Liebe|–|aşk, sevgi|love
 A2|das|Gefühl|Gefühle|duygu, his|feeling
 A2|die|Angst|Ängste|korku|fear
 A2|das|Glück|–|şans; mutluluk|luck; happiness
@@ -3637,7 +3637,6 @@ A2|die|Freundschaft|Freundschaften|arkadaşlık|friendship
 A2|das|Heimweh|–|memleket özlemi|homesickness
 A2|die|Hoffnung|Hoffnungen|umut|hope
 A2|der|Humor|–|mizah|humour
-A2|der|Kuss|Küsse|öpücük|kiss
 A2|die|Langeweile|–|can sıkıntısı|boredom
 A2|die|Lust|–|istek, heves|desire, wish
 A2|der|Mut|–|cesaret|courage
@@ -3788,6 +3787,67 @@ A2|der|Deutsche|Deutschen|Alman (erkek)|German (m)
 A2|adj|türkisch||Türk, Türkçe|Turkish
 A2|adj|deutsch||Alman, Almanca|German
 A2|adj|europäisch||Avrupalı|European`},
+{id:'liebe',de:'Liebe',tr:'Aşk ve flört',en:'Love & flirting',d:`A2|der|Schatz|–|tatlım, hazinem|darling, treasure
+A2|die|Maus|–|tatlım (sevgi sözü)|sweetie (lit. mouse)
+A2|das|Bärchen|–|ayıcığım (sevgi sözü)|teddy bear (pet name)
+A2|-|Liebling||sevgilim|darling
+A2|-|Schatzi||tatlım|sweetheart
+B1|-|Hase||tavşanım (sevgi sözü)|bunny (pet name)
+B1|-|Spatz||serçem (sevgi sözü)|sparrow (pet name)
+A2|-|mein Herz||kalbim|my heart
+A1|-|Ich liebe dich.||Seni seviyorum.|I love you.
+A1|-|Ich hab dich lieb.||Seni çok seviyorum (sevgiyle).|I love you (warm, also for family)
+A2|-|Ich mag dich.||Senden hoşlanıyorum.|I like you.
+A2|-|Ich vermisse dich.||Seni özledim.|I miss you.
+A2|-|Du fehlst mir.||Seni özlüyorum.|I miss you.
+A2|-|Ich denke an dich.||Seni düşünüyorum.|I'm thinking of you.
+A2|-|Du bist süß.||Çok tatlısın.|You're sweet.
+A2|-|Du bist wunderschön.||Çok güzelsin.|You're beautiful.
+A2|-|Du siehst toll aus.||Harika görünüyorsun.|You look great.
+A2|-|Du hast schöne Augen.||Gözlerin çok güzel.|You have beautiful eyes.
+A2|-|Du hast ein schönes Lächeln.||Gülüşün çok güzel.|You have a beautiful smile.
+A2|-|Dein Stil gefällt mir sehr.||Tarzını çok beğeniyorum.|I really like your style.
+A2|-|Das steht dir gut.||Bu sana çok yakışmış.|That suits you.
+A2|-|Du riechst gut.||Çok güzel kokuyorsun.|You smell nice.
+B1|-|Du bist mir wichtig.||Benim için önemlisin.|You're important to me.
+B1|-|Ich bin verliebt in dich.||Sana aşığım.|I'm in love with you.
+B1|-|Ich fühle mich wohl mit dir.||Seninle kendimi iyi hissediyorum.|I feel good with you.
+B1|-|Mit dir ist alles schöner.||Seninle her şey daha güzel.|Everything is better with you.
+A2|-|Was magst du?||Neleri seversin?|What do you like?
+A2|-|Trinkst du gern Wein?||Şarap sever misin?|Do you like wine?
+A2|-|Was machst du gern in deiner Freizeit?||Boş zamanında ne yapmayı seversin?|What do you like doing in your free time?
+A2|-|Hast du heute Abend Zeit?||Bu akşam vaktin var mı?|Are you free tonight?
+A2|-|Darf ich dich einladen?||Seni davet edebilir miyim? (ben ısmarlayayım)|May I treat you?
+A2|-|Möchtest du etwas trinken?||Bir şey içmek ister misin?|Would you like something to drink?
+A2|-|Wollen wir zusammen essen gehen?||Birlikte yemeğe çıkalım mı?|Shall we go out to eat together?
+A2|-|Kann ich deine Nummer haben?||Numaranı alabilir miyim?|Can I have your number?
+B1|-|Sehen wir uns wieder?||Tekrar görüşecek miyiz?|Will we see each other again?
+B1|-|Ich hatte einen schönen Abend mit dir.||Seninle çok güzel bir akşam geçirdim.|I had a lovely evening with you.
+A2|-|Schlaf gut!||İyi uykular!|Sleep well!
+A2|-|Träum was Schönes!||Güzel rüyalar!|Sweet dreams!
+A2|-|Ich freue mich auf dich.||Seni görmeyi dört gözle bekliyorum.|I'm looking forward to seeing you.
+A2|-|Kuss!||Öpücük!|Kiss! (end of message)
+A2|das|Date|Dates|randevu, buluşma|date
+A2|der|Flirt|Flirts|flört|flirt
+A2|v|flirten|hat geflirtet|flört etmek|to flirt
+B1|v|kuscheln|hat gekuschelt|sarılıp yatmak|to cuddle
+A2|die|Umarmung|Umarmungen|sarılma|hug
+B1|die|Liebe auf den ersten Blick|–|ilk görüşte aşk|love at first sight
+B1|der|Jahrestag|Jahrestage|yıl dönümü|anniversary
+B1|der|Valentinstag|Valentinstage|Sevgililer Günü|Valentine's Day
+A2|adj|charmant||çekici, sevimli|charming
+B1|adj|attraktiv||çekici|attractive
+B1|adj|zärtlich||şefkatli|tender, affectionate
+B1|adj|eifersüchtig||kıskanç|jealous
+A2|die|Liebe|–|aşk, sevgi|love|gefuehle:Liebe
+A2|der|Kuss|Küsse|öpücük|kiss|gefuehle:Kuss
+A2|v|küssen|hat geküsst|öpmek|to kiss|verben:küssen
+A2|v|umarmen|hat umarmt|sarılmak|to hug|verben:umarmen
+A2|v|sich verlieben|hat sich verliebt|âşık olmak|to fall in love|verben:sich verlieben
+A2|v|vermissen|hat vermisst|özlemek|to miss|verben:vermissen
+A1|adj|süß||tatlı|sweet|adjektive:süß
+A2|adj|treu||sadık|loyal|adjektive:treu
+A2|adj|verliebt||âşık|in love|adjektive:verliebt`},
 {id:'wissen',de:'Allgemeinwissen',tr:'Genel kültür',en:'General knowledge',d:`A2|-|Friedrich Merz||Almanya Başbakanı (CDU)|
 A2|-|Frank-Walter Steinmeier||Cumhurbaşkanı (Mart 2027'ye kadar)|
 B1|-|Lars Klingbeil||Başbakan yardımcısı, Maliye Bakanı|
@@ -3870,7 +3930,7 @@ B1|-|Graf Zeppelin||zeplinin mucidi (Friedrichshafen)|
 B1|-|1952||Baden-Württemberg eyaletinin kuruluşu|
 B1|-|"Wir können alles. Außer Hochdeutsch."||BW'nin ünlü reklam sloganı (Şivemiz var ama her şeyi yaparız)|
 B1|-|Schwäbisch||Baden-Württemberg'de konuşulan Alman lehçesi|`},
-{id:'politik',de:'Bürokratie & Politik',tr:'Bürokrasi ve siyaset',en:'Bureaucracy & politics',d:`B1|die|Behörde|Behörden|resmi daire|public authority|stadt:Behörde
+{id:'politik',de:'Bürokratie',tr:'Bürokrasi ve siyaset',en:'Bureaucracy & politics',d:`B1|die|Behörde|Behörden|resmi daire|public authority|stadt:Behörde
 B1|das|Amt|Ämter|resmi daire, makam|office, authority|stadt:Amt
 B1|die|Botschaft|Botschaften|büyükelçilik; mesaj|embassy; message|stadt:Botschaft
 B1|das|Konsulat|Konsulate|konsolosluk|consulate|stadt:Konsulat
@@ -4514,7 +4574,6 @@ A2|v|kopieren|hat kopiert|kopyalamak|to copy
 A2|v|korrigieren|hat korrigiert|düzeltmek|to correct
 A2|v|kriegen|hat gekriegt|almak|to get
 B1|v|kritisieren|hat kritisiert|eleştirmek|to criticise
-A2|v|küssen|hat geküsst|öpmek|to kiss
 A2|v|lächeln|hat gelächelt|gülümsemek|to smile
 A1|v|lachen|hat gelacht|gülmek|to laugh
 A2|v|landen|ist gelandet|inmek (uçak)|to land
@@ -4659,7 +4718,6 @@ A2|v|überraschen|hat überrascht|şaşırtmak|to surprise
 B1|v|überreden|hat überredet|ikna etmek|to persuade
 A2|v|übersetzen|hat übersetzt|çevirmek|to translate
 A2|v|überweisen|hat überwiesen|havale etmek; sevk etmek|to transfer; to refer
-A2|v|umarmen|hat umarmt|sarılmak|to hug
 A2|v|sich umdrehen|hat sich umgedreht|arkasına dönmek|to turn around
 B1|v|umgehen|ist umgegangen|davranmak, başa çıkmak|to deal with, handle
 A2|v|umtauschen|hat umgetauscht|değiştirmek (ürün)|to exchange
@@ -4693,9 +4751,7 @@ A2|v|verlängern|hat verlängert|uzatmak|to extend
 A2|v|verlassen|hat verlassen|terk etmek|to leave
 B1|v|sich verlaufen|hat sich verlaufen|yolunu kaybetmek|to get lost
 A2|v|sich verletzen|hat sich verletzt|yaralanmak|to injure oneself
-A2|v|sich verlieben|hat sich verliebt|âşık olmak|to fall in love
 A1|v|vermieten|hat vermietet|kiraya vermek|to rent out
-A2|v|vermissen|hat vermisst|özlemek|to miss
 B1|v|vermuten|hat vermutet|tahmin etmek|to suppose
 B1|v|verpacken|hat verpackt|paketlemek|to pack, wrap
 A2|v|verpassen|hat verpasst|kaçırmak|to miss
@@ -4919,7 +4975,7 @@ B1|v|sich bessern|hat gebessert|düzelmek|to improve
 B1|v|lehren|hat gelehrt|öğretmek|to teach
 A2|v|Lust haben|hat Lust gehabt|canı istemek|to feel like
 B1|v|ahnen|hat geahnt|sezmek|to suspect`},
-{id:'klein',de:'Kleine Wörter',tr:'Küçük kelimeler (edat, bağlaç, zarf)',en:'Little words (prepositions, conjunctions, adverbs)',d:`A1|-|aber||ama, fakat|but|mix:aber
+{id:'klein',de:'Konj. & Präp.',tr:'Küçük kelimeler (edat, bağlaç, zarf)',en:'Little words (prepositions, conjunctions, adverbs)',d:`A1|-|aber||ama, fakat|but|mix:aber
 B1|-|abwärts||aşağı doğru|downwards|mix:abwärts
 A1|-|allein||yalnız, tek başına|alone|mix:allein
 B1|-|allerdings||ancak, gerçi|however, though|mix:allerdings
@@ -5255,6 +5311,70 @@ A2|-|das Dutzend||düzine|dozen|mix:das Dutzend
 A2|-|dort drüben||şurada, karşıda|over there|mix:dort drüben
 A2|-|hin und zurück||gidiş dönüş|there and back, return|mix:hin und zurück
 A2|-|außer Betrieb||arızalı, çalışmıyor|out of order|mix:außer Betrieb`},
+{id:'vprep',de:'Verben mit P.',tr:'Edatlı fiiller',en:'Verbs with prepositions',d:`A2|-|warten auf + Akk.||-i beklemek|to wait for
+A2|-|denken an + Akk.||-i düşünmek|to think of
+A2|-|sprechen mit + Dat.||biriyle konuşmak|to talk to/with sb
+A2|-|sprechen über + Akk.||bir şey hakkında konuşmak|to talk about sth
+A2|-|sich interessieren für + Akk.||bir şeyle ilgilenmek|to be interested in
+A2|-|sich bedanken bei + Dat.||birine teşekkür etmek|to thank sb
+A2|-|sich bedanken für + Akk.||bir şey için teşekkür etmek|to thank for sth
+A2|-|sich freuen auf + Akk.||(gelecekteki şeyi) dört gözle beklemek|to look forward to
+A2|-|sich freuen über + Akk.||(olmuş bir şeye) sevinmek|to be happy about
+B1|-|teilnehmen an + Dat.||bir şeye katılmak|to take part in
+B1|-|lernen über + Akk.||bir konu hakkında bilgi edinmek|to learn about
+B1|-|lernen mit + Dat.||biriyle ders çalışmak|to study with sb
+B1|-|lernen aus + Dat.||bir şeyden ders çıkarmak|to learn from (a mistake)
+A2|-|fragen nach + Dat.||bir şeyi sormak|to ask about/for
+A2|-|antworten auf + Akk.||bir şeye cevap vermek|to answer (sth)
+A2|-|bitten um + Akk.||bir şeyi rica etmek|to ask for
+A2|-|sich kümmern um + Akk.||bir şeyle ilgilenmek, bakmak|to take care of
+A2|-|sich erinnern an + Akk.||bir şeyi hatırlamak|to remember
+A2|-|sich gewöhnen an + Akk.||bir şeye alışmak|to get used to
+A2|-|sich ärgern über + Akk.||bir şeye kızmak|to be annoyed about
+A2|-|sich beschweren über + Akk.||bir şeyden şikâyet etmek|to complain about
+A2|-|sich entschuldigen bei + Dat.||birinden özür dilemek|to apologise to sb
+A2|-|sich entschuldigen für + Akk.||bir şey için özür dilemek|to apologise for sth
+A2|-|sich treffen mit + Dat.||biriyle buluşmak|to meet up with
+A2|-|sich verabreden mit + Dat.||biriyle sözleşmek, randevulaşmak|to arrange to meet
+A2|-|telefonieren mit + Dat.||biriyle telefonda konuşmak|to phone sb
+A2|-|helfen bei + Dat.||bir konuda yardım etmek|to help with
+A2|-|gehören zu + Dat.||-e ait olmak, -in parçası olmak|to belong to, be part of
+A2|-|passen zu + Dat.||-e uymak|to go with, match
+A2|-|einladen zu + Dat.||-e davet etmek|to invite to
+A2|-|sich anmelden für + Akk.||-e kaydolmak|to register for
+B1|-|sich bewerben um + Akk.||bir işe başvurmak|to apply for
+B1|-|sich bewerben bei + Dat.||bir şirkete başvurmak|to apply to (a company)
+B1|-|sich vorbereiten auf + Akk.||-e hazırlanmak|to prepare for
+B1|-|sich konzentrieren auf + Akk.||-e odaklanmak|to concentrate on
+B1|-|sich verlassen auf + Akk.||-e güvenmek|to rely on
+B1|-|sich entscheiden für + Akk.||-i seçmek, karar vermek|to decide on
+B1|-|sich beschäftigen mit + Dat.||bir şeyle uğraşmak|to deal with, occupy oneself with
+B1|-|sich unterhalten über + Akk.||bir şey hakkında sohbet etmek|to chat about
+B1|-|sich sorgen um + Akk.||birini merak etmek, endişelenmek|to worry about
+B1|-|Angst haben vor + Dat.||-den korkmak|to be afraid of
+B1|-|träumen von + Dat.||-i hayal etmek|to dream of
+B1|-|erzählen von + Dat.||-den bahsetmek|to tell about
+B1|-|halten von + Dat.||hakkında düşünmek (fikir)|to think of (opinion)
+B1|-|abhängen von + Dat.||-e bağlı olmak|to depend on
+B1|-|bestehen aus + Dat.||-den oluşmak|to consist of
+B1|-|bestehen auf + Akk.||-de ısrar etmek|to insist on
+B1|-|achten auf + Akk.||-e dikkat etmek|to pay attention to
+B1|-|aufpassen auf + Akk.||-e göz kulak olmak|to look after, watch
+B1|-|sich verlieben in + Akk.||-e aşık olmak|to fall in love with
+B1|-|zweifeln an + Dat.||-den şüphe etmek|to doubt
+B1|-|sich beteiligen an + Dat.||-e katılmak, katkıda bulunmak|to participate in
+B1|-|leiden an/unter + Dat.||-den muzdarip olmak|to suffer from
+B1|-|sich einsetzen für + Akk.||için çaba göstermek|to stand up for
+B1|-|sich wenden an + Akk.||-e başvurmak (birine)|to turn to, contact
+B1|-|sich informieren über + Akk.||hakkında bilgi almak|to find out about
+B1|-|diskutieren über + Akk.||hakkında tartışmak|to discuss
+B1|-|sich streiten mit + Dat.||biriyle tartışmak, kavga etmek|to argue with
+B1|-|sich streiten über + Akk.||bir şey yüzünden tartışmak|to argue about
+B1|-|sich verstehen mit + Dat.||biriyle iyi anlaşmak|to get on with
+B1|-|anfangen mit + Dat.||-e başlamak|to start with
+B1|-|aufhören mit + Dat.||-i bırakmak|to stop (doing)
+B1|-|rechnen mit + Dat.||-i beklemek, hesaba katmak|to expect, count on
+B1|-|gratulieren zu + Dat.||-i kutlamak|to congratulate on`},
 {id:'adjektive',de:'Adjektive',tr:'Sıfatlar',en:'Adjectives',d:`A1|adj|groß|größer|büyük; uzun boylu|big; tall
 A1|adj|klein|kleiner|küçük|small
 A1|adj|gut|besser|iyi|good
@@ -5561,7 +5681,6 @@ B1|adj|strafbar||cezalı, suç teşkil eden|punishable
 A2|adj|streng||katı, sert|strict
 B1|adj|stumm||dilsiz, sessiz|mute
 B1|adj|süchtig||bağımlı|addicted
-A1|adj|süß||tatlı|sweet
 A2|adj|sympathisch||sevimli|likeable
 B1|adj|taub||sağır|deaf
 A2|adj|technisch||teknik|technical
@@ -5572,7 +5691,6 @@ B1|adj|tolerant||hoşgörülü|tolerant
 A1|adj|toll||harika|great
 A2|adj|tot||ölü|dead
 A2|adj|traditionell||geleneksel|traditional
-A2|adj|treu||sadık|loyal
 A2|adj|trocken||kuru|dry
 A2|adj|typisch||tipik|typical
 B1|adj|üblich||olağan|usual
@@ -5590,7 +5708,6 @@ B1|adj|verdächtig||şüpheli|suspicious
 B1|adj|vergeblich||boşuna|in vain
 B1|adj|vergnügt||neşeli|cheerful
 A2|adj|verheiratet||evli|married
-A2|adj|verliebt||âşık|in love
 B1|adj|vernünftig||mantıklı|sensible
 B1|adj|verpflichtet||yükümlü|obliged
 A2|adj|verrückt||deli|crazy
@@ -5919,7 +6036,7 @@ function front(x){
   const wd=`<div class="word" lang="de" style="--n:${Math.max(x.w.length,5)}">${esc(x.w)}</div>`;
   if(x.a==='v')return `<span class="tag v">Verb</span>${wd}${x.p?'<div class="pl">Perfekt: '+esc(x.p)+'</div>':''}`;
   if(x.a==='adj')return `<span class="tag adj">Adj.</span>${wd}${x.p&&x.p!=='–'?'<div class="pl">Komparativ: '+esc(x.p)+'</div>':''}`;
-  if(x.a==='-')return wd;
+  if(x.a==='-'){const m=x.w.match(/^(.*?) \+ (Akk|Dat)\.$/);if(m)return `<span class="tag ${m[2].toLowerCase()}">${m[2]}.</span><div class="word" lang="de" style="--n:${Math.max(m[1].length,5)}">${esc(m[1])}</div>`;return wd}
   const pl=!x.p?'':x.p==='–'?'kein Plural':x.p==='Pl'?'nur Plural':'die '+esc(x.p);
   return `<div class="art ${x.a}">${x.a}</div>${wd}${pl?'<div class="pl">Pl.: '+pl+'</div>':''}`;
 }
