@@ -104,7 +104,9 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .rows .act .y{background:var(--gY)}.rows .act .r{background:var(--gR)}
 .note{font-size:13.5px;color:var(--mute);margin:0}
 /* quiz page */
-.quiz{max-width:640px;margin:8px auto 0}
+.quiz{margin:8px auto 0}
+#quizMode,#sPlay,#fPlay,#xPlay,#sEnd{max-width:640px;margin-inline:auto}
+body.nofab .fab{display:none}
 .qcard{background:var(--paper);border-radius:18px;box-shadow:0 16px 36px -18px #0009,0 2px 6px #0002;min-height:320px;display:flex;flex-direction:column}
 .qtop{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 14px Archivo,sans-serif;color:var(--mute)}
 .qbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 20px 28px;text-align:center}
@@ -148,7 +150,8 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .sx{flex:none;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:0;background:var(--panel);color:var(--ink);display:grid;place-items:center}
 .shead{margin-bottom:12px}.stitle{font:800 30px Archivo,sans-serif;margin:0 0 12px}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.srow .slv{margin:0}
-.gpick{position:relative}
+.gpick{position:relative}.sbtns{display:flex;gap:8px}
+.mixb{background:var(--panel);color:var(--ink)}.mixb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .gplay{width:46px;height:46px;min-height:0;padding:0;border:0;border-radius:999px;background:var(--acc);color:var(--accInk);display:grid;place-items:center}
 .gplay svg{margin-inline-start:3px}.gplay[aria-expanded=true]{transform:scale(.94)}
 .gmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:20;background:var(--paper);border-radius:16px;padding:6px;min-width:170px;box-shadow:0 18px 40px -14px #000b,0 2px 6px #0002;display:grid;gap:2px}
@@ -427,8 +430,8 @@ header{position:relative}
   <div id="sortMode">
     <div class="sstart" id="sStart">
       <h2 class="stitle">Nomen</h2>
-      <div class="srow"><div class="seg slv" id="sLvls" role="group" aria-label="Levels"><button data-l="A1">A1</button><button data-l="A2">A2</button><button data-l="B1">B1</button><button data-l="B2">B2</button></div><div class="gpick"><button class="gplay" id="gPlay" aria-label="Spiel wählen" aria-haspopup="true" aria-expanded="false" title="Spielen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button>
-      <div class="gmenu" id="gMenu" hidden><button id="sGo"><b>Artikel Quiz</b></button><button id="fGo"><b>Wortregen</b></button><button data-x="swipe"><b>Richtig oder falsch?</b></button><button data-x="plural"><b>Plural-Jagd</b></button></div></div></div>
+      <div class="srow"><div class="seg slv" id="sLvls" role="group" aria-label="Levels"><button data-l="A1">A1</button><button data-l="A2">A2</button><button data-l="B1">B1</button><button data-l="B2">B2</button></div><div class="sbtns"><button class="gplay" id="sMix" aria-label="Mischen" title="Mischen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.2-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.2 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></button><div class="gpick"><button class="gplay" id="gPlay" aria-label="Spiel wählen" aria-haspopup="true" aria-expanded="false" title="Spielen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button>
+      <div class="gmenu" id="gMenu" hidden><button id="sGo"><b>Artikel Quiz</b></button><button id="fGo"><b>Wortregen</b></button><button data-x="swipe"><b>Richtig oder falsch?</b></button><button data-x="plural"><b>Plural-Jagd</b></button></div></div></div></div>
       <h3 class="slh">Deine Nomen <small id="sCnt"></small></h3>
       <ul class="sgrid" id="sGrid"></ul>
     </div>
@@ -7913,9 +7916,10 @@ function sortPool(){
   return greenNouns()}
 const MINW=4;
 function needMore(n,what){if(n>=MINW)return false;toast(`Du brauchst mindestens ${MINW} gelernte ${what} (grün) für dieses Spiel.`,true);return true}
+let nounMix=null;
 function sortIntro(){if(gHost!=='quiz')mountGame('quiz');document.body.classList.remove('playing');stopSort();stopFall();xStop();$('xPlay').hidden=true;$('sStart').hidden=false;$('sPlay').hidden=true;$('fPlay').hidden=true;$('sEnd').hidden=true;
   for(const b of $('sLvls').children)b.setAttribute('aria-pressed',lvls.has(b.dataset.l));
-  const g=greenNouns().sort((a,b)=>a.w.localeCompare(b.w,'de'));
+  const g=greenNouns().sort(nounMix?(a,b)=>(nounMix.get(a.k)??0)-(nounMix.get(b.k)??0):(a,b)=>a.w.localeCompare(b.w,'de'));
   $('sCnt').textContent=g.length||'';
   $('sGrid').innerHTML=g.length?g.map(x=>`<li class="${x.a}"><button class="sfl" aria-label="${x.a} ${esc(x.w)} umdrehen"><span class="fr"><span class="a ${x.a}">${x.a}</span><span class="w" lang="de">${esc(x.w)}</span></span><span class="bk">${esc(x.tr||'')}</span></button></li>`).join('')
     :`<li class="empty">Noch keine Nomen gelernt. Markiere Nomen auf der Karten-Seite grün, dann kannst du hier spielen.</li>`}
@@ -8219,6 +8223,7 @@ function endSort(){
 $('sGrid').addEventListener('click',e=>{const b=e.target.closest('.sfl');if(b)b.classList.toggle('on')});
 $('sLvls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;
   if(lvls.has(l)&&lvls.size>1)lvls.delete(l);else lvls.add(l);save();sortIntro()});
+$('sMix').onclick=()=>{nounMix=new Map(greenNouns().map(x=>[x.k,Math.random()]));sortIntro();const i=$('sMix').querySelector('svg');i.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:450,easing:'ease-out'})};
 $('sGo').onclick=()=>{closeG();startSort()};$('sBack').onclick=leaveGame;$('sX').onclick=sortIntro;
 $('sBoxes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sortAnswer(b.dataset.g)});
 /* drag the word card onto a box */
@@ -8235,7 +8240,7 @@ $('sBoxes').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 
 /* ---------- pages ---------- */
 function route(){
-  const v=view();closeMenu();if(gHost!=='quiz'){xStop();$('xPlay').hidden=$('sEnd').hidden=true;mountGame('quiz');document.body.classList.remove('playing')}
+  const v=view();document.body.classList.toggle('nofab',v!=='cards');closeMenu();if(gHost!=='quiz'){xStop();$('xPlay').hidden=$('sEnd').hidden=true;mountGame('quiz');document.body.classList.remove('playing')}
   $('vCards').hidden=v!=='cards';$('vQuiz').hidden=v!=='quiz';$('vLib').hidden=v!=='lib';$('vVerbs').hidden=v!=='verbs';
   $('cats').hidden=$('bar').hidden=v!=='cards';
   $('trays').hidden=v!=='cards';
