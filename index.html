@@ -46,13 +46,26 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .cats button span{font-size:11px;color:var(--mute);font-weight:500}
 .cats button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
 .cats button[aria-pressed=true] span{color:inherit;opacity:.8}
-.mfilt{display:none}.bar.person .mfilt{display:none!important}
+.mfilt{display:none}
+.mplay,.appl{display:none}
+@media(max-width:560px){
+  .cats .crow:first-child .clab{display:none}
+  .cats .crow:has(.person){display:none}
+  .kpick{display:none!important}
+  .appl:not([hidden]){display:block}.appl-b{display:flex;flex-wrap:wrap;gap:8px}
+  .appl-b button{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);font:700 14px Archivo,sans-serif;color:var(--ink)}
+  .appl-b button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+  .mplay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 76px}
+  .mplay button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 6px;border:0;border-radius:16px;background:var(--ink);color:var(--bg);font:800 14px Archivo,sans-serif;white-space:nowrap}
+  .mplay button svg{flex:none}
+  #bar.person~* .mplay{display:none}
+}.bar.person .mfilt{display:none!important}
 @media(max-width:560px){
   #bar{position:relative;flex-wrap:nowrap;gap:8px}
   #bar .mfilt{min-width:0}#mStB{min-width:0;max-width:100%}#mStB b{min-width:0}#mStB b span{overflow:hidden;text-overflow:ellipsis}
   .mfilt{display:flex;margin-inline-start:auto;order:2}.bar #lvls{order:1;flex-shrink:0;flex-wrap:nowrap}
-  .mfilt #mStB{display:flex;align-items:center;gap:5px;min-height:42px;padding:0 10px 0 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);font:700 14px Archivo,sans-serif;color:var(--ink);white-space:nowrap}
-  .mfilt #mStB b{display:flex;align-items:center;gap:6px}.mfilt #mStB b span{font-weight:700}
+  .mfilt #mStB{display:flex;align-items:center;gap:3px;min-height:42px;padding:0 8px 0 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);font:700 14px Archivo,sans-serif;color:var(--ink);white-space:nowrap}
+  .mfilt #mStB b{display:flex;align-items:center;gap:4px}.mfilt #mStB b span{font-weight:700}
   .mfilt #mStB[aria-expanded=true]{background:var(--ink);color:var(--bg)}
   .mfilt #mStB[aria-expanded=true] .chev{transform:rotate(180deg)}
   .bar .trays{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:30;flex-direction:column;align-items:stretch;gap:4px;margin:0;padding:6px;background:var(--paper);border-radius:16px;box-shadow:0 18px 40px -14px #000b,0 2px 6px #0002}
@@ -496,6 +509,7 @@ header{position:relative}
 <section id="vCards">
   <div class="pstats" id="pstats" hidden></div>
   <div class="pwrap" id="pwrap"><h3 class="pwT" id="pwT" hidden></h3><div class="grid" id="grid"></div></div>
+  <div class="mplay" id="mPlay"><button data-m="day"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Heute</button><button data-m="rep"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Wiederholen</button><button data-m="new"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Lernen</button></div>
 </section>
 </div>
 
@@ -597,6 +611,7 @@ header{position:relative}
   <h2 id="acctT"></h2>
   <p id="acctSt" style="margin:0"></p>
   <form id="renF" autocomplete="off" style="display:flex;gap:8px;align-items:end"><label style="flex:1">Name ändern<input id="renN" maxlength="20" placeholder="z. B. Ahmet"></label><button type="submit">Ändern</button></form>
+  <div class="appl" id="acctPplW"><h3 style="margin:6px 0">Leute</h3><div class="appl-b" id="acctPpl"></div></div>
   <p id="syncLine" class="note" style="margin:0"></p>
   <button type="button" id="restoreBtn" hidden></button>
   <div id="admBox" hidden><h3 style="margin:6px 0">Anfragen</h3><ul class="plist" id="rlist"></ul><h3 style="margin:6px 0">Spieler</h3><ul class="plist" id="plist"></ul></div>
@@ -8057,17 +8072,23 @@ function mMark(x,kind,right,extra){if(!x||S[x.k]!=='g'||!kind)return;const m=mOf
 const today=()=>new Date().toISOString().slice(0,10);
 /* one answer about green word x. res: {rep/type/art: true|false}; pts: points for a right answer.
    returns the change of the bar (+1 / -1 / 0), or 'grey' when the word dropped back to grey */
-function mAns(x,res,kind,extra,pts){if(!x||S[x.k]!=='g')return 0;
+function mAns(x,res,kind,extra,pts,pen){if(!x||S[x.k]!=='g')return 0;
   const right=Object.values(res).every(v=>v!==false),m=mOf(x),before=lvOf(x),now=Date.now();
+  /* sentences, Sprüche, Kultur… can't be typed: their meaning choice is worth 8 instead of 2 */
+  if(kind==='choose'&&!typable(x))pts=8;
   mMark(x,kind,right,extra);
   if(right){
-    if(m.day!==today()){m.day=today();m.dn=0}
-    const f=m.dn<2?1:m.dn<4?.5:0;m.dn++;
+    /* daily point budget per word: full value up to 12 points a day, half value up to 20, then nothing */
+    if(m.day!==today()){m.day=today();m.dp=0}
+    let raw=pts||2,gain=0,E=m.dp||0;
+    if(E<12){const t=Math.min(raw,12-E);gain+=t;E+=t;raw-=t}
+    if(raw>0&&E<20){const t=Math.min(raw/2,20-E);gain+=t;E+=t}
+    m.dp=E;delete m.dn;
     if(res.type===true&&typable(x))m.tc=(m.tc||0)+1;
     const cap=typable(x)&&(m.tc||0)<TYPE_GATE?79.5:100;
-    m.sc=Math.min(Math.max(m.sc,Math.min(cap,m.sc+(pts||2)*f)),100);m.sc=Math.round(m.sc*10)/10;
+    m.sc=Math.min(Math.max(m.sc,Math.min(cap,m.sc+gain)),100);m.sc=Math.round(m.sc*10)/10;
   }else{
-    m.sc=Math.round((m.sc-(pts||2)/2)*10)/10;
+    m.sc=Math.round((m.sc-(pen!=null?pen:(pts||2)/2))*10)/10;
     if(m.sc<20){delete M[x.k];mDirty.add(x.k);S[x.k]='y';save();mSave();
       if(fb&&fb.pushM&&me)fb.pushM(pid(me),me,{[x.k]:null}).catch(()=>{});return 'grey'}
   }
@@ -8315,7 +8336,7 @@ function swNext(){
   c.onpointerup=c.onpointercancel=e=>{if(!d)return;const dx=e.clientX-d.x;d=null;if(Math.abs(dx)>70)swAns(dx>0);else c.style.transform=''};
 }
 function swAns(yes){
-  const c=xg.cur;if(!c||c.busy)return;c.busy=true;const right=yes===c.truth,el=$('swC');mAns(c.x,{art:right},'art',null,2);
+  const c=xg.cur;if(!c||c.busy)return;c.busy=true;const right=yes===c.truth,el=$('swC');mAns(c.x,{art:right},'art',null,2,2);
   xScore(right,c.x,c.x);
   if(right){el.classList.add('ok','fly');el.style.transform=`translateX(${yes?320:-320}px) rotate(${yes?20:-20}deg)`;xg.nt=setTimeout(xg.dead?xEnd:swNext,260)}
   else{el.style.transform='';el.classList.add('bad');el.insertAdjacentHTML('beforeend',`<span class="fix">${A(c.x.a)} ${esc(c.x.w)}</span>`);xg.nt=setTimeout(xg.dead?xEnd:swNext,1100)}
@@ -8546,8 +8567,7 @@ function tNext(){
     B.innerHTML=`<div class="tsplit"><div class="tq ${noun?x.a:''}"><div class="big" lang="de">${de}</div></div><div class="tq tback"><div class="trm" lang="tr">${esc(x.tr||'')}</div>${x.en?`<div class="m" lang="en">${esc(x.en)}</div>`:''}</div></div><div class="tbtns one"><button class="yes" id="tOk">Weiter</button></div>`;
     $('tOk').onclick=()=>{tg.i++;tNext()};$('tOk').focus();return}
   if(it.k==='choose'||it.k==='choose3'){
-    const pool=uniq(W.filter(y=>y.tr&&y.tr!==x.tr&&y.a===x.a&&y.k!==x.k));const opts=[x.tr],N=it.k==='choose3'?3:4;
-    while(opts.length<N&&pool.length){const y=pool.splice(Math.random()*pool.length|0,1)[0];if(!opts.includes(y.tr))opts.push(y.tr)}
+    const N=it.k==='choose3'?3:4,opts=meaningOpts(x,N);
     opts.sort(()=>Math.random()-.5);
     B.innerHTML=`<div class="tq ${noun?x.a:''}"><span class="lbl">${it.mix?(S[x.k]==='r'?'Rote Karte':S[x.k]==='y'?'Graue Karte':'Fehler · Bedeutung'):'Was bedeutet das?'}</span><div class="big" lang="de">${de}</div></div><div class="tbtns opts">${opts.map(o=>`<button data-o="${esc(o)}" lang="tr">${esc(o)}</button>`).join('')}</div>`;
     B.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||it.done)return;it.done=true;const right=b.dataset.o===x.tr;
@@ -8594,6 +8614,12 @@ function tNext(){
     for(const o of $('tArt').children)if(o.dataset.g===x.a)o.classList.add('ok');if(!right)b.classList.add('bad');
     const ch=mAns(x,{art:right},'art',null,3);solved($('tQ'),de,x.tr,right,'tq '+x.a);tAfter(it,right,ch,right?700:1900)};
 }
+/* wrong meanings to choose from: same category (and word type) first, so the choice isn't too easy */
+function meaningOpts(x,N){const opts=[x.tr],ok=y=>y.tr&&y.tr!==x.tr&&y.k!==x.k&&!opts.includes(y.tr);
+  const tiers=[y=>y.cat===x.cat&&y.a===x.a,y=>y.cat===x.cat,y=>y.a===x.a,()=>true];
+  for(const t of tiers){if(opts.length>=N)break;const pool=uniq(W.filter(y=>ok(y)&&t(y)));
+    while(opts.length<N&&pool.length){const y=pool.splice(Math.random()*pool.length|0,1)[0];if(!opts.includes(y.tr))opts.push(y.tr)}}
+  return opts}
 const chTag=ch=>'';const chTagOld=ch=>ch==='grey'?'':ch>0?'<div class="tup">▲ eine Stufe höher</div>':ch<0?'<div class="tdown">▼ eine Stufe tiefer</div>':'';
 function tAfter(it,right,ch,ms){
   tg.n++;if(right)tg.ok++;else if(!tg.wrong.includes(it.x))tg.wrong.push(it.x);if(ch>0)tg.up++;if(ch<0||ch==='grey')tg.down++;
@@ -8620,6 +8646,7 @@ $('tLvs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=b.
   try{localStorage.setItem('wk_learnlv',JSON.stringify([...LLV]))}catch(e){}drawLLV()};
 $('tPkGo').onclick=()=>{tStart('new')};
 $('tPkX').onclick=()=>{tPicking=false;$('tPick').hidden=true;document.body.classList.remove('playing');location.hash='karten'};
+$('mPlay').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goPractice(b.dataset.m)});
 $('kDay').onclick=()=>goPractice('day');$('kRep').onclick=()=>goPractice('rep');$('kNew').onclick=()=>goPractice('new');
 $('tX').onclick=()=>{const g=tg;tg=null;document.body.classList.remove('playing');if(g&&g.mode==='new'){const seen=g.q.slice(0,g.i).filter(o=>o.k==='see').map(o=>o.x);for(const x of seen)NEWQ[x.k]=Date.now();mSave()}location.hash='karten'};
 
@@ -8680,6 +8707,8 @@ function renderMe(){
   if(!$('acct').hidden)renderAcct();
 }
 function renderAcct(){
+  {const rows=$('cats').querySelectorAll('.crow');const pr=[...rows].find(r=>r.querySelector('.person'));
+   $('acctPpl').innerHTML=pr?pr.querySelector('.cscroll').innerHTML:'';$('acctPplW').hidden=!pr}
   $('acctT').textContent=me||'Name';
   $('acctSt').textContent=!fb?'Offline: words you add are saved on this device only.':approved()?'Approved – you can add words.':'Waiting for approval by the admin. You can still practise.';
   $('renN').value=me;
@@ -8715,6 +8744,8 @@ $('restoreBtn').onclick=()=>{let b=null;try{b=JSON.parse(localStorage.getItem('w
   let n=0;for(const k in b.s)if(OKS.includes(b.s[k])&&!(k in S)){S[k]=b.s[k];n++}
   save();toast(n+' Markierungen wiederhergestellt.');renderAcct();if(view()==='cards')fill();else refreshViews()};
 $('acctClose').onclick=()=>{$('acct').hidden=true};
+$('acctPpl').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const id=b.dataset.c;
+  SEL=new Set([id]);filt='';save();$('acct').hidden=true;if(view()!=='cards')location.hash='karten';else fill()});
 $('acct').addEventListener('click',e=>{if(e.target===$('acct'))$('acct').hidden=true});
 $('admOpen').onclick=()=>{$('pinL').textContent='Admin-Passwort';$('pin').value='';$('pinF').hidden=false;$('pin').focus()};
 $('pinF').addEventListener('submit',async e=>{e.preventDefault();const p=$('pin').value;
