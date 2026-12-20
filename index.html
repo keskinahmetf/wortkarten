@@ -273,7 +273,7 @@ body.playing .fab{display:none}
 .psub{display:block;font:700 14px Archivo,sans-serif;margin-top:4px}
 .ppie2{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .ppie2 .pie{width:112px;height:112px}
-@media(max-width:900px){.pgrid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pgrid3>.pbox:last-child{grid-column:1/-1}}
+@media(max-width:900px){.pgrid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pgrid3>.pbox:nth-child(3),.pgrid3>.pbox:last-child{grid-column:1/-1}}
 @media(max-width:560px){.pgrid3{grid-template-columns:minmax(0,1fr)}}
 .bar.person #lvls,.bar.person #trays{display:none}
 .pwrap.on{background:var(--panel);border-radius:16px;padding:14px 16px}
@@ -289,6 +289,15 @@ body.playing .fab{display:none}
 .pcat li{padding-inline-start:4px}
 .pcat li span{font-weight:600}
 .pcat li b{float:right;color:var(--mute);font-weight:600}
+.pgrid3>.pbox.pgames{grid-column:1/-1}
+.pgl{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 18px}
+.pgl li{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600;border-bottom:1px solid var(--line);padding:4px 0}
+.pgl li b{font:800 17px Archivo,sans-serif}.pgl li.z b{color:var(--mute);font-weight:600}
+.sboard{margin:0 0 14px}.sboard .bh{font:800 13px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:0 0 6px;text-align:start}
+.board{list-style:none;margin:0;padding:0;display:grid;gap:4px;text-align:start}
+.board li{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:12px;padding:8px 12px;font-weight:600}
+.board li.me{box-shadow:inset 0 0 0 2px var(--ink)}
+.board .rk{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font:800 13px Archivo,sans-serif;color:var(--mute)}.board .rk.r1{background:#e8b923;color:#3a2a00}.board .rk.r2{background:#c4c8cf;color:#2a2d33}.board .rk.r3{background:#d39a6a;color:#3a1f08}.board .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board b{font:800 18px Archivo,sans-serif}
 .pcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}
 .pcols h3{font:700 13px Archivo,sans-serif;color:var(--mute);margin:0 0 6px}
 .prow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;margin:4px 0}
@@ -456,6 +465,7 @@ header{position:relative}
     <div class="send" id="sEnd" hidden>
       <h2 id="sHead"></h2>
       <div class="sres" id="sRes"></div>
+      <div class="sboard" id="sBoard"></div>
       <ul class="smiss" id="sMiss"></ul>
       <button class="qnext" id="sAgain">Nochmal</button><button class="sback" id="sBack">← Meine Nomen</button>
     </div>
@@ -7329,6 +7339,8 @@ function startSync(){
       if(R===null&&!r&&!subsT){data.subs.forEach(x=>SUBS.add(x));ch=true}
       else if(r>subsT){SUBS.clear();data.subs.forEach(x=>SUBS.add(x));subsT=r;ch=true}
       shadowSubs=JSON.stringify([...SUBS])}
+    if(data.g&&typeof data.g==='object'){for(const [gid] of GAMES){const r=+data.g[gid]||0;if(r>getBest(gid))setBest(gid,r)}}
+    {const mine=myBests(),up={};for(const k in mine)if(!(data.g&&+data.g[k]>=mine[k]))up[k]=mine[k];if(Object.keys(up).length&&fb&&fb.pushGames&&R===null)fb.pushGames(pid(me),me,up).catch(()=>{})}
     const first=R===null;
     R={s:rs,t:rt,q:rq};
     if(!meta.fromCache){syncState='ok';syncErrShown=false}
@@ -7451,9 +7463,10 @@ function renderCats(){
   [...$('cats').querySelectorAll('.cscroll')].forEach((r,k)=>{if(keepX[k])r.scrollLeft=keepX[k]});
   for(const b of $('lvls').children)b.setAttribute('aria-pressed',lvls.has(b.dataset.l));
   const p=pool(),cnt={r:0,y:0,g:0,n:0};for(const x of p)cnt[S[x.k]||'n']++;
-  const T=[['','Alle',null,cnt.r+cnt.y+cnt.n,'Alle offenen Karten'],['n','',IC_UNSEEN,cnt.n,'Noch nie gesehen'],['r','','dR',cnt.r,'lernen'],['y','','dY',cnt.y,'unsicher'],['g','','dG',cnt.g,'gelernt']];
+  const T=[['','',IC_OPEN,cnt.r+cnt.y+cnt.n,'Lernen: alle offenen Karten'],['n','',IC_UNSEEN,cnt.n,'Noch nie gesehen'],['r','','dR',cnt.r,'lernen'],['y','','dY',cnt.y,'unsicher'],['g','','dG',cnt.g,'gelernt']];
   $('trays').innerHTML=T.map(([f,l,d,c,t])=>`<button data-f="${f}" aria-pressed="${filt===f}" title="${t}" aria-label="${t}: ${c}">${d?(d.startsWith('<')?d:`<i class="dot ${d}"></i>`):''}${c}${l?' '+l:''}</button>`).join('');
 }
+const IC_OPEN='<svg class="eyeX" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>';
 const IC_UNSEEN='<svg class="eyeX" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>';
 function front(x){
   const wd=`<div class="word" lang="de" style="--n:${Math.max(x.w.length,5)}">${esc(x.w)}</div>`;
@@ -7483,12 +7496,12 @@ function personStats(){
   $('bar').classList.toggle('person',only.startsWith('u:')&&!filt);
   if(!only.startsWith('u:')||filt){box.hidden=true;$('pwrap').classList.remove('on');$('pwT').hidden=true;return}
   const name=only.slice(2),id=lc(name),self=id===lc(me);
-  let s,q,t;
+  let s,q,t,gm={};
   if(self){s=S;q=Q;t=T}
   else{const c=PSTAT[id];
     if(!c||Date.now()-c.at>60000){if(fb&&fb.getProgress&&!(c&&c.loading)){PSTAT[id]={...(c||{}),loading:true,at:c?c.at:0};
       fb.getProgress(id).then(d=>{PSTAT[id]={at:Date.now(),data:d||{}};personStats()}).catch(()=>{PSTAT[id]={at:Date.now(),data:null,err:true};personStats()})}}
-    const d=PSTAT[id]&&PSTAT[id].data;s=d&&d.s||{};q=d&&d.q||{};t=d&&d.t||{}}
+    const d=PSTAT[id]&&PSTAT[id].data;s=d&&d.s||{};q=d&&d.q||{};t=d&&d.t||{};gm=d&&d.g||{}}
   const byK=new Map();for(const x of W)if(!byK.has(x.k))byK.set(x.k,x);
   const added=W.filter(x=>x.lv==='mine'&&lc(x.cat.slice(2))===id).length;
   const cnt={g:0,r:0,y:0};const lvG={},catG={};
@@ -7511,6 +7524,7 @@ function personStats(){
    <div class="pbox"><strong class="pcap">Gelernt nach Niveau</strong>${cnt.g?`<div class="ppie2"><div class="pie" style="background:conic-gradient(${stops})" role="img" aria-label="${parts.map(([L,v])=>L+' '+Math.round(v/cnt.g*100)+'%').join(', ')}"></div>
      <ul class="pleg">${parts.map(([L,v])=>`<li><i style="background:${COL[L]}"></i><b>${L}</b><span>${Math.round(v/cnt.g*100)}%</span></li>`).join('')}</ul></div>`:'<p class="pnote">Noch keine Wörter gelernt.</p>'}</div>
    <div class="pbox"><strong class="pcap">Meist gelernte Kategorien</strong>${tops.length?`<ol class="pcat">${tops.map(([c,v])=>`<li><span>${esc(c)}</span><b>${v}</b></li>`).join('')}</ol>`:'<p class="pnote">Noch keine Wörter gelernt.</p>'}</div>
+   <div class="pbox pgames"><strong class="pcap">Spiele · Rekorde</strong><ul class="pgl">${GAMES.map(([gid,gn])=>{const v=self?getBest(gid):(gm&&+gm[gid])||0;return `<li class="${v?'':'z'}"><span>${esc(gn)}</span><b>${v||'–'}</b></li>`}).join('')}</ul></div>
   </div>`}`;
   /* second panel: the words this person added (the card table below) */
   $('pwrap').classList.add('on');$('pwT').hidden=false;
@@ -7907,6 +7921,30 @@ $('qAgain').onclick=()=>{for(const x of nouns())delete Q[x.k];save();newQ()};
 
 /* ---------- sorting game: 60 s, tap or drag into der / die / das ---------- */
 let qmode='sort',sg=null;
+/* ---------- game records: kept on this device and in the person's progress doc (field g) ---------- */
+const GAMES=[['sort','Artikel Quiz','wk_sortbest'],['fall','Wortregen','wk_fallbest2'],['swipe','Richtig oder falsch?','wk_best_swipe'],['plural','Plural-Jagd','wk_best_plural'],['conj','Konjugieren','wk_best_conj'],['trans','Übersetzen','wk_best_trans']];
+const GKEY=Object.fromEntries(GAMES.map(([id,,k])=>[k,id])),GNAME=Object.fromEntries(GAMES.map(([id,n])=>[id,n]));
+const getBest=id=>{const g=GAMES.find(x=>x[0]===id);try{return+localStorage.getItem(g[2])||0}catch(e){return 0}};
+function setBest(id,v){const g=GAMES.find(x=>x[0]===id);try{localStorage.setItem(g[2],v)}catch(e){}}
+const myBests=()=>{const o={};for(const [id] of GAMES){const v=getBest(id);if(v)o[id]=v}return o};
+function pushBest(id){if(fb&&fb.pushGames&&me)fb.pushGames(pid(me),me,{[id]:getBest(id)}).catch(()=>{})}
+/* everyone's best for one game: one line per person (their highest score) */
+async function scoreboard(id){
+  const ids=new Set(Object.keys(PL));if(me)ids.add(pid(me));
+  const rows=[];
+  await Promise.all([...ids].map(async k=>{
+    if(me&&k===pid(me)){const v=getBest(id);if(v)rows.push({name:me,v,self:true});return}
+    let d=PSTAT[k]&&PSTAT[k].data;
+    if(!d||Date.now()-(PSTAT[k].at||0)>20000){try{d=await fb.getProgress(k)||{};PSTAT[k]={at:Date.now(),data:d}}catch(e){d=d||null}}
+    const v=d&&d.g&&+d.g[id];if(v>0)rows.push({name:(d.name||(PL[k]&&PL[k].name)||k),v})}));
+  return rows.sort((a,b)=>b.v-a.v)}
+function showBoard(id){
+  const el=$('sBoard');if(!el)return;
+  if(!fb||!fb.getProgress){el.innerHTML='';return}
+  el.innerHTML='<p class="bh">Bestenliste</p><p class="pnote">Lädt…</p>';
+  scoreboard(id).then(rows=>{if($('sEnd').hidden)return;
+    el.innerHTML=rows.length?`<p class="bh">Bestenliste · ${esc(GNAME[id])}</p><ol class="board">${rows.slice(0,10).map((r,i)=>`<li class="${r.self?'me':''}"><span class="rk${i<3?' r'+(i+1):''}">${i+1}</span><span class="nm">${esc(r.name)}${r.self?' (du)':''}</span><b>${r.v}</b></li>`).join('')}</ol>`:''}).catch(()=>{el.innerHTML=''})}
+
 const SBEST=()=>{try{return+localStorage.getItem('wk_sortbest')||0}catch(e){return 0}};
 function setQMode(m){qmode=m;
   $('quizMode').hidden=m!=='quiz';$('sortMode').hidden=m!=='sort';
@@ -8215,6 +8253,7 @@ function showEnd(g,key,best,head,again){
   $('sMiss').innerHTML=g.fmt?(m.length?`<li class="h">${g.fmtHead||'Das solltest du dir merken'}</li>`+m.map(g.fmt).join(''):g.n?'<li class="h">Kein Fehler. Super!</li>':''):m.length?`<li class="h">Das solltest du dir merken</li>`+m.map(x=>`<li><strong>${A(x.a)} ${esc(x.w)}</strong> — ${esc(x.tr||'')}${(r=>r.none?'':'<br>'+r.html)(artRule(x))}</li>`).join(''):g.n?'<li class="h">Kein Fehler. Super!</li>':'';
   $('sAgain').onclick=again;$('sAgain').focus();
   $('sRes').querySelector('span:nth-child(2)').hidden=!!g.hideOk;
+  const gid=GKEY[key];if(gid){if(rec)pushBest(gid);showBoard(gid)}
 }
 function endSort(){
   stopSort();$('sPlay').hidden=true;
@@ -8367,6 +8406,7 @@ const FB_CFG={apiKey:"AIzaSyCYvx_g1OYIRcln1qMOzGDVnpwAJ6w7ytA",authDomain:"germa
     probe:id=>F.getDocFromServer(F.doc(db,'progress',id)).then(d=>d.exists()?d.data():null),
     watchProgress:(id,cb,onErr)=>F.onSnapshot(F.doc(db,'progress',id),d=>cb(d.exists()?d.data():null,{fromCache:d.metadata.fromCache,pending:d.metadata.hasPendingWrites}),onErr),
     pushProgress:(id,name,sp,tp,subs,qp)=>{const d={name,t:tp};const s={};let any=false;for(const k in sp){s[k]=sp[k]===null?F.deleteField():sp[k];any=true}if(any)d.s=s;if(subs)d.subs=subs;if(qp)d.q=qp;return F.setDoc(F.doc(db,'progress',id),d,{merge:true})},
+    pushGames:(id,name,g)=>F.setDoc(F.doc(db,'progress',id),{name,g},{merge:true}),
     setAdmin:h=>F.setDoc(F.doc(db,'config','admin'),{hash:h})
   };
   F.onSnapshot(F.collection(db,'requests'),snap=>{
