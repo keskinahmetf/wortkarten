@@ -8088,7 +8088,7 @@ function mAns(x,res,kind,extra,pts,pen){if(!x||S[x.k]!=='g')return 0;
     const cap=typable(x)&&(m.tc||0)<TYPE_GATE?79.5:100;
     m.sc=Math.min(Math.max(m.sc,Math.min(cap,m.sc+gain)),100);m.sc=Math.round(m.sc*10)/10;
   }else{
-    m.sc=Math.round((m.sc-(pen!=null?pen:(pts||2)/2))*10)/10;
+    m.wr=now;m.sc=Math.round((m.sc-(pen!=null?pen:(pts||2)/2))*10)/10;
     if(m.sc<20){delete M[x.k];mDirty.add(x.k);S[x.k]='y';save();mSave();
       if(fb&&fb.pushM&&me)fb.pushM(pid(me),me,{[x.k]:null}).catch(()=>{});return 'grey'}
   }
@@ -8500,15 +8500,44 @@ $('sBoxes').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 /* ---------- Heute: 1) review green words  2) new words + recent mistakes ---------- */
 const REP_N=20,NEW_N=10,MIS_N=10;
 let tg=null;
-function repList(){const G=greenAll(),half=REP_N/2;
-  const since=x=>(M[x.k]&&M[x.k].s)||+T[x.k]||0;
-  const recent=[...G].sort((a,b)=>since(b)-since(a)).slice(0,half);
-  const rk=new Set(recent.map(x=>x.k));
-  /* the rest: weighted draw — long waits and low scores come first */
-  const rest=G.filter(x=>!rk.has(x.k)).map(x=>({x,w:Math.max(.05,Math.min(dueScore(x),3))*scoreW(x)*(0.5+Math.random())}));
-  const old=rest.sort((a,b)=>b.w-a.w).slice(0,REP_N-recent.length).map(o=>o.x);
-  const out=[...recent,...old];
-  if(out.length<REP_N)for(const x of G)if(out.length<REP_N&&!out.includes(x))out.push(x);
+/* Wiederholen picks 20 words. A "session" starts with the first round and lasts 3 hours.
+   Rounds 1–2: 3 recent mistakes + 7 recently learned (last 3 days) + 10 weighted random.
+   Round 3+:   3 recently learned, 4–7 recent mistakes, 4–7 low scores (below your average),
+               4–7 around your average, 2 high scores. Words from earlier rounds of the session wait,
+               except mistakes, which keep coming back until you get them right. */
+const REP_SESS=3*HOUR,REP_NEW=3*DAY;
+function repSession(){let r;try{r=JSON.parse(localStorage.getItem('wk_rsess')||'null')}catch(e){}
+  if(!r||Date.now()-r.start>REP_SESS)r={start:Date.now(),n:0,used:[]};
+  r.n++;try{localStorage.setItem('wk_rsess',JSON.stringify(r))}catch(e){}return r}
+function repMark(list){try{const r=JSON.parse(localStorage.getItem('wk_rsess')||'null');if(!r)return;r.used=[...new Set([...(r.used||[]),...list.map(o=>o.x.k)])].slice(-3000);localStorage.setItem('wk_rsess',JSON.stringify(r))}catch(e){}}
+function wSample(arr,wf,n){return arr.map(x=>({x,key:Math.pow(Math.random(),1/Math.max(.01,wf(x)))})).sort((a,b)=>b.key-a.key).slice(0,n).map(o=>o.x)}
+function repList(){
+  const G=greenAll(),now=Date.now(),R=repSession(),used=new Set(R.used||[]);
+  const since=x=>(M[x.k]&&M[x.k].s)||+T[x.k]||0,sc=x=>mOf(x).sc,taken=new Set(),out=[];
+  const add=(x,k)=>{if(x&&!taken.has(x.k)&&out.length<REP_N){taken.add(x.k);out.push({x,k})}};
+  const fresh=x=>!taken.has(x.k)&&!used.has(x.k);
+  const recentAll=G.filter(x=>now-since(x)<REP_NEW);
+  /* only uncorrected meaning / typing mistakes — article, plural and verb mistakes are practised in Lernen */
+  const mistakes=G.filter(x=>{const mi=M[x.k]&&M[x.k].mis;return mi&&now-mi.at<REP_NEW&&(mi.k==='choose'||mi.k==='type')})
+    .sort((a,b)=>M[b.k].mis.at-M[a.k].mis.at);
+  const misKind=x=>{const mi=M[x.k]&&M[x.k].mis;return mi&&mi.k==='type'&&typable(x)?'type':mi&&mi.k==='choose'?'choose3':null};
+  if(R.n<=2){
+    for(const x of mistakes.slice(0,3))add(x,misKind(x));
+    for(const x of recentAll.sort((a,b)=>since(b)-since(a)).slice(0,7))add(x);
+    for(const x of wSample(G.filter(x=>fresh(x)),x=>Math.max(.05,Math.min(dueScore(x),3))*Math.max(.05,scoreW(x)),REP_N))add(x);
+  }else{
+    const avg=G.length?G.reduce((t,x)=>t+sc(x),0)/G.length:50;
+    for(const x of wSample(recentAll.filter(R.n>=5?(x=>!taken.has(x.k)):fresh),x=>1,3))add(x);   /* recent words return from round 5 */
+    for(const x of mistakes.slice(0,7))add(x,misKind(x));                       /* mistakes may repeat */
+    const room=REP_N-out.length-2,nLow=Math.min(7,Math.ceil(room/2)),nAvg=Math.min(7,room-nLow);
+    for(const x of wSample(G.filter(x=>fresh(x)&&sc(x)<avg),x=>1+(avg-sc(x))/10,nLow))add(x);
+    for(const x of G.filter(fresh).sort((a,b)=>Math.abs(sc(a)-avg)-Math.abs(sc(b)-avg)).slice(0,40).sort(()=>Math.random()-.5).slice(0,nAvg))add(x);
+    for(const x of wSample(G.filter(x=>fresh(x)&&sc(x)>avg),x=>1,2))add(x);
+    for(const x of wSample(G.filter(fresh),x=>Math.max(.05,scoreW(x)),REP_N))add(x);
+  }
+  /* small library: fill up with anything not yet in this round */
+  if(out.length<REP_N)for(const x of G.sort(()=>Math.random()-.5))add(x);
+  repMark(out);
   return out.sort(()=>Math.random()-.5)}
 function dueCount(){return greenAll().filter(x=>dueScore(x)>=1).length}
 let LLV;try{LLV=new Set(JSON.parse(localStorage.getItem('wk_learnlv')||'null')||[...lvls])}catch(e){LLV=new Set(['A1','A2','B1','B2'])}
@@ -8542,7 +8571,7 @@ let tBuilding='';
 function tStart(mode){
   tBuilding=mode;const q=[];
   /* mode: 'rep' = Wiederholen, 'new' = Lernen (new words + mistakes), 'day' = Heute (both, review first) */
-  if(mode==='rep'||mode==='day'){for(const x of repList()){const kinds=['choose3'];if(typable(x))kinds.push('type');q.push({x,k:kinds[Math.random()*kinds.length|0],part:'rep'})}}
+  if(mode==='rep'||mode==='day'){for(const o of repList()){const x=o.x,kinds=['choose3'];if(typable(x))kinds.push('type');q.push({x,k:o.k||kinds[Math.random()*kinds.length|0],part:'rep'})}}
   if(mode==='new'||mode==='day'){const nw=newList();for(const x of nw)q.push({x,k:'see',part:'new'});
     for(const x of [...nw].sort(()=>Math.random()-.5))q.push({x,k:'choose',part:'new'});
     for(const x of mixList()){const mi=M[x.k]&&M[x.k].mis&&S[x.k]==='g'?M[x.k].mis:null;
