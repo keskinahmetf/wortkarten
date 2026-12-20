@@ -185,7 +185,7 @@ body.playing .fab{display:none}
 /* conjugation */
 .trq{font-size:clamp(24px,7vw,34px)}.trh{font:700 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-top:8px}.tra{font:800 24px Archivo,sans-serif;margin-top:6px;min-height:0}.tra:empty{display:none}
 .bq.tder{background:color-mix(in srgb,var(--der) 16%,var(--paper))}.bq.tdie{background:color-mix(in srgb,var(--die) 16%,var(--paper))}.bq.tdas{background:color-mix(in srgb,var(--das) 16%,var(--paper))}
-.tpre{align-self:center;font:800 24px Archivo,sans-serif;padding:0 4px 0 6px}.tpre.der{color:var(--der)}.tpre.die{color:var(--die)}.tpre.das{color:var(--das)}
+.tpre{align-self:center;font:800 24px Archivo,sans-serif;padding:0 4px 0 6px;white-space:nowrap;color:var(--mute)}.tpost{padding:0 6px 0 4px}.tpre.der{color:var(--der)}.tpre.die{color:var(--die)}.tpre.das{color:var(--das)}
 .fhearts{display:flex;gap:3px}.hrt{display:grid;color:var(--die)}.hrt svg path{fill:currentColor;stroke:currentColor;stroke-width:1.5}.hrt.off{color:var(--mute);opacity:.45}.hrt.off svg path{fill:none}
 .tns{font:700 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.xq b{color:var(--ink)}
 .cjq .pr{color:var(--v)}.cjq .q{color:var(--mute)}.okc{color:var(--das)}.badc{color:var(--die)}
@@ -8207,22 +8207,37 @@ function transPool(){return uniq(W.filter(x=>{
   if(S[x.k]!=='g'||TR_SKIP.has(x.cat)||!x.tr)return false;
   const t=deTarget(x);
   if(/[?!.,:;0-9]/.test(t)||/^(ich|du|er|sie|es|wir|ihr)\s/i.test(t))return false;
-  return t.split(/\s+/).length<=(x.a==='-'?3:4)}))}
+  return trParts(x).body.split(/\s+/).length<=3}))}
+/* split a card into what is shown (pre / post, e.g. "eine", "das", "sein") and what you type (body) */
+const ISN=x=>x.a==='der'||x.a==='die'||x.a==='das';
+function trParts(x){
+  if(x.cat==='vprep')return{pre:'',body:deTarget(x),post:''};
+  let pre='',post='',w=x.w.trim();
+  const h=w.match(/^(.*?) \((sein|haben|sich fühlen)\)$/);
+  if(h){w=h[1];if(h[2]==='sich fühlen'){pre='sich';post='fühlen'}else post=h[2]}
+  else w=deTarget(x);
+  if(ISN(x))pre=x.a;
+  else{const m=w.match(/^(ein|eine|einen|einem|einer|eines) (.+)$/i);if(m){pre=m[1];w=m[2]}}
+  return{pre,body:w,post}}
 function trNext(){
   if(!xg||xg.over)return;const x=wpick(xg.pool,xg.recent);xg.recent.push(x.k);xg.recent=xg.recent.slice(-25);
-  const noun=x.a==='der'||x.a==='die'||x.a==='das';xg.cur={x,ans:deFull(x),noun,busy:false};
+  const noun=ISN(x),pt=trParts(x);xg.cur={x,ans:[pt.pre,pt.body,pt.post].filter(Boolean).join(' '),noun,pt,busy:false};
   $('xBody').innerHTML=`<p class="xq">Wie heißt das auf Deutsch?</p><div class="bq${noun?' t'+x.a:''}" id="bQ"><div class="big trq" lang="tr">${esc(x.tr)}</div>${x.en?`<div class="m" lang="en">${esc(x.en)}</div>`:''}<div class="trh">${noun?'Nomen':x.a==='v'?'Verb':x.a==='adj'?'Adjektiv':''}</div><div class="tra" id="trA"></div></div>
-  <form class="cjf" id="cjF" autocomplete="off">${noun?`<span class="tpre ${x.a}" lang="de">${x.a}</span>`:''}<input id="cjI" lang="de" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="auf Deutsch" aria-label="Deutsches Wort"><button class="cjgo" aria-label="Prüfen">↵</button></form>
+  <form class="cjf" id="cjF" autocomplete="off">${pt.pre?`<span class="tpre ${noun?x.a:''}" lang="de">${esc(pt.pre)}</span>`:''}<input id="cjI" lang="de" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="auf Deutsch" aria-label="Deutsches Wort">${pt.post?`<span class="tpre tpost" lang="de">${esc(pt.post)}</span>`:''}<button class="cjgo" aria-label="Prüfen">↵</button></form>
   <div class="cjk">${['ä','ö','ü','ß'].map(c=>`<button data-c="${c}" type="button">${c}</button>`).join('')}</div>`;
   const inp=$('cjI');inp.focus();
   $('cjF').onsubmit=e=>{e.preventDefault();trAns(inp.value)};
   $('xBody').querySelector('.cjk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+b.dataset.c+inp.value.slice(inp.selectionEnd??p);inp.focus();inp.setSelectionRange(p+1,p+1)};
 }
 function trAns(v){const c=xg.cur;if(!c||c.busy||!v.trim())return;c.busy=true;
-  const t=vnorm(v).replace(/^(der|die|das) /,'');
-  /* every word with the same meaning counts (pupsen = furzen); the article is given, so it is not checked */
-  const ok=new Set();for(const y of W)if(y===c.x||(y.tr===c.x.tr&&y.a===c.x.a)||(c.x.en&&y.en===c.x.en&&y.a===c.x.a)){ok.add(vnorm(deTarget(y)));for(const part of deTarget(y).split('/'))ok.add(vnorm(part.trim()).replace(/^(der|die|das) /,''))}
-  const right=ok.has(t);
+  /* the shown parts (article, ein/eine, sein…) may be typed too; they are not checked */
+  let t=vnorm(v);const P=c.pt;
+  if(P.pre&&t.startsWith(vnorm(P.pre)+' '))t=t.slice(vnorm(P.pre).length+1);t=t.replace(/^(der|die|das) /,'');
+  if(P.post&&t.endsWith(' '+vnorm(P.post)))t=t.slice(0,-(vnorm(P.post).length+1));
+  /* every word with the same meaning counts (pupsen = furzen) */
+  const ok=new Set();for(const y of W)if(y===c.x||(y.tr===c.x.tr&&y.a===c.x.a)||(c.x.en&&y.en===c.x.en&&y.a===c.x.a)){const b=trParts(y).body;ok.add(vnorm(b));for(const part of b.split('/'))ok.add(vnorm(part.trim()))}
+  const ns=z=>z.replace(/[\s-]/g,''),okN=new Set([...ok].map(ns));
+  const right=ok.has(t)||okN.has(ns(t));   /* spaces and hyphens don't matter: schwarzemeer = Schwarze Meer */
   xScore(right,c.x,null);
   $('bQ').classList.add(right?'ok':'bad');
   $('trA').innerHTML=`<b class="${right?'okc':'badc'}" lang="de">${esc(c.ans)}</b>`+(right?'':`<div class="m">Du: ${esc(v.trim())}</div>`);
