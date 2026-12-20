@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wortkarten A1–B2</title>
+<title>Wortkarten</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wortkarten">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6c915" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -390,7 +399,7 @@ header{position:relative}
 <header>
   <div>
     <h1>Wortkarten</h1>
-    <p class="sub">German vocabulary A1–B2</p>
+    <p class="sub">German vocabulary</p>
   </div>
   <div class="hcol"><button class="meBtn" id="meBtn" hidden aria-label="Profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span id="meName" hidden></span><b id="meDot" hidden></b></button>
   <div class="hright"><nav class="seg" aria-label="Pages"><button id="navCards">Karten</button><button id="navQuiz">Nomen</button><button id="navVerbs">Verben</button></nav>
@@ -8488,6 +8497,12 @@ const FB_CFG={apiKey:"AIzaSyCYvx_g1OYIRcln1qMOzGDVnpwAJ6w7ytA",authDomain:"germa
     if(v==='lib')renderLib();if(v==='verbs')renderVerbs();
   },()=>{fb=null});
 }catch(e){fb=null}})();
+}
+</script>
+<script>
+/* offline support + home-screen app (only on the real website, not inside previews) */
+if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window){
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
 </body>
