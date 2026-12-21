@@ -407,6 +407,15 @@ body.playing .fab{display:none}
 .sheet h3{font:800 16px Archivo,sans-serif}
 .hright{display:flex;align-items:center;gap:10px}
 .hcol{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.lsw{position:relative;display:inline-flex;flex:none;padding:3px;border-radius:999px;background:var(--panel)}
+.ttl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.ttl .stitle,.sstart .ttl h2.stitle{margin:0}
+.lswrow{display:flex;justify-content:center;margin:16px 0 4px}
+.ttl .lsw{background:var(--paper)}
+.lsw::before{content:'';position:absolute;top:3px;left:3px;width:38px;height:32px;border-radius:999px;background:var(--ink);transition:transform .2s ease}
+.lsw.isEn::before{transform:translateX(38px)}
+.lsw button{all:unset;position:relative;z-index:1;width:38px;height:32px;display:grid;place-items:center;font:800 14px Archivo,sans-serif;color:var(--ink);cursor:pointer;transition:color .2s}
+.lsw button[aria-pressed="true"]{color:var(--bg)}
+.lsw button:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:999px}
 header{position:relative}
 @media(max-width:600px){
   header h1{padding-right:52px}
@@ -494,6 +503,7 @@ header{position:relative}
     <div class="stop"><button class="sx" id="tX" aria-label="Beenden" title="Beenden"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="tstep" id="tStep"></span><span class="stime" id="tCount"></span></div>
     <div class="sbar"><i id="tBar"></i></div>
     <div id="tBody"></div>
+    <div class="lswrow"><div class="lsw" role="group" aria-label="Sprache der Bedeutung"><button data-l="tr">tr</button><button data-l="en">en</button></div></div>
   </div>
   <div class="send" id="tEnd" hidden></div>
 </section>
@@ -551,7 +561,7 @@ header{position:relative}
   </div>
   <div id="sortMode">
     <div class="sstart ybox" id="sStart">
-      <h2 class="stitle">Nomen</h2>
+      <div class="ttl"><h2 class="stitle">Nomen</h2><div class="lsw" role="group" aria-label="Sprache der Bedeutung"><button data-l="tr">tr</button><button data-l="en">en</button></div></div>
       <div class="srow"><div class="seg slv" id="sLvls" role="group" aria-label="Levels"><button data-l="A1">A1</button><button data-l="A2">A2</button><button data-l="B1">B1</button><button data-l="B2">B2</button></div><div class="sbtns"><button class="gplay" id="sMix" aria-label="Mischen" title="Mischen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.2-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.2 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></button><div class="gpick"><button class="gplay" id="gPlay" aria-label="Spiel wählen" aria-haspopup="true" aria-expanded="false" title="Spielen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button>
       <div class="gmenu" id="gMenu" hidden><button id="sGo"><b>Artikel Quiz</b></button><button id="fGo"><b>Wortregen</b></button><button data-x="swipe"><b>Richtig oder falsch?</b></button><button data-x="plural"><b>Plural-Jagd</b></button></div></div></div></div>
       <small id="sCnt" hidden></small>
@@ -562,6 +572,7 @@ header{position:relative}
       <div class="lvrow"><span class="lvl" id="sLv">Level 1</span><div class="sbar"><i id="sBar"></i></div><span class="ltime"><b id="sTime">60</b> s</span></div>
       <div class="sstage" id="sStage"><div class="schip" id="sChip"><span class="sw" id="sWord" lang="de"></span><span class="sm" id="sMean"></span><span class="sfix" id="sFix"></span></div></div>
       <div class="sboxes" id="sBoxes"><button class="der" data-g="der">der</button><button class="die" data-g="die">die</button><button class="das" data-g="das">das</button></div>
+      <div class="lswrow"><div class="lsw" role="group" aria-label="Sprache der Bedeutung"><button data-l="tr">tr</button><button data-l="en">en</button></div></div>
     </div>
     <div class="fplay" id="fPlay" hidden>
       <div class="stop"><button class="sx" id="fX" aria-label="Spiel beenden" title="Beenden"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span>Punkte <b id="fPts">0</b></span><span class="srec">Rekord <b id="fBest">0</b></span><span class="sfire" id="fFire"></span><span class="stime fhearts" id="fHearts"></span></div>
@@ -569,11 +580,13 @@ header{position:relative}
       <div class="farena" id="fArena"><i class="lane"></i><i class="lane"></i><i class="lane"></i><div class="fw" id="fFall" lang="de"></div></div>
       <div class="sboxes fboxes" id="fBoxes"><button class="der" data-g="der" data-i="0">der</button><button class="die" data-g="die" data-i="1">die</button><button class="das" data-g="das" data-i="2">das</button></div>
       <div class="fctl"><button data-m="-1" aria-label="Nach links">◀</button><button data-m="0" aria-label="Fallen lassen">▼</button><button data-m="1" aria-label="Nach rechts">▶</button></div>
+      <div class="lswrow"><div class="lsw" role="group" aria-label="Sprache der Bedeutung"><button data-l="tr">tr</button><button data-l="en">en</button></div></div>
     </div>
     <div class="xplay" id="xPlay" hidden>
       <div class="stop"><button class="sx" id="xX" aria-label="Spiel beenden" title="Beenden"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span>Punkte <b id="xPts">0</b></span><span class="srec">Rekord <b id="xBest">0</b></span><span class="sfire" id="xFire"></span><span class="stime fhearts" id="xLives" hidden></span></div>
       <div class="lvrow" id="xBarW"><span class="lvl" id="xLv">Level 1</span><div class="sbar"><i id="xBar"></i></div><span class="ltime" id="xTimeW"><b id="xTime">60</b> s</span></div>
       <div id="xBody"></div>
+      <div class="lswrow"><div class="lsw" role="group" aria-label="Sprache der Bedeutung"><button data-l="tr">tr</button><button data-l="en">en</button></div></div>
     </div>
     <div class="send" id="sEnd" hidden>
       <h2 id="sHead"></h2>
@@ -8052,6 +8065,14 @@ let qmode='sort',sg=null;
    wrong answers take 5 away. Below 20 the word goes back to grey. Above 80 only after typing it right 3 times. */
 let M={};try{M=JSON.parse(localStorage.getItem('wk_m')||'{}')||{}}catch(e){M={}}
 let NEWQ={};try{NEWQ=JSON.parse(localStorage.getItem('wk_new')||'{}')||{}}catch(e){NEWQ={}}
+let LANG='tr';try{LANG=localStorage.getItem('wk_lang')==='en'?'en':'tr'}catch(e){}
+/* meaning shown in games / Nomen: Turkish or English (switch at the top) */
+const mean=x=>LANG==='en'&&x.en?x.en:(x.tr||x.en||'');
+function setLang(l){LANG=l;try{localStorage.setItem('wk_lang',l)}catch(e){}
+  for(const w of document.querySelectorAll('.lsw')){w.classList.toggle('isEn',l==='en');for(const b of w.children)b.setAttribute('aria-pressed',b.dataset.l===l)}
+  /* update every meaning on screen in place: flipped cards and the current question stay as they are */
+  const by=new Map(W.map(x=>[x.k,x]));
+  for(const el of document.querySelectorAll('[data-mk]')){const x=by.get(el.dataset.mk);if(x){el.textContent=mean(x);el.lang=LANG}}}
 const HOUR=36e5,DAY=24*HOUR,START=30,TYPE_GATE=3,TYPE_MIN=34;
 /* Heute / Wiederholen / Lernen: typing only once the word has min. 34 points */
 const canType=x=>typable(x)&&(M[x.k]&&M[x.k].sc!=null?M[x.k].sc:START)>=TYPE_MIN;
@@ -8167,7 +8188,7 @@ function sortIntro(){if(gHost!=='quiz')mountGame('quiz');document.body.classList
   if(!nounMix)nounMix=new Map();const g0=greenNouns();for(const x of g0)if(!nounMix.has(x.k))nounMix.set(x.k,Math.random());
   const g=g0.sort((a,b)=>nounMix.get(a.k)-nounMix.get(b.k));
   $('sCnt').textContent=g.length||'';
-  $('sGrid').innerHTML=g.length?g.map(x=>`<li><button class="sfl" aria-label="${esc(x.w)} umdrehen"><span class="fr"><span class="w" lang="de">${esc(x.w)}</span></span><span class="bk ${x.a}"><span lang="de"><span class="a ${x.a}">${x.a}</span> <span class="w">${esc(x.w)}</span></span><span class="t" lang="tr">${esc(x.tr||'')}</span></span></button></li>`).join('')
+  $('sGrid').innerHTML=g.length?g.map(x=>`<li><button class="sfl" aria-label="${esc(x.w)} umdrehen"><span class="fr"><span class="w" lang="de">${esc(x.w)}</span></span><span class="bk ${x.a}"><span lang="de"><span class="a ${x.a}">${x.a}</span> <span class="w">${esc(x.w)}</span></span><span class="t" lang="${LANG}" data-mk="${esc(x.k)}">${esc(mean(x))}</span></span></button></li>`).join('')
     :`<li class="empty">Noch keine Nomen gelernt. Markiere Nomen auf der Karten-Seite grün, dann kannst du hier spielen.</li>`}
 function stopSort(){if(sg){clearInterval(sg.tm);sg.over=true}}
 function startSort(){
@@ -8186,7 +8207,7 @@ function nextSort(){
   const pick=lvPick(sg,sg.pool,sg.recent);
   sg.cur=pick;sg.recent.push(pick.k);sg.recent=sg.recent.slice(-20);
   const ch=$('sChip');ch.className='schip';ch.style.transform='';void ch.offsetWidth;ch.classList.add('in');
-  $('sWord').textContent=pick.w;$('sMean').textContent=pick.tr||'';$('sFix').innerHTML='';
+  $('sWord').textContent=pick.w;$('sMean').textContent=mean(pick);$('sMean').dataset.mk=pick.k;$('sFix').innerHTML='';
   for(const b of $('sBoxes').children)b.className=b.dataset.g;sg.busy=false;
 }
 function sortAnswer(g){
@@ -8232,7 +8253,7 @@ function nextFall(){
   const pick=lvPick(fg,fg.pool,fg.recent);
   fg.recent.push(pick.k);fg.recent=fg.recent.slice(-20);
   const el=$('fFall');el.className='fw';el.style.transition='none';
-  el.innerHTML=`${esc(pick.w)}<small>${esc(pick.tr||'')}</small>`;
+  el.innerHTML=`${esc(pick.w)}<small data-mk="${esc(pick.k)}">${esc(mean(pick))}</small>`;
   fg.cur={x:pick,lane:1,y:-el.offsetHeight-4,drop:false,landed:false};
   placeW();void el.offsetWidth;el.style.transition='';
   for(const b of $('fBoxes').children)b.className=b.dataset.g;
@@ -8330,7 +8351,7 @@ function swNext(){
   if(!xg||xg.over)return;const x=lvPick(xg,xg.pool,xg.recent);xg.recent.push(x.k);xg.recent=xg.recent.slice(-20);
   const truth=Math.random()<.5,others=['der','die','das'].filter(a=>a!==x.a),shown=truth?x.a:others[Math.random()*2|0];
   xg.cur={x,shown,truth,busy:false};
-  $('xBody').innerHTML=`<p class="xq">Stimmt der Artikel?</p><div class="swst" id="swSt"><div class="swc" id="swC"><span class="w" lang="de"><b>${shown}</b> ${esc(x.w)}</span><span class="m">${esc(x.tr||'')}</span></div></div>
+  $('xBody').innerHTML=`<p class="xq">Stimmt der Artikel?</p><div class="swst" id="swSt"><div class="swc" id="swC"><span class="w" lang="de"><b>${shown}</b> ${esc(x.w)}</span><span class="m" data-mk="${esc(x.k)}">${esc(mean(x))}</span></div></div>
   <div class="swb"><button class="no" data-v="0" aria-label="Falsch">✕ Falsch</button><button class="yes" data-v="1" aria-label="Richtig">✓ Richtig</button></div>`;
   $('xBody').querySelector('.swb').onclick=e=>{const b=e.target.closest('button');if(b)swAns(b.dataset.v==='1')};
   const c=$('swC');let d=null;
@@ -8365,7 +8386,7 @@ function plOpts(x){
 function plNext(){
   if(!xg||xg.over)return;const x=lvPick(xg,xg.pool,xg.recent);xg.recent.push(x.k);xg.recent=xg.recent.slice(-20);
   const o=plOpts(x);xg.cur={x,busy:false};
-  $('xBody').innerHTML=`<p class="xq">Wie heißt der Plural?</p><div class="bq" id="bQ"><div class="big" lang="de">${A(x.a)} ${esc(x.w)}</div><div class="m">${esc(x.tr||'')}</div></div>
+  $('xBody').innerHTML=`<p class="xq">Wie heißt der Plural?</p><div class="bq" id="bQ"><div class="big" lang="de">${A(x.a)} ${esc(x.w)}</div><div class="m" data-mk="${esc(x.k)}">${esc(mean(x))}</div></div>
   <div class="opts">${o.map(p=>`<button data-p="${esc(p)}" lang="de">die ${esc(p)}</button>`).join('')}</div>`;
   $('xBody').querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(b)plAns(b.dataset.p)};
 }
@@ -8397,7 +8418,7 @@ function cjNext(){
 function cjAns(v){const c=xg.cur;if(!c||c.busy||!v.trim())return;c.busy=true;
   let t=vnorm(v);const p=vnorm(c.pr.replace(' (Pl.)',''));if(t.startsWith(p+' '))t=t.slice(p.length+1);
   const right=t===vnorm(c.ans);mAns(c.x,{rep:right},'conj',{i:c.i,pr:c.pr,pf:!!c.perf},3);xScore(right,{...c.x,_pr:c.pr,_ans:c.ans,_pf:c.perf,k:c.x.k+'|'+c.pr+'|'+c.perf},null);
-  solved($('bQ'),`${esc(c.pr.replace(' (Pl.)',''))} ${esc(c.ans)}`,c.x.tr,right,'bq');
+  solved($('bQ'),`${esc(c.pr.replace(' (Pl.)',''))} ${esc(c.ans)}`,c.x,right,'bq');
   $('cjI').disabled=true;
   xg.nt=setTimeout(xg.dead?xEnd:cjNext,right?700:2100)}
 
@@ -8441,13 +8462,13 @@ function trAns(v){const c=xg.cur;if(!c||c.busy||!v.trim())return;c.busy=true;
   const ns=z=>z.replace(/[\s-]/g,''),okN=new Set([...ok].map(ns));
   const right=ok.has(t)||okN.has(ns(t));mAns(c.x,{rep:right,type:right},'type',null,6);   /* spaces and hyphens don't matter: schwarzemeer = Schwarze Meer */
   xScore(right,c.x,null);
-  solved($('bQ'),(c.noun?`<span class="${c.x.a}">${c.x.a}</span> `+esc([c.pt.body,c.pt.post].filter(Boolean).join(' ')):esc(c.ans)),c.x.tr,right,'bq'+(c.noun?' t'+c.x.a:''));
+  solved($('bQ'),(c.noun?`<span class="${c.x.a}">${c.x.a}</span> `+esc([c.pt.body,c.pt.post].filter(Boolean).join(' ')):esc(c.ans)),c.x,right,'bq'+(c.noun?' t'+c.x.a:''));
   $('cjI').disabled=true;
   xg.nt=setTimeout(xg.dead?xEnd:trNext,right?700:2300)}
 
 /* after an answer: only the correct German, big, and the Turkish small underneath */
-function solved(el,de,tr,right,cls){if(!el)return;el.className=(cls||el.className.replace(/\s*\b(ok|bad)\b/g,''))+(right?' ok':' bad');
-  el.innerHTML=`<div class="sol ${right?'okc':'badc'}" lang="de">${de}</div><div class="soltr" lang="tr">${esc(tr||'')}</div>`}
+function solved(el,de,w,right,cls){if(!el)return;el.className=(cls||el.className.replace(/\s*\b(ok|bad)\b/g,''))+(right?' ok':' bad');
+  el.innerHTML=`<div class="sol ${right?'okc':'badc'}" lang="de">${de}</div><div class="soltr" lang="${LANG}" data-mk="${esc(w.k)}">${esc(mean(w))}</div>`}
 const tenseTag=perf=>perf?'<span class="tns2">Perfekt</span>':'';
 
 const keyPick=(sel,map)=>e=>{const v=map[e.key];if(v===undefined)return false;const b=$('xBody').querySelectorAll(sel)[v];if(b){b.click();return true}return false};
@@ -8458,7 +8479,7 @@ const XG={
   swipe:{levels:true,what:'Nomen',pool:nounPool,start:()=>swNext(),key_:e=>{if(e.key==='ArrowRight'){swAns(true);return true}if(e.key==='ArrowLeft'){swAns(false);return true}return false}},
   plural:{levels:true,what:'Nomen mit Plural',pool:()=>uniq(W.filter(x=>isNoun(x)&&S[x.k]==='g'&&!isMax(x)&&x.p&&x.p!=='–'&&x.p!=='Pl'&&!x.w.includes(' ')&&!x.w.includes('-')&&!x.p.includes(' ')&&x.p!==x.w&&inLv(x))),start:()=>plNext(),
     key_:keyPick('.opts button',{'1':0,'2':1,'3':2}),
-    fmt:x=>`<li><strong>${A(x.a)} ${esc(x.w)} → die ${esc(x.p)}</strong> — ${esc(x.tr||'')}</li>`}
+    fmt:x=>`<li><strong>${A(x.a)} ${esc(x.w)} → die ${esc(x.p)}</strong> — <span data-mk="${esc(x.k)}">${esc(mean(x))}</span></li>`}
 };
 $('vLvls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;
   if(lvls.has(l)&&lvls.size>1)lvls.delete(l);else lvls.add(l);save();renderVerbs()});
@@ -8603,9 +8624,9 @@ function tNext(){
   if(it.k==='choose'||it.k==='choose3'){
     const N=it.k==='choose3'?3:4,opts=meaningOpts(x,N);
     opts.sort(()=>Math.random()-.5);
-    B.innerHTML=`<div class="tq ${noun?x.a:''}"><span class="lbl">${it.mix?(S[x.k]==='r'?'Rote Karte':S[x.k]==='y'?'Graue Karte':'Fehler · Bedeutung'):'Was bedeutet das?'}</span><div class="big" lang="de">${de}</div></div><div class="tbtns opts">${opts.map(o=>`<button data-o="${esc(o)}" lang="tr">${esc(o)}</button>`).join('')}</div>`;
-    B.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||it.done)return;it.done=true;const right=b.dataset.o===x.tr;
-      for(const o of B.querySelectorAll('.opts button'))if(o.dataset.o===x.tr)o.classList.add('ok');if(!right)b.classList.add('bad');
+    B.innerHTML=`<div class="tq ${noun?x.a:''}"><span class="lbl">${it.mix?(S[x.k]==='r'?'Rote Karte':S[x.k]==='y'?'Graue Karte':'Fehler · Bedeutung'):'Was bedeutet das?'}</span><div class="big" lang="de">${de}</div></div><div class="tbtns opts">${opts.map(o=>`<button data-o="${esc(o.k)}" data-mk="${esc(o.k)}" lang="${LANG}">${esc(mean(o))}</button>`).join('')}</div>`;
+    B.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||it.done)return;it.done=true;const right=b.dataset.o===x.k;
+      for(const o of B.querySelectorAll('.opts button'))if(o.dataset.o===x.k)o.classList.add('ok');if(!right)b.classList.add('bad');
       const ch=it.k==='choose3'||it.mix?mAns(x,{rep:right},'choose',null,2):0;if(ch)B.querySelector('.tq').insertAdjacentHTML('beforeend',chTag(ch));
       tAfter(it,right,ch,right?700:2000)};return}
   if(it.k==='type'){
@@ -8621,14 +8642,14 @@ function tNext(){
       const ns=z=>z.replace(/[\s-]/g,'');const right=ok.has(t)||[...ok].some(o=>ns(o)===ns(t));
       inp.disabled=true;
       const ch=it.fresh?0:mAns(x,{type:right,rep:right},'type',null,6);
-      solved($('tQ'),(noun?`<span class="${x.a}">${x.a}</span> `+esc([pt.body,pt.post].filter(Boolean).join(' ')):[pt.pre,pt.body,pt.post].filter(Boolean).map(esc).join(' ')),x.tr,right,'tq'+(noun?' '+x.a:''));
+      solved($('tQ'),(noun?`<span class="${x.a}">${x.a}</span> `+esc([pt.body,pt.post].filter(Boolean).join(' ')):[pt.pre,pt.body,pt.post].filter(Boolean).map(esc).join(' ')),x,right,'tq'+(noun?' '+x.a:''));
       tAfter(it,right,ch,right?700:2200)};return}
   if(it.k==='plural'){
     const o=plOpts(x);
-    B.innerHTML=`<div class="tq ${x.a}" id="tQ"><span class="lbl">Fehler · Plural</span><div class="big" lang="de">${de}</div><div class="m" lang="tr">${esc(x.tr||'')}</div></div><div class="tbtns opts">${o.map(v=>`<button data-o="${esc(v)}" lang="de">die ${esc(v)}</button>`).join('')}</div>`;
+    B.innerHTML=`<div class="tq ${x.a}" id="tQ"><span class="lbl">Fehler · Plural</span><div class="big" lang="de">${de}</div><div class="m" data-mk="${esc(x.k)}">${esc(mean(x))}</div></div><div class="tbtns opts">${o.map(v=>`<button data-o="${esc(v)}" lang="de">die ${esc(v)}</button>`).join('')}</div>`;
     B.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||it.done)return;it.done=true;const right=b.dataset.o===x.p;
       for(const v of B.querySelectorAll('.opts button'))if(v.dataset.o===x.p)v.classList.add('ok');if(!right)b.classList.add('bad');
-      const ch=mAns(x,{rep:right},'plural',null,1);solved($('tQ'),`<span class="die">die</span> ${esc(x.p)}`,x.tr,right,'tq '+x.a);tAfter(it,right,ch,right?700:2000)};return}
+      const ch=mAns(x,{rep:right},'plural',null,1);solved($('tQ'),`<span class="die">die</span> ${esc(x.p)}`,x,right,'tq '+x.a);tAfter(it,right,ch,right?700:2000)};return}
   if(it.k==='conj'){
     const mi=it.mi||{},cj=conj(x.w,x.p),i=mi.i??0,perf=!!mi.pf&&cj.pf&&cj.pf.part;
     const ans=perf?(cj.pf.aux==='sein'?AUX_S:AUX_H)[i]+(cj.refl?' '+REFL[i]:'')+' '+cj.pf.part:cj.f[i],pr=mi.pr||PRON[i];
@@ -8640,19 +8661,20 @@ function tNext(){
     $('tF').onsubmit=e=>{e.preventDefault();if(it.done||!inp.value.trim())return;it.done=true;
       let t=vnorm(inp.value);const pp=vnorm(pr.replace(' (Pl.)',''));if(t.startsWith(pp+' '))t=t.slice(pp.length+1);
       const right=t===vnorm(ans);const chc=mAns(x,{rep:right},'conj',{i,pr,pf:perf},3);if(chc)$('tA').innerHTML=chTag(chc);
-      inp.disabled=true;solved($('tQ'),`${esc(pr.replace(' (Pl.)',''))} ${esc(ans)}`,x.tr,right,'tq');
+      inp.disabled=true;solved($('tQ'),`${esc(pr.replace(' (Pl.)',''))} ${esc(ans)}`,x,right,'tq');
       tAfter(it,right,0,right?700:2200)};return}
   /* article (nouns): pick der / die / das */
-  B.innerHTML=`<div class="tq" id="tQ"><span class="lbl">${it.mix?'Fehler · Artikel':'Welcher Artikel?'}</span><div class="big" lang="de">${esc(dispW(x.w))}</div><div class="m" lang="tr">${esc(x.tr||'')}</div><div class="tra" id="tA"></div></div><div class="tbtns three" id="tArt"><button class="der" data-g="der">der</button><button class="die" data-g="die">die</button><button class="das" data-g="das">das</button></div>`;
+  B.innerHTML=`<div class="tq" id="tQ"><span class="lbl">${it.mix?'Fehler · Artikel':'Welcher Artikel?'}</span><div class="big" lang="de">${esc(dispW(x.w))}</div><div class="m" data-mk="${esc(x.k)}">${esc(mean(x))}</div><div class="tra" id="tA"></div></div><div class="tbtns three" id="tArt"><button class="der" data-g="der">der</button><button class="die" data-g="die">die</button><button class="das" data-g="das">das</button></div>`;
   $('tArt').onclick=e=>{const b=e.target.closest('button');if(!b||it.done)return;it.done=true;const right=b.dataset.g===x.a;
     for(const o of $('tArt').children)if(o.dataset.g===x.a)o.classList.add('ok');if(!right)b.classList.add('bad');
-    const ch=mAns(x,{art:right},'art',null,3);solved($('tQ'),de,x.tr,right,'tq '+x.a);tAfter(it,right,ch,right?700:1900)};
+    const ch=mAns(x,{art:right},'art',null,3);solved($('tQ'),de,x,right,'tq '+x.a);tAfter(it,right,ch,right?700:1900)};
 }
 /* wrong meanings to choose from: same category (and word type) first, so the choice isn't too easy */
-function meaningOpts(x,N){const opts=[x.tr],ok=y=>y.tr&&y.tr!==x.tr&&y.k!==x.k&&!opts.includes(y.tr);
+/* options are words (not texts), so the tr/en switch can relabel them live; no two options share a tr or en meaning */
+function meaningOpts(x,N){const opts=[x],has=y=>opts.some(o=>o.tr===y.tr||o.en&&o.en===y.en),ok=y=>y.tr&&y.en&&y.k!==x.k&&!has(y);
   const tiers=[y=>y.cat===x.cat&&y.a===x.a,y=>y.cat===x.cat,y=>y.a===x.a,()=>true];
   for(const t of tiers){if(opts.length>=N)break;const pool=uniq(W.filter(y=>ok(y)&&t(y)));
-    while(opts.length<N&&pool.length){const y=pool.splice(Math.random()*pool.length|0,1)[0];if(!opts.includes(y.tr))opts.push(y.tr)}}
+    while(opts.length<N&&pool.length){const y=pool.splice(Math.random()*pool.length|0,1)[0];if(!has(y))opts.push(y)}}
   return opts}
 const chTag=ch=>'';const chTagOld=ch=>ch==='grey'?'':ch>0?'<div class="tup">▲ eine Stufe höher</div>':ch<0?'<div class="tdown">▼ eine Stufe tiefer</div>':'';
 function tAfter(it,right,ch,ms){
@@ -8686,7 +8708,7 @@ $('tX').onclick=()=>{const g=tg;tg=null;document.body.classList.remove('playing'
 
 /* ---------- pages ---------- */
 function route(){
-  const v=view();document.body.classList.toggle('nofab',v!=='cards');closeMenu();if(gHost!=='quiz'){xStop();$('xPlay').hidden=$('sEnd').hidden=true;mountGame('quiz');document.body.classList.remove('playing')}
+  const v=view();document.body.classList.toggle('nofab',v!=='cards');for(const n of ['cards','quiz','verbs','lib','today'])document.body.classList.toggle('v-'+n,v===n);closeMenu();if(gHost!=='quiz'){xStop();$('xPlay').hidden=$('sEnd').hidden=true;mountGame('quiz');document.body.classList.remove('playing')}
   $('vCards').hidden=v!=='cards';$('vToday').hidden=v!=='today';if(v!=='today'){tPicking=false;$('tPick').hidden=true;if(tg){tg=null;document.body.classList.remove('playing')}}$('vQuiz').hidden=v!=='quiz';$('vLib').hidden=v!=='lib';$('vVerbs').hidden=v!=='verbs';
   $('cats').hidden=$('bar').hidden=v!=='cards';$('kWrap').hidden=v!=='cards';
   $('trays').hidden=v!=='cards';
@@ -8702,6 +8724,7 @@ $('navLib').onclick=()=>{location.hash='bibliothek'};
 $('navQuiz').onclick=()=>{location.hash='quiz'};
 $('navVerbs').onclick=()=>{location.hash='verben'};
 addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const b=e.target.closest('.lsw button');if(b&&b.dataset.l!==LANG)setLang(b.dataset.l)});setLang(LANG);
 document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||view()!=='quiz'||!$('modal').hidden)return;
   if(qmode==='sort'){if(e.key==='Escape'&&(sg&&!sg.over||fg&&!fg.over)){sortIntro();return}
