@@ -566,7 +566,7 @@ header{position:relative}
     <div class="fplay" id="fPlay" hidden>
       <div class="stop"><button class="sx" id="fX" aria-label="Spiel beenden" title="Beenden"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span>Punkte <b id="fPts">0</b></span><span class="srec">Rekord <b id="fBest">0</b></span><span class="sfire" id="fFire"></span><span class="stime fhearts" id="fHearts"></span></div>
       <div class="lvrow"><span class="lvl" id="fLv">Level 1</span><div class="sbar"><i id="fBar"></i></div><span class="ltime"><b id="fTime">60</b> s</span></div>
-      <div class="farena" id="fArena"><i class="lane"></i><i class="lane"></i><i class="lane"></i><div class="fw" id="fW" lang="de"></div></div>
+      <div class="farena" id="fArena"><i class="lane"></i><i class="lane"></i><i class="lane"></i><div class="fw" id="fFall" lang="de"></div></div>
       <div class="sboxes fboxes" id="fBoxes"><button class="der" data-g="der" data-i="0">der</button><button class="die" data-g="die" data-i="1">die</button><button class="das" data-g="das" data-i="2">das</button></div>
       <div class="fctl"><button data-m="-1" aria-label="Nach links">◀</button><button data-m="0" aria-label="Fallen lassen">▼</button><button data-m="1" aria-label="Nach rechts">▶</button></div>
     </div>
@@ -8231,13 +8231,13 @@ function nextFall(){
   if(!fg||fg.over)return;
   const pick=lvPick(fg,fg.pool,fg.recent);
   fg.recent.push(pick.k);fg.recent=fg.recent.slice(-20);
-  const el=$('fW');el.className='fw';el.style.transition='none';
+  const el=$('fFall');el.className='fw';el.style.transition='none';
   el.innerHTML=`${esc(pick.w)}<small>${esc(pick.tr||'')}</small>`;
   fg.cur={x:pick,lane:1,y:-el.offsetHeight-4,drop:false,landed:false};
   placeW();void el.offsetWidth;el.style.transition='';
   for(const b of $('fBoxes').children)b.className=b.dataset.g;
 }
-function placeW(){const el=$('fW'),c=fg.cur;el.style.left=`calc(${c.lane} * (100% + 10px) / 3)`;el.style.top=c.y+'px';el.style.transform=''}
+function placeW(){const el=$('fFall'),c=fg.cur;el.style.left=`calc(${c.lane} * (100% + 10px) / 3)`;el.style.top=c.y+'px';el.style.transform=''}
 function moveLane(d){if(!fg||fg.over||!fg.cur||fg.cur.landed)return;if(d===0){fg.cur.drop=true;return}
   fg.cur.lane=Math.max(0,Math.min(2,fg.cur.lane+d));placeW()}
 function fallLoop(now){
@@ -8246,14 +8246,14 @@ function fallLoop(now){
   const left=lvLeft(fg);
   $('fTime').textContent=Math.ceil(left);$('fBar').style.transform=`scaleX(${left/LVL_S})`;$('fBar').parentElement.classList.toggle('low',left<10);
   const c=fg.cur;
-  if(c&&!c.landed){const H=$('fArena').clientHeight,h=$('fW').offsetHeight;
+  if(c&&!c.landed){const H=$('fArena').clientHeight,h=$('fFall').offsetHeight;
     c.y+=(c.drop?900:fg.speed)*dt;if(c.y+h>=H){c.y=H-h;placeW();land();}else placeW()}
   fg.raf=requestAnimationFrame(fallLoop);
 }
 function land(){
   const c=fg.cur;c.landed=true;const g=LANES[c.lane],x=c.x,right=g===x.a;fg.n++;mAns(x,{art:right},'art',null,3);
   Q[x.k]=(hist(x.k)+(right?'1':'0')).slice(-10);save();
-  const box=$('fBoxes').children[c.lane],el=$('fW');
+  const box=$('fBoxes').children[c.lane],el=$('fFall');
   if(right){
     fg.ok++;fg.streak++;fg.pts+=1+(fg.streak>=10?2:fg.streak>=5?1:0);fg.speed=Math.min(240,fg.speed+4);
     box.classList.add('ok');el.classList.add('done');el.style.transform='translateY(60px) scale(.5)';
