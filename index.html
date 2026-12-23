@@ -35,6 +35,10 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--panel);padding:4px;border-radius:999px}
 .seg button{border:0;font-family:Archivo,sans-serif;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+/* tab bar: the dark pill slides to the active tab */
+#navSeg{position:relative}#navSeg button{position:relative;z-index:1;background:transparent;transition:color .25s}
+.segInd{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--acc);opacity:0;pointer-events:none}
+.segInd.go{transition:transform .32s cubic-bezier(.2,.8,.2,1),width .32s cubic-bezier(.2,.8,.2,1),opacity .2s}
 .cats{display:grid;gap:6px;padding:2px 0 10px}
 .crow{display:flex;gap:8px;align-items:center}
 .cscroll{display:flex;gap:6px;overflow-x:auto;align-items:center;padding:2px;flex:1;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain}
@@ -76,6 +80,7 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:6px 0 16px}.crow .kpick{margin-inline-start:auto;flex:none}.cats .kpick .gplay{width:40px;height:40px;min-height:0;padding:0;border-radius:999px;background:var(--acc);color:var(--accInk);display:grid;place-items:center;gap:0}
 .cats .kpick .gmenu button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;padding:11px 14px;border-radius:11px;cursor:pointer;white-space:nowrap}.cats .kpick .gmenu button:hover,.cats .kpick .gmenu button:focus-visible{background:var(--panel)}.crow .cscroll{flex:1}.bar.person .kpick{display:none}
 .bar .seg button{min-height:38px;padding:0 13px;font-size:14px}
+.kpick{display:flex;gap:8px;align-items:center}
 .tool{min-height:40px;font-size:14px;border-width:1.5px}
 .syncSt{font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap}
 .trays{display:flex;flex-wrap:wrap;gap:6px;margin-inline-start:auto}
@@ -93,6 +98,8 @@ h1{font:800 clamp(34px,5vw,52px)/1.05 Archivo,sans-serif;margin:0;letter-spacing
 @keyframes pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
 .card.leave{animation:toss .28s ease-in both;pointer-events:none;z-index:0}
 @keyframes toss{to{opacity:0;transform:translateY(-36px) scale(.82)}}
+.csay{all:unset;box-sizing:border-box;position:absolute;top:5px;right:5px;z-index:2;display:grid;place-items:center;width:24px;height:24px;min-height:0;min-width:0;padding:0;border:0;border-radius:6px;background:transparent;-webkit-tap-highlight-color:transparent;color:color-mix(in srgb,var(--mute) 30%,var(--paper));cursor:pointer;transition:color .15s,background .15s}
+.csay:hover{color:var(--mute)}.csay:focus-visible{color:var(--mute);outline:2px solid var(--ink);outline-offset:1px}.csay.on{color:var(--ink)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;background:var(--paper);box-shadow:0 10px 24px -14px #0008,0 1px 3px #0002;display:flex;flex-direction:column;padding:10px 12px}
 .back{transform:rotateY(180deg)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:6px;font:700 12px Archivo,sans-serif;color:var(--mute);min-height:20px}
@@ -174,11 +181,12 @@ body.nofab .fab{display:none}
 .snote{color:var(--mute);margin:10px 0 18px;line-height:1.45;font-size:14px}
 .slh{font:800 18px Archivo,sans-serif;margin:0 0 10px}.slh small{font:600 13px Inter,sans-serif;color:var(--mute);margin-inline-start:4px}
 .sgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.sgrid li{background:var(--paper);border-radius:14px;text-align:center;box-shadow:0 6px 14px -10px #0008;min-height:86px;perspective:600px}
+.sgrid li{background:none;border-radius:14px;text-align:center;min-height:86px;perspective:600px}
+.sgrid li.empty{background:var(--paper)}
 .sfl{all:unset;box-sizing:border-box;display:grid;width:100%;height:100%;min-height:86px;cursor:pointer;transition:transform .35s;transform-style:preserve-3d;border-radius:14px}
 .sfl:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .sfl.on{transform:rotateY(180deg)}
-.sfl>span{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 10px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sfl>span{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);border-radius:14px;box-shadow:0 6px 14px -10px #0008}
 .sfl .bk{transform:rotateY(180deg);color:var(--ink);border-radius:14px;gap:4px;overflow-wrap:anywhere}.sfl .bk .w{font-size:16px}.sfl .bk .t{font:600 14px/1.3 Inter,sans-serif;color:var(--ink)}
 .sgrid .bk.der{background:color-mix(in srgb,var(--der) 16%,var(--paper));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--der) 35%,transparent)}.sgrid .bk.die{background:color-mix(in srgb,var(--die) 16%,var(--paper));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--die) 35%,transparent)}.sgrid .bk.das{background:color-mix(in srgb,var(--das) 16%,var(--paper));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--das) 35%,transparent)}
 .sgrid .a{font:700 15px Archivo,sans-serif}.sgrid .a.der{color:var(--der)}.sgrid .a.die{color:var(--die)}.sgrid .a.das{color:var(--das)}
@@ -260,6 +268,12 @@ body.playing .fab{display:none}
 .tgo:disabled{opacity:.4}
 .tnote{color:var(--mute);font-size:13.5px;line-height:1.45;margin:14px 2px 0}
 .tstep{font:800 15px Archivo,sans-serif}
+.hch{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hch button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:150px;padding:18px;border-radius:20px;background:var(--paper);box-shadow:0 12px 28px -18px #0009;cursor:pointer;font:800 20px Archivo,sans-serif;color:var(--ink);transition:transform .15s}
+.hch button:hover{transform:translateY(-2px)}.hch button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hsay{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--ink);color:var(--bg);cursor:pointer;margin:6px 0 2px;transition:transform .12s}
+.hsay:active{transform:scale(.94)}.hsay:focus-visible{outline:3px solid var(--ink);outline-offset:4px}.hsay.on{animation:hpulse .9s ease-in-out infinite}
+@keyframes hpulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--ink) 15%,transparent)}}
 .tpick{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}.tpk{display:flex;align-items:center;justify-content:space-between}.tpick .seg{width:max-content}.tpick .seg button{min-height:44px;padding:0 18px;font-size:16px}.tpick .seg button:not([aria-pressed=true]){background:var(--paper)}.tpick .qnext{margin:0}
 #tEnd{position:relative;padding-bottom:70px}.tend2{display:flex;justify-content:center;margin-top:16px}.tend2 .tfin{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:800 18px Archivo,sans-serif}
 .tnext{position:absolute;right:14px;bottom:14px;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--panel);color:var(--ink);display:grid;place-items:center}
@@ -271,6 +285,7 @@ body.playing .fab{display:none}
 .tback .trm{font:800 clamp(19px,5.5vw,28px)/1.2 Archivo,sans-serif;overflow-wrap:anywhere}
 .tq .big{font:800 clamp(28px,9vw,42px)/1.1 Archivo,sans-serif;overflow-wrap:anywhere}.tq .m{color:var(--mute);font-weight:600}
 .tq .lbl{display:none!important}
+.ctag{align-self:center;font:800 13px Archivo,sans-serif;letter-spacing:.02em;padding:4px 12px;border-radius:999px;background:var(--ink);color:var(--bg)}
 .sol{font:800 clamp(30px,9.5vw,46px)/1.1 Archivo,sans-serif;overflow-wrap:anywhere}.soltr{color:var(--mute);font-weight:600;font-size:14px;margin-top:8px}
 .bq .sol,.tq .sol{margin:4px 0}
 .tns2{display:block;align-self:center;font:800 17px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin:0 auto 8px}
@@ -409,8 +424,16 @@ body.playing .fab{display:none}
 .hcol{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .lsw{position:relative;display:inline-flex;flex:none;padding:3px;border-radius:999px;background:var(--panel)}
 .ttl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.ttl .stitle,.sstart .ttl h2.stitle{margin:0}
-.lswrow{display:flex;justify-content:center;margin:16px 0 4px}
+.lswrow{display:flex;justify-content:center;margin:16px 0 4px}.lswrow[hidden]{display:none}
 .ttl .lsw{background:var(--paper)}
+.ttl h2{margin:0}
+.lsw.tsw::before{width:84px}.lsw.tsw.isPf::before{transform:translateX(84px)}.lsw.tsw button{width:84px;font-size:13.5px}
+.vcards.showPf .vcj.cpr,.vcards:not(.showPf) .vpf.cpf{display:none}
+.vcards.showPf .bk.vbk{align-items:center;text-align:center}.vcards.showPf .vpf{margin:auto 0}
+.vpf{display:block;text-align:center;line-height:1.3}.vpf span{display:block;margin-bottom:2px;font:600 15px Inter,sans-serif;color:var(--mute)}.vpf b{font:800 20px/1.2 Archivo,sans-serif;overflow-wrap:anywhere}
+.vcards.showPf .vmean{display:none}
+.vcards .bk.vbk{justify-content:flex-start}
+.vmean{margin-top:auto;padding-top:8px;font:400 12.5px/1.3 Inter,sans-serif;color:var(--mute);text-align:left;align-self:stretch;overflow-wrap:anywhere}
 .lsw::before{content:'';position:absolute;top:3px;left:3px;width:38px;height:32px;border-radius:999px;background:var(--ink);transition:transform .2s ease}
 .lsw.isEn::before{transform:translateX(38px)}
 .lsw button{all:unset;position:relative;z-index:1;width:38px;height:32px;display:grid;place-items:center;font:800 14px Archivo,sans-serif;color:var(--ink);cursor:pointer;transition:color .2s}
@@ -455,7 +478,15 @@ header{position:relative}
 .toast.bad{background:var(--die);color:#fff}
 .lib li.lvh{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;border:0;background:none;padding:18px 2px 4px}.lib li.lvh h3{font:800 20px Archivo,sans-serif;margin:0}.lib li.lvh small{font:600 13px Inter,sans-serif;color:var(--mute)}
 .lib h2 small{font:600 14px Inter,sans-serif;color:var(--mute);margin-inline-start:8px}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px}
+.vcards{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}
+.vcards li,.vcards .sfl{min-height:195px}
+.vcards .fr .w{font-size:20px}
+.vcards .bk.vbk{align-items:stretch;justify-content:flex-start;text-align:left;gap:0;padding:12px 12px 10px;background:var(--paper);box-shadow:0 6px 14px -10px #0008}
+.vbk .vh{font:800 17px/1.15 Archivo,sans-serif;color:var(--ink);margin-bottom:6px;overflow-wrap:anywhere}
+.vbk .vcj{display:grid;grid-template-columns:44% 1fr;font-size:13.5px}
+.vbk .vcj>*{padding:2px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.vbk .vcj>span{color:var(--mute)}.vbk .vcj>b{font-weight:600;overflow-wrap:anywhere}
+.vbk .pf{margin:8px 0 0;font-size:13.5px;font-weight:600}.vbk .pf span{display:block;margin:0 0 1px}
 .vb{background:var(--paper);border-radius:14px;padding:14px 16px;box-shadow:0 8px 20px -14px #0007}
 .vb h3{font:800 22px Archivo,sans-serif;margin:0;color:var(--v)}
 .vm{margin:0 0 8px;font-size:13.5px;color:var(--mute)}
@@ -479,7 +510,7 @@ header{position:relative}
     <p class="sub">German vocabulary</p>
   </div>
   <div class="hcol"><button class="meBtn" id="meBtn" hidden aria-label="Profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span id="meName" hidden></span><b id="meDot" hidden></b></button>
-  <div class="hright"><nav class="seg" aria-label="Pages"><button id="navCards">Karten</button><button id="navQuiz">Nomen</button><button id="navVerbs">Verben</button></nav>
+  <div class="hright"><nav class="seg" id="navSeg" aria-label="Pages"><span class="segInd" id="segInd" aria-hidden="true"></span><button id="navCards">Karten</button><button id="navQuiz">Nomen</button><button id="navVerbs">Verben</button></nav>
   <button class="libBtn" id="navLib" aria-label="Bibliothek" title="Bibliothek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H19v-5"/><path d="M8 7h7M8 11h5"/></svg></button></div></div>
 </header>
 
@@ -513,7 +544,7 @@ header{position:relative}
   <div class="mfilt"><button id="mLvB" hidden aria-expanded="false"><b id="mLvV"></b></button><button id="mStB" aria-expanded="false" aria-label="Status wählen"><b id="mStV"></b><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
   <div class="seg" id="lvls" role="group" aria-label="Levels"><button data-l="A1">A1</button><button data-l="A2">A2</button><button data-l="B1">B1</button><button data-l="B2">B2</button></div>
   <div class="trays" id="trays"></div><span class="syncSt" id="syncSt" aria-live="polite"></span>
-  <div class="gpick kpick"><button class="gplay" id="kPlay" aria-label="Üben" aria-haspopup="true" aria-expanded="false" title="Üben"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button><div class="gmenu" id="kMenu" hidden><button id="kDay"><b>Heute</b></button><button id="kRep"><b>Wiederholen</b></button><button id="kNew"><b>Lernen</b></button></div></div>
+  <div class="gpick kpick"><button class="gplay kmix" id="kMix" aria-label="Neue Karten mischen" title="Mischen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.2-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.2 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></button><button class="gplay" id="kPlay" aria-label="Üben" aria-haspopup="true" aria-expanded="false" title="Üben"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button><div class="gmenu" id="kMenu" hidden><button id="kDay"><b>Heute</b></button><button id="kRep"><b>Wiederholen</b></button><button id="kNew"><b>Lernen</b></button></div></div>
 </div>
 
 <section id="vCards">
@@ -525,17 +556,21 @@ header{position:relative}
 
 <section id="vVerbs" hidden>
   <div class="lib">
-    <h2>Verben <small id="vCount"></small></h2>
-    <div class="srow vrow"><div class="seg slv" id="vLvls" role="group" aria-label="Levels"><button data-l="A1">A1</button><button data-l="A2">A2</button><button data-l="B1">B1</button><button data-l="B2">B2</button></div><div class="gpick"><button class="gplay" id="vPlay" aria-label="Spiel wählen" aria-haspopup="true" aria-expanded="false" title="Spielen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button><div class="gmenu" id="vMenu" hidden><button data-x="conj"><b>Präsens</b></button><button data-x="perf"><b>Perfekt</b></button></div></div></div>
+    <div class="ttl"><h2>Verben <small id="vCount" hidden></small></h2><div class="lsw tsw" id="vTense" role="group" aria-label="Zeitform"><button data-t="pr">Präsens</button><button data-t="pf">Perfekt</button></div></div>
+    <div class="srow vrow"><div class="seg slv" id="vLvls" role="group" aria-label="Levels"><button data-l="A1">A1</button><button data-l="A2">A2</button><button data-l="B1">B1</button><button data-l="B2">B2</button></div><div class="sbtns"><button class="gplay" id="vMix" aria-label="Mischen" title="Mischen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.2-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.2 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></button><div class="gpick"><button class="gplay" id="vPlay" aria-label="Spiel wählen" aria-haspopup="true" aria-expanded="false" title="Spielen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button><div class="gmenu" id="vMenu" hidden><button data-x="conj"><b>Präsens</b></button><button data-x="perf"><b>Perfekt</b></button></div></div></div></div>
     <input id="vq" type="search" placeholder="Search a verb" aria-label="Search verbs">
-    <div class="vgrid" id="vlist"></div>
+    <ul class="sgrid vcards" id="vlist"></ul>
   </div>
 </section>
 
 <section id="vLib" hidden>
+  <div class="tpick hpick" id="hPick" hidden>
+    <div class="tpk"><h2 class="stitle">Hören</h2><button class="sx" id="hPkX" aria-label="Schließen" title="Schließen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="hch"><button data-x="hearT"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="4.5" rx="2"/><rect x="4" y="10" width="16" height="4.5" rx="2"/><rect x="4" y="16" width="16" height="4.5" rx="2"/></svg><b>Test</b></button><button data-x="hearW"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><b>Schreiben</b></button></div>
+  </div>
   <div class="lib">
     <h2>Bibliothek</h2>
-    <div class="srow"><input id="q" type="search" placeholder="Search German, Türkçe or English" aria-label="Search the library"><div class="gpick"><button class="gplay" id="lPlay" aria-label="Übersetzen starten" title="Übersetzen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button></div></div>
+    <div class="srow"><input id="q" type="search" placeholder="Search German, Türkçe or English" aria-label="Search the library"><div class="gpick"><button class="gplay" id="lPlay" aria-label="Spiel wählen" aria-haspopup="true" aria-expanded="false" title="Spielen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button><div class="gmenu" id="lMenu" hidden><button data-x="trans"><b>Übersetzen</b></button><button data-h="1"><b>Hören</b></button></div></div></div>
     <ul class="rows" id="rows"></ul>
   </div>
 </section>
@@ -545,7 +580,7 @@ header{position:relative}
   <div class="empty" id="qDone" hidden>Super! You know the article of all your green nouns (80% or more right in the last 10 answers). Mark more words green, or <button class="tool" id="qAgain" style="margin-top:8px">practise them all again</button></div>
   <div class="empty" id="qEmpty" hidden>The quiz uses your green (✓ Kenne ich) nouns. Mark some nouns green on the Karten page, then come back.</div>
   <div id="qPlay">
-  <div class="score"><span>Richtig <b id="sOk">0</b> / <b id="sAll">0</b></span><span>Serie <b id="sStreak">0</b></span><span>Sicher <b id="sSure">0</b></span><button class="tool" id="sReset">Neu starten</button></div>
+  <div class="score"><span>Richtig <b id="sOk">0</b> / <b id="sAll">0</b></span><span hidden>Serie <b id="sStreak">0</b></span><span>Sicher <b id="sSure">0</b></span><button class="tool" id="sReset">Neu starten</button></div>
   <div class="qcard">
     <div class="qtop"></div>
     <div class="qbody">
@@ -7616,7 +7651,7 @@ const backCls=x=>{const n=Math.max((x.tr||'').length,(x.en||'').length);return n
 function cardHTML(x,i,enter){
   if(!x)return `<div class="slot" aria-hidden="true"></div>`;
   return `<div class="card${enter?' enter':''}" tabindex="0" role="button" aria-label="${esc(full(x))}, flip" data-i="${i}"><div class="in">
-<div class="face"><div class="body">${front(x)}</div></div>
+<div class="face"><button class="csay" type="button" aria-label="Anhören" title="Anhören"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.3a8 8 0 0 1 0 11.4"/></svg></button><div class="body">${front(x)}</div></div>
 <div class="face back"><div class="body${backCls(x)}"><div class="tr" lang="tr">${esc(x.tr)}</div>${x.en?`<div class="en" lang="en">${esc(x.en)}</div>`:''}</div>${RATE}</div>
 </div></div>`;
 }
@@ -7743,13 +7778,16 @@ $('lvls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('mLvB').onclick=e=>{e.stopPropagation();const o=!$('bar').classList.contains('showLv');$('bar').classList.remove('showSt');$('bar').classList.toggle('showLv',o);$('mLvB').setAttribute('aria-expanded',o);$('mStB').setAttribute('aria-expanded',false)};
 $('mStB').onclick=e=>{e.stopPropagation();const o=!$('bar').classList.contains('showSt');$('bar').classList.remove('showLv');$('bar').classList.toggle('showSt',o);$('mStB').setAttribute('aria-expanded',o);$('mLvB').setAttribute('aria-expanded',false)};
 document.addEventListener('click',e=>{if(!e.target.closest('#bar')){$('bar').classList.remove('showLv','showSt');$('mLvB').setAttribute('aria-expanded',false);$('mStB').setAttribute('aria-expanded',false)}});
+function kMix(){fill();const reduce=!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)return;
+  [...$('grid').children].forEach((c,i)=>c.animate&&c.animate([{opacity:0,transform:'translateY(12px) scale(.95)'},{opacity:1,transform:'none'}],{duration:360,delay:Math.min(i*25,300),easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+  for(const b of [$('kMix')])b.querySelector('svg').animate?.([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:450,easing:'ease-out'})}
 $('trays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;fill();$('bar').classList.remove('showSt');$('mStB').setAttribute('aria-expanded',false)});
 
 /* tap = flip, tap-and-hold / right-click = menu */
 let lp=null,noClickUntil=0,menuAt=0,menuIdx=-1;
 const grid=$('grid');
 grid.addEventListener('pointerdown',e=>{
-  const card=e.target.closest('.card');if(!card||e.target.closest('.rate')||e.button>0)return;
+  const card=e.target.closest('.card');if(!card||e.target.closest('.rate')||e.target.closest('.csay')||e.button>0)return;
   const x0=e.clientX,y0=e.clientY;
   lp={x0,y0,t:setTimeout(()=>{lp=null;noClickUntil=Date.now()+800;openMenu(+card.dataset.i,x0,y0)},550)};
 });
@@ -7759,6 +7797,7 @@ grid.addEventListener('contextmenu',e=>{const card=e.target.closest('.card');if(
 grid.addEventListener('click',e=>{
   if(Date.now()<noClickUntil)return;
   const card=e.target.closest('.card');if(!card||card.dataset.i===undefined)return;
+  const sp=e.target.closest('.csay');if(sp){e.stopPropagation();const x=slots[+card.dataset.i];if(x&&TTS.ok)TTS.say(sayText(x),false,sp);return}
   const b=e.target.closest('.rate button');
   if(b){e.stopPropagation();rate(+card.dataset.i,b.dataset.s);return}
   card.classList.toggle('flip')});
@@ -7953,21 +7992,28 @@ function conj(inf,p){
   const f=present(b).map((v,i)=>v+(refl?' '+REFL[i]:'')+(pre?' '+(pre==='wiederher'?'wieder her':pre):''));
   return {f,refl,pf};
 }
+let verbMix=null;
 function renderVerbs(){
   const q=$('vq').value.trim().toLowerCase();
   for(const b of $('vLvls').children)b.setAttribute('aria-pressed',lvls.has(b.dataset.l));
   const all=uniq(W.filter(x=>x.a==='v'&&S[x.k]==='g'&&inLv(x)));
-  const vs=all.filter(x=>!q||(x.w+' '+x.tr+' '+x.en).toLowerCase().includes(q)).sort((a,b)=>a.w.replace(/^sich /,'').localeCompare(b.w.replace(/^sich /,''),'de'));
+  if(!verbMix)verbMix=new Map();for(const x of all)if(!verbMix.has(x.k))verbMix.set(x.k,Math.random());
+  const vs=all.filter(x=>!q||(x.w+' '+x.tr+' '+x.en).toLowerCase().includes(q)).sort((a,b)=>verbMix.get(a.k)-verbMix.get(b.k));
   $('vCount').textContent=all.length?all.length+' Verben':'';
-  if(!all.length){$('vlist').innerHTML='<div class="empty">Here you see the conjugation of the verbs you marked green (✓). Open the Verben topic on Karten, flip a verb and press ✓.</div>';return}
+  if(!all.length){$('vlist').innerHTML='<li class="empty">Here you see the verbs you marked green (✓). Open the Verben topic on Karten, flip a verb and press ✓.</li>';return}
   $('vlist').innerHTML=vs.length?vs.map(x=>{
-    const {f,refl,pf}=conj(x.w,x.p);
-    const ex=pf&&(pf.aux==='sein'||pf.aux==='haben')?'ich '+(pf.aux==='sein'?'bin':'habe')+(refl?' mich':'')+' '+pf.part:'';
-    return `<article class="vb"><h3 lang="de">${esc(x.w)}</h3><p class="vm">${esc(x.tr)} · ${esc(x.en)}</p>
-<table lang="de">${f.map((v,i)=>`<tr><td>${PRON[i]}</td><td>${esc(v)}</td></tr>`).join('')}</table>
-<p class="pf"><span>Perfekt</span>${pf?`${pf.aux?'<b>('+pf.aux+')</b> ':''}${esc(pf.part)}`:'– <small>add it with tap-and-hold → Bearbeiten on the card</small>'}</p>${ex?`<p class="ex" lang="de">${esc(ex)}</p>`:''}</article>`}).join(''):'<div class="empty">No match.</div>';
+    const {f,pf,refl}=conj(x.w,x.p),aux=pf&&pf.part&&{sein:['bin','bist','ist','sind','seid','sind'],haben:['habe','hast','hat','haben','habt','haben']}[pf.aux];
+    return `<li data-k="${esc(x.k)}"><button class="sfl" aria-label="${esc(x.w)} umdrehen"><span class="fr"><span class="w" lang="de">${esc(x.w)}</span></span><span class="bk vbk">
+<span class="vcj cpr" lang="de">${f.map((v,i)=>`<span>${PRON[i]}</span><b>${esc(v)}</b>`).join('')}</span>
+<span class="vpf cpf" lang="de">${aux?`<span>(${pf.aux})</span> <b>${refl?'sich ':''}${esc(pf.part)}</b>`:'<b>–</b>'}</span>${x.tr||x.en?`<span class="vmean">${esc([x.tr,x.en].filter(Boolean).join(' · '))}</span>`:''}</span></button></li>`}).join(''):'<li class="empty">No match.</li>';
 }
 $('vq').addEventListener('input',renderVerbs);
+$('vlist').addEventListener('click',e=>{const b=e.target.closest('.sfl');if(b)b.classList.toggle('on')});
+/* Präsens / Perfekt on the back of the verb cards (flipped cards stay flipped) */
+function setTense(t){try{localStorage.setItem('wk_vt',t)}catch(e){}$('vlist').classList.toggle('showPf',t==='pf');
+  $('vTense').classList.toggle('isPf',t==='pf');for(const b of $('vTense').children)b.setAttribute('aria-pressed',b.dataset.t===t)}
+$('vTense').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTense(b.dataset.t)});
+{let t='pr';try{if(localStorage.getItem('wk_vt')==='pf')t='pf'}catch(e){}setTense(t)}
 
 /* ---------- article rules (shown after an answer) ---------- */
 const AR=[ /* [ending regex, article, label, example, always?] */
@@ -8069,12 +8115,14 @@ let LANG='tr';try{LANG=localStorage.getItem('wk_lang')==='en'?'en':'tr'}catch(e)
 /* meaning shown in games / Nomen: Turkish or English (switch at the top) */
 const mean=x=>LANG==='en'&&x.en?x.en:(x.tr||x.en||'');
 function setLang(l){LANG=l;try{localStorage.setItem('wk_lang',l)}catch(e){}
-  for(const w of document.querySelectorAll('.lsw')){w.classList.toggle('isEn',l==='en');for(const b of w.children)b.setAttribute('aria-pressed',b.dataset.l===l)}
+  for(const w of document.querySelectorAll('.lsw:not(.tsw)')){w.classList.toggle('isEn',l==='en');for(const b of w.children)b.setAttribute('aria-pressed',b.dataset.l===l)}
   /* update every meaning on screen in place: flipped cards and the current question stay as they are */
   const by=new Map(W.map(x=>[x.k,x]));
   for(const el of document.querySelectorAll('[data-mk]')){const x=by.get(el.dataset.mk);if(x){el.textContent=mean(x);el.lang=LANG}}}
 const HOUR=36e5,DAY=24*HOUR,START=30,TYPE_GATE=3,TYPE_MIN=34;
 /* Heute / Wiederholen / Lernen: typing only once the word has min. 34 points */
+/* from 50 points, words you can type are only asked as typing (no multiple choice) */
+const CHOOSE_MAX=50,typeOnly=x=>canType(x)&&(M[x.k]&&M[x.k].sc!=null?M[x.k].sc:START)>=CHOOSE_MAX;
 const canType=x=>typable(x)&&(M[x.k]&&M[x.k].sc!=null?M[x.k].sc:START)>=TYPE_MIN;
 const isNounX=x=>x.a==='der'||x.a==='die'||x.a==='das';
 function typable(x){if(!x.tr||TR_SKIP.has(x.cat))return false;const t=deTarget(x);if(/[?!.,:;0-9]/.test(t)||/^(ich|du|er|sie|es|wir|ihr)\s/i.test(t))return false;return trParts(x).body.split(/\s+/).length<=3}
@@ -8084,7 +8132,13 @@ function mOf(x){let m=M[x.k];
 const scoreOf=x=>S[x.k]==='g'?mOf(x).sc:0;
 const isMax=x=>S[x.k]==='g'&&mOf(x).sc>=100;
 /* how often a green word is picked: 30 points ≈ 1.4×, 60 ≈ 0.8×, 90 ≈ 0.2×, 100 never */
-const scoreW=x=>{if(S[x.k]!=='g')return 1;const sc=mOf(x).sc;return sc>=100?0:Math.max(.1,(100-sc)/50)};
+/* higher score = picked less often (soft: Wiederholen, where questions get harder with the score).
+   3+ correct answers in a row lift that for the word, so it can finish the way to 100 —
+   one wrong answer resets the streak; not on days the word has already used its 12 full points */
+const STREAK=3;
+const scoreW=(x,soft)=>{if(S[x.k]!=='g')return 1;const m=mOf(x),sc=m.sc;if(sc>=100)return 0;
+  const w=Math.max(soft?.7:.1,(100-sc)/50);
+  return (m.st||0)>=STREAK&&(m.day!==today()||(m.dp||0)<12)?Math.max(w,1):w};
 /* bars: 20–35 · 36–51 · 52–67 · 68–83 · 84–100 */
 function lvOf(x){if(S[x.k]!=='g')return 0;return Math.max(1,Math.min(5,1+Math.floor((mOf(x).sc-20)/16)))}
 let mSaveT=0,mDirty=new Set();
@@ -8107,12 +8161,12 @@ function mAns(x,res,kind,extra,pts,pen){if(!x||S[x.k]!=='g')return 0;
     let raw=pts||2,gain=0,E=m.dp||0;
     if(E<12){const t=Math.min(raw,12-E);gain+=t;E+=t;raw-=t}
     if(raw>0&&E<20){const t=Math.min(raw/2,20-E);gain+=t;E+=t}
-    m.dp=E;delete m.dn;
+    m.dp=E;delete m.dn;m.st=(m.st||0)+1;
     if(res.type===true&&typable(x))m.tc=(m.tc||0)+1;
-    const cap=typable(x)&&(m.tc||0)<TYPE_GATE?83.5:100;
+    const cap=100;/* typing gate removed: from 50 points words are typed anyway */
     m.sc=Math.min(Math.max(m.sc,Math.min(cap,m.sc+gain)),100);m.sc=Math.round(m.sc*10)/10;
   }else{
-    m.wr=now;m.sc=Math.round((m.sc-(pen!=null?pen:(pts||2)/2))*10)/10;
+    m.wr=now;m.st=0;m.sc=Math.round((m.sc-(pen!=null?pen:(pts||2)/2))*10)/10;
     if(m.sc<20){delete M[x.k];mDirty.add(x.k);S[x.k]='y';save();mSave();
       if(fb&&fb.pushM&&me)fb.pushM(pid(me),me,{[x.k]:null}).catch(()=>{});return 'grey'}
   }
@@ -8135,7 +8189,7 @@ function lvWrong(G,x){G.lives--;G.wrongLv.push(x);lvDraw(G);return G.lives<=0}
 function lvPick(G,P,recent){G.pickN++;if(G.retry.length&&G.pickN%2===0)return G.retry.shift();return wpick(P,recent)}
 
 /* ---------- game records: kept on this device and in the person's progress doc (field g) ---------- */
-const GAMES=[['sort','Artikel Quiz','wk_sortbest'],['fall','Wortregen','wk_fallbest2'],['swipe','Richtig oder falsch?','wk_best_swipe'],['plural','Plural-Jagd','wk_best_plural'],['conj','Präsens','wk_best_conj'],['perf','Perfekt','wk_best_perf'],['trans','Übersetzen','wk_best_trans']];
+const GAMES=[['sort','Artikel Quiz','wk_sortbest'],['fall','Wortregen','wk_fallbest2'],['swipe','Richtig oder falsch?','wk_best_swipe'],['plural','Plural-Jagd','wk_best_plural'],['conj','Präsens','wk_best_conj'],['perf','Perfekt','wk_best_perf'],['trans','Übersetzen','wk_best_trans'],['hearT','Hören · Test','wk_best_hearT'],['hearW','Hören · Schreiben','wk_best_hearW']];
 const GKEY=Object.fromEntries(GAMES.map(([id,,k])=>[k,id])),GNAME=Object.fromEntries(GAMES.map(([id,n])=>[id,n]));
 const getBest=id=>{const g=GAMES.find(x=>x[0]===id);try{return+localStorage.getItem(g[2])||0}catch(e){return 0}};
 function setBest(id,v){const g=GAMES.find(x=>x[0]===id);try{localStorage.setItem(g[2],v)}catch(e){}}
@@ -8177,8 +8231,10 @@ function setQMode(m){qmode=m;
   $('quizMode').hidden=m!=='quiz';$('sortMode').hidden=m!=='sort';
   if(m==='quiz'){stopSort();newQ()}else if((!sg||sg.over)&&(!fg||fg.over)&&(!xg||xg.over))sortIntro()}
 const greenNouns=()=>uniq(W.filter(x=>(x.a==='der'||x.a==='die'||x.a==='das')&&S[x.k]==='g'&&inLv(x)));
+/* Nomen games stop at 80 points: from there a noun only grows by typing */
+const GAME_MAX=80,underGameMax=x=>(M[x.k]&&M[x.k].sc!=null?M[x.k].sc:START)<GAME_MAX;
 function sortPool(){
-  return greenNouns().filter(x=>!isMax(x))}
+  return greenNouns().filter(x=>!isMax(x)&&underGameMax(x))}
 const MINW=4;
 function needMore(n,what){if(n>=MINW)return false;toast(`Du brauchst mindestens ${MINW} gelernte ${what} (grün) für dieses Spiel.`,true);return true}
 let nounMix=null;
@@ -8188,7 +8244,7 @@ function sortIntro(){if(gHost!=='quiz')mountGame('quiz');document.body.classList
   if(!nounMix)nounMix=new Map();const g0=greenNouns();for(const x of g0)if(!nounMix.has(x.k))nounMix.set(x.k,Math.random());
   const g=g0.sort((a,b)=>nounMix.get(a.k)-nounMix.get(b.k));
   $('sCnt').textContent=g.length||'';
-  $('sGrid').innerHTML=g.length?g.map(x=>`<li><button class="sfl" aria-label="${esc(x.w)} umdrehen"><span class="fr"><span class="w" lang="de">${esc(x.w)}</span></span><span class="bk ${x.a}"><span lang="de"><span class="a ${x.a}">${x.a}</span> <span class="w">${esc(x.w)}</span></span><span class="t" lang="${LANG}" data-mk="${esc(x.k)}">${esc(mean(x))}</span></span></button></li>`).join('')
+  $('sGrid').innerHTML=g.length?g.map(x=>`<li data-k="${esc(x.k)}"><button class="sfl" aria-label="${esc(x.w)} umdrehen"><span class="fr"><span class="w" lang="de">${esc(x.w)}</span></span><span class="bk ${x.a}"><span lang="de"><span class="a ${x.a}">${x.a}</span> <span class="w">${esc(x.w)}</span></span><span class="t" lang="${LANG}" data-mk="${esc(x.k)}">${esc(mean(x))}</span></span></button></li>`).join('')
     :`<li class="empty">Noch keine Nomen gelernt. Markiere Nomen auf der Karten-Seite grün, dann kannst du hier spielen.</li>`}
 function stopSort(){if(sg){clearInterval(sg.tm);sg.over=true}}
 function startSort(){
@@ -8230,7 +8286,7 @@ function sortAnswer(g){
     setTimeout(()=>{if(sg.over)return;dead?endSort():nextSort()},1000);
   }
   $('sPts').textContent=sg.pts;
-  $('sFire').textContent=sg.streak>=3?'🔥 '+sg.streak+(sg.streak>=10?' ×3':sg.streak>=5?' ×2':''):'';
+  $('sFire').textContent='';/* streak bonus still counts, but isn't shown */
   tickSort();
 }
 /* ---------- Wortregen: one word falls, steer it into der / die / das with ← → (like Tetris) ---------- */
@@ -8287,7 +8343,7 @@ function land(){
     fg.nt=setTimeout(dead?endFall:nextFall,900);
   }
   $('fPts').textContent=fg.pts;
-  $('fFire').textContent=fg.streak>=3?'🔥 '+fg.streak+(fg.streak>=10?' ×3':fg.streak>=5?' ×2':''):'';
+  $('fFire').textContent='';
 }
 function endFall(){
   if(!fg||fg.over)return;const g=fg;stopFall();$('fPlay').hidden=true;
@@ -8317,7 +8373,7 @@ function wpick(P,recent){let c=P.filter(x=>!recent.includes(x.k));if(!c.length)c
   const w=x=>qWeight(x.k)*scoreW(x);let t=0;for(const x of c)t+=w(x);let r=Math.random()*t;for(const x of c){r-=w(x);if(r<=0)return x}return c[c.length-1]}
 /* games can run inside another page (Verben): move the play + result panels there */
 let gHost='quiz';
-function mountGame(h){gHost=h;const box=h==='verbs'?$('vVerbs'):h==='lib'?$('vLib'):$('sortMode');
+function mountGame(h){gHost=h;for(const r of document.querySelectorAll('#xPlay .lswrow'))r.hidden=h==='verbs'||h==='lib'&&!(xg&&xg.id==='hearT'&&!xg.over);const box=h==='verbs'?$('vVerbs'):h==='lib'?$('vLib'):$('sortMode');
   if($('xPlay').parentElement!==box){box.appendChild($('xPlay'));box.appendChild($('sEnd'))}
   $('vVerbs').querySelector('.lib').hidden=h==='verbs';$('vLib').querySelector('.lib').hidden=h==='lib';
   $('sBack').textContent=h==='verbs'?'← Meine Verben':h==='lib'?'← Bibliothek':'← Meine Nomen'}
@@ -8343,7 +8399,7 @@ function xEnd(){if(!xg||xg.over)return;const g=xg;xStop();$('xPlay').hidden=true
 function xScore(right,miss,hist_){const g=xg;g.n++;
   if(hist_)Q[hist_.k]=(hist(hist_.k)+(right?'1':'0')).slice(-10),save();
   if(right){g.ok++;g.streak++;g.pts+=1+(g.streak>=10?2:g.streak>=5?1:0)}else{g.streak=0;if(miss)g.miss.push(miss);if(g.levels){if(lvWrong(g,miss))g.dead=true}else if(g.lives){g.lives--;xLivesDraw();if(!g.lives)g.dead=true}else{g.end-=2000;xTick()}}
-  $('xPts').textContent=g.pts;$('xFire').textContent=g.streak>=3?'🔥 '+g.streak+(g.streak>=10?' ×3':g.streak>=5?' ×2':''):''}
+  $('xPts').textContent=g.pts;$('xFire').textContent=''}
 const nounPool=()=>sortPool();
 
 /* 1. Richtig oder falsch? — swipe right if the article is right */
@@ -8396,7 +8452,37 @@ function plAns(p){const c=xg.cur;if(!c||c.busy)return;c.busy=true;const right=p=
   $('bQ').classList.add(right?'ok':'bad');xg.nt=setTimeout(xg.dead?xEnd:plNext,right?500:1200)}
 
 /* Verben: Konjugieren — type the present-tense form */
-const vnorm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.!?,]/g,'').replace(/\s+/g,' ').trim();
+/* nouns with 45+ points: no article hint any more, the article must be written */
+const ART_MIN=45,artReq=x=>(x.a==='der'||x.a==='die'||x.a==='das')&&(M[x.k]&&M[x.k].sc!=null?M[x.k].sc:START)>=ART_MIN;
+/* ---------- Akkusativ / Dativ (nouns with 60+ points) ----------
+   step 2 (60+): case named, changed noun ending shown as a hint next to the box
+   step 3 (80+): only a preposition (+ wo?/wohin? for two-way ones), no hints
+   earlier steps stay in the mix */
+const CASE2=60,CASE3=80;
+const WEAK=new Set('Mensch Herr Nachbar Bauer Held Bär Prinz Fürst Graf Narr Student Präsident Patient Assistent Agent Dirigent Konkurrent Absolvent Polizist Tourist Journalist Spezialist Pianist Komponist Christ Elefant Praktikant Demonstrant Lieferant Musikant Soldat Kandidat Diplomat Automat Pilot Idiot Patriot Fotograf Architekt Philosoph Planet Prophet Astronaut Kosmonaut Kamerad Katholik Spatz Bandit Fotograph Kollege Junge Kunde Name Gedanke Buchstabe Glaube Friede Wille Same Funke'.split(' '));
+const NOT_WEAK=new Set('Käse See Tee Kaffee Schnee Klee Zeh Charme Friseur'.split(' '));
+const isWeak=x=>x.a==='der'&&!NOT_WEAK.has(x.w)&&!/(käse|guide|frame|code|service|knigge|cache|software|hardware)$/i.test(x.w)&&(WEAK.has(x.w)||/[^e]e$/.test(x.w));
+const weakForm=w=>w==='Herr'?'Herrn':/e$/.test(w)?w+'n':/(er|ar)$/.test(w)&&w!=='Bär'?w+'n':w+'en';
+const okPl=x=>x.p&&!/^(–|-|Pl\.?|)$/.test(x.p)&&!/[\s\/(]/.test(x.p)&&x.p!==x.w;
+const caseOK=x=>ISN(x)&&!/[\s\/().,!?-]/.test(x.w);
+const ART_C={Akk:{der:'den',die:'die',das:'das',pl:'die'},Dat:{der:'dem',die:'der',das:'dem',pl:'den'}};
+const PREP={Akk:['für','ohne','gegen','durch','um'],Dat:['mit','aus','nach','außer']},PREP2=['auf','über','unter','vor','hinter','neben'];
+function caseQ(x){
+  if(!caseOK(x))return null;const sc=M[x.k]&&M[x.k].sc!=null?M[x.k].sc:START;if(sc<CASE2)return null;
+  const steps=[1,2];if(sc>=CASE3)steps.push(3);const step=steps[Math.random()*steps.length|0];if(step===1)return null;
+  const pl=okPl(x)&&Math.random()<.3,g=pl?'pl':x.a;
+  const cs=Math.random()<(g==='der'?.5:.15)?'Akk':'Dat';
+  let form=x.w;
+  if(pl)form=cs==='Dat'&&!/[ns]$/.test(x.p)?x.p+'n':x.p;
+  else if(isWeak(x))form=weakForm(x.w);
+  else if(x.w==='Herz'&&cs==='Dat')form='Herzen';
+  const art=ART_C[cs][g];
+  let prep='',cue='';
+  if(step===3){if(Math.random()<.3){prep=PREP2[Math.random()*PREP2.length|0];cue=cs==='Dat'?'wo?':'wohin?'}else{const L=PREP[cs];prep=L[Math.random()*L.length|0]}}
+  const hint=step===2&&form!==x.w?(form.startsWith(x.w)?'…'+form.slice(x.w.length):form):'';
+  return{step,cs,pl,art,form,prep,cue,hint,ans:art+' '+form}}
+/* é = e, à = a … (ä ö ü ß stay as ae oe ue ss) */
+const vnorm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.!?,]/g,'').replace(/\s+/g,' ').trim();
 const AUX_H=['habe','hast','hat','haben','habt','haben'],AUX_S=['bin','bist','ist','sind','seid','sind'];
 const VPRON=[['ich',0],['du',1],['er',2],['sie',2],['es',2],['wir',3],['ihr',4],['sie (Pl.)',5],['Sie',5]];
 function verbPool(perf){
@@ -8417,10 +8503,10 @@ function cjNext(){
 }
 function cjAns(v){const c=xg.cur;if(!c||c.busy||!v.trim())return;c.busy=true;
   let t=vnorm(v);const p=vnorm(c.pr.replace(' (Pl.)',''));if(t.startsWith(p+' '))t=t.slice(p.length+1);
-  const right=t===vnorm(c.ans);mAns(c.x,{rep:right},'conj',{i:c.i,pr:c.pr,pf:!!c.perf},3);xScore(right,{...c.x,_pr:c.pr,_ans:c.ans,_pf:c.perf,k:c.x.k+'|'+c.pr+'|'+c.perf},null);
+  const right=t===vnorm(c.ans);mAns(c.x,{rep:right},'conj',{i:c.i,pr:c.pr,pf:!!c.perf},6,2);xScore(right,{...c.x,_pr:c.pr,_ans:c.ans,_pf:c.perf,k:c.x.k+'|'+c.pr+'|'+c.perf},null);
   solved($('bQ'),`${esc(c.pr.replace(' (Pl.)',''))} ${esc(c.ans)}`,c.x,right,'bq');
   $('cjI').disabled=true;
-  xg.nt=setTimeout(xg.dead?xEnd:cjNext,right?700:2100)}
+  xg.nt=setTimeout(xg.dead?xEnd:cjNext,right?1200:2500)}
 
 /* Bibliothek: Übersetzen — see Türkçe + English, write the German word */
 const TR_SKIP=new Set(['wissen','sprueche','alltag']);
@@ -8444,9 +8530,9 @@ function trParts(x){
   return{pre,body:w,post}}
 function trNext(){
   if(!xg||xg.over)return;const x=wpick(xg.pool,xg.recent);xg.recent.push(x.k);xg.recent=xg.recent.slice(-25);
-  const noun=ISN(x),pt=trParts(x);xg.cur={x,ans:[pt.pre,pt.body,pt.post].filter(Boolean).join(' '),noun,pt,busy:false};
-  $('xBody').innerHTML=`<div class="bq${noun?' t'+x.a:''}" id="bQ"><div class="big trq" lang="tr">${esc(x.tr)}</div>${x.en?`<div class="m" lang="en">${esc(x.en)}</div>`:''}</div>
-  <form class="cjf" id="cjF" autocomplete="off">${pt.pre?`<span class="tpre ${noun?x.a:''}" lang="de">${esc(pt.pre)}</span>`:''}<input id="cjI" lang="de" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="auf Deutsch" aria-label="Deutsches Wort">${pt.post?`<span class="tpre tpost" lang="de">${esc(pt.post)}</span>`:''}<button class="cjgo" aria-label="Prüfen">↵</button></form>
+  const noun=ISN(x),pt=trParts(x),ra=artReq(x);xg.cur={x,ans:[pt.pre,pt.body,pt.post].filter(Boolean).join(' '),noun,pt,busy:false,reqArt:ra};
+  $('xBody').innerHTML=`<div class="bq${noun&&!ra?' t'+x.a:''}" id="bQ"><div class="big trq" lang="tr">${esc(x.tr)}</div>${x.en?`<div class="m" lang="en">${esc(x.en)}</div>`:''}</div>
+  <form class="cjf" id="cjF" autocomplete="off">${pt.pre&&!ra?`<span class="tpre ${noun?x.a:''}" lang="de">${esc(pt.pre)}</span>`:''}<input id="cjI" lang="de" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="auf Deutsch" aria-label="Deutsches Wort">${pt.post?`<span class="tpre tpost" lang="de">${esc(pt.post)}</span>`:''}<button class="cjgo" aria-label="Prüfen">↵</button></form>
   <div class="cjk">${['ä','ö','ü','ß'].map(c=>`<button data-c="${c}" type="button">${c}</button>`).join('')}</div>`;
   const inp=$('cjI');inp.focus();
   $('cjF').onsubmit=e=>{e.preventDefault();trAns(inp.value)};
@@ -8455,29 +8541,58 @@ function trNext(){
 function trAns(v){const c=xg.cur;if(!c||c.busy||!v.trim())return;c.busy=true;
   /* the shown parts (article, ein/eine, sein…) may be typed too; they are not checked */
   let t=vnorm(v);const P=c.pt;
+  const artOk=!((xg.id==='hearW'&&c.noun)||c.reqArt)||t.startsWith(vnorm(P.pre)+' ');   /* Hören: the article must be written */
   if(P.pre&&t.startsWith(vnorm(P.pre)+' '))t=t.slice(vnorm(P.pre).length+1);t=t.replace(/^(der|die|das) /,'');
   if(P.post&&t.endsWith(' '+vnorm(P.post)))t=t.slice(0,-(vnorm(P.post).length+1));
   /* every word with the same meaning counts (pupsen = furzen) */
   const ok=new Set();for(const y of W)if(y===c.x||(y.tr===c.x.tr&&y.a===c.x.a)||(c.x.en&&y.en===c.x.en&&y.a===c.x.a)){const b=trParts(y).body;ok.add(vnorm(b));for(const part of b.split('/'))ok.add(vnorm(part.trim()))}
   const ns=z=>z.replace(/[\s-]/g,''),okN=new Set([...ok].map(ns));
-  const right=ok.has(t)||okN.has(ns(t));mAns(c.x,{rep:right,type:right},'type',null,6);   /* spaces and hyphens don't matter: schwarzemeer = Schwarze Meer */
+  const right=(ok.has(t)||okN.has(ns(t)))&&artOk;mAns(c.x,{rep:right,type:right},'type',null,(c.reqArt||xg.id==='hearW'&&c.noun)?8:6);   /* spaces and hyphens don't matter: schwarzemeer = Schwarze Meer */
   xScore(right,c.x,null);
   solved($('bQ'),(c.noun?`<span class="${c.x.a}">${c.x.a}</span> `+esc([c.pt.body,c.pt.post].filter(Boolean).join(' ')):esc(c.ans)),c.x,right,'bq'+(c.noun?' t'+c.x.a:''));
   $('cjI').disabled=true;
-  xg.nt=setTimeout(xg.dead?xEnd:trNext,right?700:2300)}
+  xg.nt=setTimeout(xg.dead?xEnd:(xg.id==='hearW'?hwNext:trNext),right?700:2300)}
 
 /* after an answer: only the correct German, big, and the Turkish small underneath */
-function solved(el,de,w,right,cls){if(!el)return;el.className=(cls||el.className.replace(/\s*\b(ok|bad)\b/g,''))+(right?' ok':' bad');
-  el.innerHTML=`<div class="sol ${right?'okc':'badc'}" lang="de">${de}</div><div class="soltr" lang="${LANG}" data-mk="${esc(w.k)}">${esc(mean(w))}</div>`}
+function solved(el,de,w,right,cls){if(!el)return;const both=el.id==='bQ'&&(gHost==='verbs'||gHost==='lib')&&!(xg&&xg.id==='hearT');/* Verben + Bibliothek games: Turkish and English together */el.className=(cls||el.className.replace(/\s*\b(ok|bad)\b/g,''))+(right?' ok':' bad');
+  el.innerHTML=`<div class="sol ${right?'okc':'badc'}" lang="de">${de}</div>${both?`<div class="soltr">${esc([w.tr,w.en].filter(Boolean).join(' · '))}</div>`:`<div class="soltr" lang="${LANG}" data-mk="${esc(w.k)}">${esc(mean(w))}</div>`}`}
 const tenseTag=perf=>perf?'<span class="tns2">Perfekt</span>':'';
 
+/* ---------- Hören: the device's German voice reads the word ---------- */
+const TTS=(()=>{const ok='speechSynthesis' in window;let v=null;
+  const pick=()=>{const vs=speechSynthesis.getVoices().filter(z=>/^de([-_]|$)/i.test(z.lang));
+    v=vs.find(z=>/^de[-_]DE/i.test(z.lang)&&/Anna|Helena|Petra|Markus|Yannick|Google Deutsch|Katja|Conrad/i.test(z.name))||vs.find(z=>/^de[-_]DE/i.test(z.lang))||vs[0]||null};
+  if(ok){pick();speechSynthesis.addEventListener?.('voiceschanged',pick)}
+  return{ok,say(t,slow,btn){if(!ok)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(v)u.voice=v;u.rate=slow?.6:.9;
+    if(btn){btn.classList.add('on');u.onend=u.onerror=()=>btn.classList.remove('on')}speechSynthesis.speak(u)}}})();
+const sayText=x=>{const p=trParts(x);return[p.pre,p.body,p.post==='sein'||p.post==='haben'?'':p.post].filter(Boolean).join(' ').replace(/\s*\/\s*/g,', ')};
+const SPK=w=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.3 6.3a8 8 0 0 1 0 11.4"/></svg>`;
+/* the speaker plays the word; every second tap plays it slowly */
+function hearCard(x){return `<div class="bq" id="bQ"><button class="hsay" id="hSay" type="button" aria-label="Anhören" title="Anhören">${SPK(44)}</button></div>`}
+function hearWire(x){let n=0;const b=$('hSay'),play=()=>TTS.say(sayText(x),n++%2===1,b);b.onclick=()=>{play();const i=$('cjI');if(i&&!i.disabled)i.focus()};setTimeout(play,250)}
+function hwNext(){trNext();const x=xg.cur.x;$('bQ').outerHTML=hearCard(x);for(const t of $('xBody').querySelectorAll('.tpre'))t.remove();/* you hear the article, so you write it too */$('cjI').placeholder='Was hörst du?';hearWire(x)}
+function htNext(){
+  if(!xg||xg.over)return;const x=wpick(xg.pool,xg.recent);xg.recent.push(x.k);xg.recent=xg.recent.slice(-25);
+  xg.cur={x,busy:false};const opts=meaningOpts(x,4).sort(()=>Math.random()-.5);
+  $('xBody').innerHTML=hearCard(x)+`<div class="tbtns opts">${opts.map(o=>`<button data-o="${esc(o.k)}" data-mk="${esc(o.k)}" lang="${LANG}">${esc(mean(o))}</button>`).join('')}</div>`;
+  hearWire(x);
+  $('xBody').querySelector('.opts').onclick=e=>{const b=e.target.closest('button');const c=xg.cur;if(!b||!c||c.busy)return;c.busy=true;const right=b.dataset.o===x.k;
+    for(const o of $('xBody').querySelectorAll('.opts button')){o.disabled=true;if(o.dataset.o===x.k)o.classList.add('ok')}if(!right)b.classList.add('bad');
+    mAns(x,{rep:right},'choose',null,2);xScore(right,x,null);
+    const pt=trParts(x);solved($('bQ'),(ISN(x)?`<span class="${x.a}">${x.a}</span> `:pt.pre?esc(pt.pre)+' ':'')+esc([pt.body,pt.post].filter(Boolean).join(' ')),x,right,'bq'+(ISN(x)?' t'+x.a:''));
+    xg.nt=setTimeout(xg.dead?xEnd:htNext,right?1200:2500)}}
+function hearOpen(){closeG();if(!TTS.ok){alert('Dieser Browser kann leider nicht vorlesen.');return}
+  $('vLib').querySelector('.lib').hidden=true;$('hPick').hidden=false;$('hPick').querySelector('button[data-x]').focus()}
+function hearClose(){$('hPick').hidden=true;$('vLib').querySelector('.lib').hidden=false}
 const keyPick=(sel,map)=>e=>{const v=map[e.key];if(v===undefined)return false;const b=$('xBody').querySelectorAll(sel)[v];if(b){b.click();return true}return false};
 const XG={
+  hearT:{host:'lib',lives:3,what:'Wörter',pool:transPool,start:()=>htNext(),key_:keyPick('.opts button',{'1':0,'2':1,'3':2,'4':3}),fmt:x=>`<li><strong lang="de">${esc(deFull(x))}</strong> — ${esc([x.tr,x.en].filter(Boolean).join(' · '))}</li>`},
+  hearW:{host:'lib',lives:3,what:'Wörter',pool:transPool,start:()=>hwNext(),fmt:x=>`<li><strong lang="de">${esc(deFull(x))}</strong> — ${esc([x.tr,x.en].filter(Boolean).join(' · '))}</li>`},
   trans:{host:'lib',lives:3,what:'Wörter',pool:transPool,start:()=>trNext(),fmt:x=>`<li><strong lang="de">${esc(deFull(x))}</strong> — ${esc([x.tr,x.en].filter(Boolean).join(' · '))}</li>`},
   conj:{host:'verbs',lives:3,what:'Verben',pool:()=>verbPool(false),start:()=>cjNext(),fmt:x=>`<li><strong lang="de">${esc(x._pr.replace(' (Pl.)',''))} ${esc(x._ans)}</strong> <small class="tns">${x._pf?'Perfekt':'Präsens'}</small><br>${esc(x.w)} · ${esc(x.tr||'')}</li>`},
   perf:{host:'verbs',lives:3,what:'Verben mit Perfekt',pool:()=>verbPool(true),start:()=>cjNext(),fmt:x=>`<li><strong lang="de">${esc(x._pr.replace(' (Pl.)',''))} ${esc(x._ans)}</strong> <small class="tns">${x._pf?'Perfekt':'Präsens'}</small><br>${esc(x.w)} · ${esc(x.tr||'')}</li>`},
   swipe:{levels:true,what:'Nomen',pool:nounPool,start:()=>swNext(),key_:e=>{if(e.key==='ArrowRight'){swAns(true);return true}if(e.key==='ArrowLeft'){swAns(false);return true}return false}},
-  plural:{levels:true,what:'Nomen mit Plural',pool:()=>uniq(W.filter(x=>isNoun(x)&&S[x.k]==='g'&&!isMax(x)&&x.p&&x.p!=='–'&&x.p!=='Pl'&&!x.w.includes(' ')&&!x.w.includes('-')&&!x.p.includes(' ')&&x.p!==x.w&&inLv(x))),start:()=>plNext(),
+  plural:{levels:true,what:'Nomen mit Plural',pool:()=>uniq(W.filter(x=>isNoun(x)&&S[x.k]==='g'&&!isMax(x)&&underGameMax(x)&&x.p&&x.p!=='–'&&x.p!=='Pl'&&!x.w.includes(' ')&&!x.w.includes('-')&&!x.p.includes(' ')&&x.p!==x.w&&inLv(x))),start:()=>plNext(),
     key_:keyPick('.opts button',{'1':0,'2':1,'3':2}),
     fmt:x=>`<li><strong>${A(x.a)} ${esc(x.w)} → die ${esc(x.p)}</strong> — <span data-mk="${esc(x.k)}">${esc(mean(x))}</span></li>`}
 };
@@ -8485,7 +8600,10 @@ $('vLvls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(lvls.has(l)&&lvls.size>1)lvls.delete(l);else lvls.add(l);save();renderVerbs()});
 $('vPlay').onclick=e=>{e.stopPropagation();const m=$('vMenu'),o=m.hidden;closeG();m.hidden=!o;$('vPlay').setAttribute('aria-expanded',o)};
 $('vMenu').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b)xStart(b.dataset.x)});
-$('lPlay').onclick=e=>{e.stopPropagation();xStart('trans')};
+$('lPlay').onclick=e=>{e.stopPropagation();const m=$('lMenu'),o=m.hidden;closeG();m.hidden=!o;$('lPlay').setAttribute('aria-expanded',o)};
+$('lMenu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.h)hearOpen();else xStart(b.dataset.x)});
+$('hPkX').onclick=hearClose;
+$('hPick').querySelector('.hch').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b){$('hPick').hidden=true;xStart(b.dataset.x)}});
 for(const m of ['gMenu'])$(m).addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b)xStart(b.dataset.x)});
 $('xX').onclick=leaveGame;
 document.addEventListener('keydown',e=>{if((view()==='verbs'||view()==='lib')&&e.key==='Escape'&&xg&&!xg.over&&gHost!=='quiz')leaveGame()});
@@ -8508,7 +8626,18 @@ function endSort(){
 $('sGrid').addEventListener('click',e=>{const b=e.target.closest('.sfl');if(b)b.classList.toggle('on')});
 $('sLvls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;
   if(lvls.has(l)&&lvls.size>1)lvls.delete(l);else lvls.add(l);save();sortIntro()});
-$('sMix').onclick=()=>{nounMix=new Map(greenNouns().map(x=>[x.k,Math.random()]));sortIntro();const i=$('sMix').querySelector('svg');i.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:450,easing:'ease-out'})};
+/* shuffle animation: cards glide from their old place to the new one */
+function flipShuffle(list,render){
+  const old=new Map();for(const li of list.children)if(li.dataset.k)old.set(li.dataset.k,li.getBoundingClientRect());
+  render();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const H=innerHeight;let i=0;
+  for(const li of list.children){const r0=old.get(li.dataset.k);if(!r0)continue;const r=li.getBoundingClientRect();
+    if((r0.bottom<0||r0.top>H)&&(r.bottom<0||r.top>H))continue;
+    const dx=r0.left-r.left,dy=r0.top-r.top;if(!dx&&!dy)continue;
+    li.animate([{transform:`translate(${dx}px,${dy}px) scale(.96)`,zIndex:1},{transform:'none',zIndex:1}],{duration:480,delay:Math.min(i++*15,180),easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}}
+$('sMix').onclick=()=>{flipShuffle($('sGrid'),()=>{nounMix=new Map(greenNouns().map(x=>[x.k,Math.random()]));sortIntro()});const i=$('sMix').querySelector('svg');i.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:450,easing:'ease-out'})};
+$('kMix').onclick=kMix;
+$('vMix').onclick=()=>{flipShuffle($('vlist'),()=>{verbMix=null;renderVerbs()});$('vMix').querySelector('svg').animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:450,easing:'ease-out'})};
 $('sGo').onclick=()=>{closeG();startSort()};$('sBack').onclick=leaveGame;$('sX').onclick=sortIntro;
 $('sBoxes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sortAnswer(b.dataset.g)});
 /* drag the word card onto a box */
@@ -8546,11 +8675,11 @@ function repList(){
   /* only uncorrected meaning / typing mistakes — article, plural and verb mistakes are practised in Lernen */
   const mistakes=G.filter(x=>{const mi=M[x.k]&&M[x.k].mis;return mi&&now-mi.at<REP_NEW&&(mi.k==='choose'||mi.k==='type')})
     .sort((a,b)=>M[b.k].mis.at-M[a.k].mis.at);
-  const misKind=x=>{const mi=M[x.k]&&M[x.k].mis;return mi&&mi.k==='type'&&canType(x)?'type':mi&&mi.k==='choose'?'choose3':null};
+  const misKind=x=>{const mi=M[x.k]&&M[x.k].mis;return mi&&(mi.k==='type'||mi.k==='choose')&&typeOnly(x)?'type':mi&&mi.k==='type'&&canType(x)?'type':mi&&mi.k==='choose'?'choose3':null};
   if(R.n<=2){
     for(const x of mistakes.slice(0,3))add(x,misKind(x));
     for(const x of recentAll.sort((a,b)=>since(b)-since(a)).slice(0,7))add(x);
-    for(const x of wSample(G.filter(x=>fresh(x)),x=>Math.max(.05,Math.min(dueScore(x),3))*Math.max(.05,scoreW(x)),REP_N))add(x);
+    for(const x of wSample(G.filter(x=>fresh(x)),x=>Math.max(.05,Math.min(dueScore(x),3))*Math.max(.05,scoreW(x,true)),REP_N))add(x);
   }else{
     const avg=G.length?G.reduce((t,x)=>t+sc(x),0)/G.length:50;
     for(const x of wSample(recentAll.filter(R.n>=5?(x=>!taken.has(x.k)):fresh),x=>1,3))add(x);   /* recent words return from round 5 */
@@ -8559,7 +8688,7 @@ function repList(){
     for(const x of wSample(G.filter(x=>fresh(x)&&sc(x)<avg),x=>1+(avg-sc(x))/10,nLow))add(x);
     for(const x of G.filter(fresh).sort((a,b)=>Math.abs(sc(a)-avg)-Math.abs(sc(b)-avg)).slice(0,40).sort(()=>Math.random()-.5).slice(0,nAvg))add(x);
     for(const x of wSample(G.filter(x=>fresh(x)&&sc(x)>avg),x=>1,2))add(x);
-    for(const x of wSample(G.filter(fresh),x=>Math.max(.05,scoreW(x)),REP_N))add(x);
+    for(const x of wSample(G.filter(fresh),x=>Math.max(.05,scoreW(x,true)),REP_N))add(x);
   }
   /* small library: fill up with anything not yet in this round */
   if(out.length<REP_N)for(const x of G.sort(()=>Math.random()-.5))add(x);
@@ -8597,11 +8726,11 @@ let tBuilding='';
 function tStart(mode){
   tBuilding=mode;const q=[];
   /* mode: 'rep' = Wiederholen, 'new' = Lernen (new words + mistakes), 'day' = Heute (both, review first) */
-  if(mode==='rep'||mode==='day'){for(const o of repList()){const x=o.x,kinds=['choose3'];if(canType(x))kinds.push('type');q.push({x,k:o.k||kinds[Math.random()*kinds.length|0],part:'rep'})}}
+  if(mode==='rep'||mode==='day'){for(const o of repList()){const x=o.x,kinds=typeOnly(x)?['type']:['choose3'];if(canType(x)&&!typeOnly(x))kinds.push('type');q.push({x,k:o.k||kinds[Math.random()*kinds.length|0],part:'rep'})}}
   if(mode==='new'||mode==='day'){const nw=newList();for(const x of nw)q.push({x,k:'see',part:'new'});
     for(const x of [...nw].sort(()=>Math.random()-.5))q.push({x,k:'choose',part:'new'});
     for(const x of mixList()){const mi=M[x.k]&&M[x.k].mis&&S[x.k]==='g'?M[x.k].mis:null;
-      let k=mi?mi.k:'choose';if(k==='type'&&!canType(x))k='choose';if(k==='art'&&!isNounX(x))k='choose';
+      let k=mi?mi.k:'choose';if(k==='type'&&!canType(x))k='choose';if(k==='choose'&&typeOnly(x))k='type';if(k==='art'&&!isNounX(x))k='choose';
       q.push({x,k:k==='choose'?'choose':k,mix:true,mi,part:'new'})}}
   tBuilding='';
   if(!q.length){toast(mode==='rep'?'Keine Wörter zum Wiederholen.':'Keine neuen Wörter oder Fehler gerade.',true);return false}
@@ -8629,19 +8758,32 @@ function tNext(){
       for(const o of B.querySelectorAll('.opts button'))if(o.dataset.o===x.k)o.classList.add('ok');if(!right)b.classList.add('bad');
       const ch=it.k==='choose3'||it.mix?mAns(x,{rep:right},'choose',null,2):0;if(ch)B.querySelector('.tq').insertAdjacentHTML('beforeend',chTag(ch));
       tAfter(it,right,ch,right?700:2000)};return}
-  if(it.k==='type'){
-    const pt=trParts(x);
-    B.innerHTML=`<div class="tq ${noun?x.a:''}" id="tQ"><span class="lbl">${tg.mode==='rep'?'Schreib es auf Deutsch':'Fehler · Schreiben'}</span><div class="big trq" lang="tr">${esc(x.tr)}</div>${x.en?`<div class="m" lang="en">${esc(x.en)}</div>`:''}<div class="tra" id="tA"></div></div>
-    <form class="cjf" id="tF" autocomplete="off">${pt.pre?`<span class="tpre ${noun?x.a:''}" lang="de">${esc(pt.pre)}</span>`:''}<input id="tI" lang="de" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="auf Deutsch" aria-label="Deutsches Wort">${pt.post?`<span class="tpre tpost" lang="de">${esc(pt.post)}</span>`:''}<button class="cjgo" aria-label="Prüfen">↵</button></form>
+  if(it.k==='type'&&!it.fresh){const cq=caseQ(x);if(cq){
+    const tag=cq.step===2?cq.cs+(cq.pl?' · Pl.':''):[cq.cue,cq.pl?'Pl.':''].filter(Boolean).join(' · ');
+    B.innerHTML=`<div class="tq" id="tQ">${tag?`<span class="ctag">${tag}</span>`:''}<div class="big trq" lang="tr">${esc(x.tr)}</div>${x.en?`<div class="m" lang="en">${esc(x.en)}</div>`:''}<div class="tra" id="tA"></div></div>
+    <form class="cjf" id="tF" autocomplete="off">${cq.prep?`<span class="tpre" lang="de">${esc(cq.prep)}</span>`:''}<input id="tI" lang="de" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${cq.step===2?'Artikel + Nomen':'…'}" aria-label="Artikel und Nomen">${cq.hint?`<span class="tpre tpost" lang="de">${esc(cq.hint)}</span>`:''}<button class="cjgo" aria-label="Prüfen">↵</button></form>
     <div class="cjk">${['ä','ö','ü','ß'].map(c=>`<button data-c="${c}" type="button">${c}</button>`).join('')}</div>`;
     const inp=$('tI');inp.focus();
     B.querySelector('.cjk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+b.dataset.c+inp.value.slice(inp.selectionEnd??p);inp.focus();inp.setSelectionRange(p+1,p+1)};
     $('tF').onsubmit=e=>{e.preventDefault();if(it.done||!inp.value.trim())return;it.done=true;
-      let t=vnorm(inp.value);if(pt.pre&&t.startsWith(vnorm(pt.pre)+' '))t=t.slice(vnorm(pt.pre).length+1);t=t.replace(/^(der|die|das) /,'');if(pt.post&&t.endsWith(' '+vnorm(pt.post)))t=t.slice(0,-(vnorm(pt.post).length+1));
+      let t=vnorm(inp.value);if(cq.prep&&t.startsWith(vnorm(cq.prep)+' '))t=t.slice(vnorm(cq.prep).length+1);
+      const ns=z=>z.replace(/[\s-]/g,''),right=ns(t)===ns(vnorm(cq.ans));inp.disabled=true;
+      const ch=mAns(x,{type:right,rep:right},'type',null,8);
+      solved($('tQ'),(cq.prep?esc(cq.prep)+' ':'')+`<b>${esc(cq.art)}</b> ${esc(cq.form)}`,x,right,'tq');
+      tAfter(it,right,ch,right?900:2500)};return}}
+  if(it.k==='type'){
+    const pt=trParts(x),ra=artReq(x);
+    B.innerHTML=`<div class="tq ${noun&&!ra?x.a:''}" id="tQ"><span class="lbl">${tg.mode==='rep'?'Schreib es auf Deutsch':'Fehler · Schreiben'}</span><div class="big trq" lang="tr">${esc(x.tr)}</div>${x.en?`<div class="m" lang="en">${esc(x.en)}</div>`:''}<div class="tra" id="tA"></div></div>
+    <form class="cjf" id="tF" autocomplete="off">${pt.pre&&!ra?`<span class="tpre ${noun?x.a:''}" lang="de">${esc(pt.pre)}</span>`:''}<input id="tI" lang="de" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="auf Deutsch" aria-label="Deutsches Wort">${pt.post?`<span class="tpre tpost" lang="de">${esc(pt.post)}</span>`:''}<button class="cjgo" aria-label="Prüfen">↵</button></form>
+    <div class="cjk">${['ä','ö','ü','ß'].map(c=>`<button data-c="${c}" type="button">${c}</button>`).join('')}</div>`;
+    const inp=$('tI');inp.focus();
+    B.querySelector('.cjk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+b.dataset.c+inp.value.slice(inp.selectionEnd??p);inp.focus();inp.setSelectionRange(p+1,p+1)};
+    $('tF').onsubmit=e=>{e.preventDefault();if(it.done||!inp.value.trim())return;it.done=true;
+      let t=vnorm(inp.value);const artOk=!ra||t.startsWith(vnorm(pt.pre)+' ');if(pt.pre&&t.startsWith(vnorm(pt.pre)+' '))t=t.slice(vnorm(pt.pre).length+1);t=t.replace(/^(der|die|das) /,'');if(pt.post&&t.endsWith(' '+vnorm(pt.post)))t=t.slice(0,-(vnorm(pt.post).length+1));
       const ok=new Set();for(const y of W)if(y===x||(y.tr===x.tr&&y.a===x.a)){const b=trParts(y).body;ok.add(vnorm(b));for(const pp of b.split('/'))ok.add(vnorm(pp.trim()))}
-      const ns=z=>z.replace(/[\s-]/g,'');const right=ok.has(t)||[...ok].some(o=>ns(o)===ns(t));
+      const ns=z=>z.replace(/[\s-]/g,'');const right=(ok.has(t)||[...ok].some(o=>ns(o)===ns(t)))&&artOk;
       inp.disabled=true;
-      const ch=it.fresh?0:mAns(x,{type:right,rep:right},'type',null,6);
+      const ch=it.fresh?0:mAns(x,{type:right,rep:right},'type',null,ra?8:6);
       solved($('tQ'),(noun?`<span class="${x.a}">${x.a}</span> `+esc([pt.body,pt.post].filter(Boolean).join(' ')):[pt.pre,pt.body,pt.post].filter(Boolean).map(esc).join(' ')),x,right,'tq'+(noun?' '+x.a:''));
       tAfter(it,right,ch,right?700:2200)};return}
   if(it.k==='plural'){
@@ -8660,7 +8802,7 @@ function tNext(){
     B.querySelector('.cjk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+b.dataset.c+inp.value.slice(inp.selectionEnd??p);inp.focus();inp.setSelectionRange(p+1,p+1)};
     $('tF').onsubmit=e=>{e.preventDefault();if(it.done||!inp.value.trim())return;it.done=true;
       let t=vnorm(inp.value);const pp=vnorm(pr.replace(' (Pl.)',''));if(t.startsWith(pp+' '))t=t.slice(pp.length+1);
-      const right=t===vnorm(ans);const chc=mAns(x,{rep:right},'conj',{i,pr,pf:perf},3);if(chc)$('tA').innerHTML=chTag(chc);
+      const right=t===vnorm(ans);const chc=mAns(x,{rep:right},'conj',{i,pr,pf:perf},6,2);if(chc)$('tA').innerHTML=chTag(chc);
       inp.disabled=true;solved($('tQ'),`${esc(pr.replace(' (Pl.)',''))} ${esc(ans)}`,x,right,'tq');
       tAfter(it,right,0,right?700:2200)};return}
   /* article (nouns): pick der / die / das */
@@ -8716,15 +8858,29 @@ function route(){
   if(v==='quiz')setQMode(qmode);else{stopSort();stopFall();xStop();document.body.classList.remove('playing')}
   if(v==='lib')renderLib();
   if(v==='verbs')renderVerbs();
-  if(v==='cards')fill();
+  if(v==='cards'){if(slots.length&&prevV&&prevV!=='cards'&&prevV!=='today'){renderCats();renderGrid()}else fill()}
   if(v==='today'&&!tg&&!tPicking)location.hash='karten';
+  slideTabs(v);
 }
+/* sliding between Karten / Nomen / Verben / Bibliothek */
+let prevV=null;
+const TAB_ORD={cards:0,today:0,quiz:1,verbs:2,lib:3},TAB_EL={cards:['cats','bar','kWrap','vCards','trays'],today:['vToday'],quiz:['vQuiz'],verbs:['vVerbs'],lib:['vLib']};
+function moveInd(){const ind=$('segInd'),b=$('navSeg').querySelector('button[aria-pressed="true"]');
+  if(!b){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft}px)`}
+function slideTabs(v){
+  moveInd();
+  const reduce=!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(prevV!=null&&TAB_ORD[v]!==TAB_ORD[prevV]&&!reduce){const d=TAB_ORD[v]>TAB_ORD[prevV]?1:-1;
+    for(const id of TAB_EL[v]||[]){const el=$(id);if(el&&!el.hidden&&el.animate)el.animate([{transform:`translateX(${d*48}px)`,opacity:0},{transform:'none',opacity:1}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'})}}
+  prevV=v;
+  if(!$('segInd').classList.contains('go'))setTimeout(()=>$('segInd').classList.add('go'),60)}
+addEventListener('resize',moveInd);if(document.fonts)document.fonts.ready.then(moveInd);
 $('navCards').onclick=()=>{location.hash='karten'};
 $('navLib').onclick=()=>{location.hash='bibliothek'};
 $('navQuiz').onclick=()=>{location.hash='quiz'};
 $('navVerbs').onclick=()=>{location.hash='verben'};
 addEventListener('hashchange',route);
-document.addEventListener('click',e=>{const b=e.target.closest('.lsw button');if(b&&b.dataset.l!==LANG)setLang(b.dataset.l)});setLang(LANG);
+document.addEventListener('click',e=>{const b=e.target.closest('.lsw:not(.tsw) button');if(b&&b.dataset.l!==LANG)setLang(b.dataset.l)});setLang(LANG);
 document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||view()!=='quiz'||!$('modal').hidden)return;
   if(qmode==='sort'){if(e.key==='Escape'&&(sg&&!sg.over||fg&&!fg.over)){sortIntro();return}
