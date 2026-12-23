@@ -2,7 +2,7 @@
    The page itself: network first (you always get the newest version when online), cached copy when offline.
    Icons, Firebase library and fonts: served from the cache, refreshed in the background.
    Firebase data calls are never cached. */
-const CACHE = 'wortkarten-v3';
+const CACHE = 'wortkarten-v4';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -26,7 +26,8 @@ self.addEventListener('fetch', e => {
   // the page: network first, fall back to the cached copy
   if (req.mode === 'navigate' || (url.origin === location.origin && url.pathname.endsWith('.html'))) {
     e.respondWith(
-      fetch(req).then(res => {
+      // 'no-cache' = always ask GitHub for the newest file (it otherwise keeps an old copy for up to 10 minutes)
+      fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put('./index.html', copy));
         return res;

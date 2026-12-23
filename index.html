@@ -180,7 +180,7 @@ body.nofab .fab{display:none}
 .splayBtn:active{transform:scale(.96)}
 .snote{color:var(--mute);margin:10px 0 18px;line-height:1.45;font-size:14px}
 .slh{font:800 18px Archivo,sans-serif;margin:0 0 10px}.slh small{font:600 13px Inter,sans-serif;color:var(--mute);margin-inline-start:4px}
-.sgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,calc((100% - 32px) / 5)),1fr));gap:8px}
 .sgrid li{background:none;border-radius:14px;text-align:center;min-height:86px;perspective:600px}
 .sgrid li.empty{background:var(--paper)}
 .sfl{all:unset;box-sizing:border-box;display:grid;width:100%;height:100%;min-height:86px;cursor:pointer;transition:transform .35s;transform-style:preserve-3d;border-radius:14px}
@@ -478,7 +478,7 @@ header{position:relative}
 .toast.bad{background:var(--die);color:#fff}
 .lib li.lvh{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;border:0;background:none;padding:18px 2px 4px}.lib li.lvh h3{font:800 20px Archivo,sans-serif;margin:0}.lib li.lvh small{font:600 13px Inter,sans-serif;color:var(--mute)}
 .lib h2 small{font:600 14px Inter,sans-serif;color:var(--mute);margin-inline-start:8px}
-.vcards{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}
+.vcards{grid-template-columns:repeat(auto-fill,minmax(max(145px,calc((100% - 32px) / 5)),1fr))}
 .vcards li,.vcards .sfl{min-height:195px}
 .vcards .fr .w{font-size:20px}
 .vcards .bk.vbk{align-items:stretch;justify-content:flex-start;text-align:left;gap:0;padding:12px 12px 10px;background:var(--paper);box-shadow:0 6px 14px -10px #0008}
@@ -8000,6 +8000,7 @@ function renderVerbs(){
   if(!verbMix)verbMix=new Map();for(const x of all)if(!verbMix.has(x.k))verbMix.set(x.k,Math.random());
   const vs=all.filter(x=>!q||(x.w+' '+x.tr+' '+x.en).toLowerCase().includes(q)).sort((a,b)=>verbMix.get(a.k)-verbMix.get(b.k));
   $('vCount').textContent=all.length?all.length+' Verben':'';
+  const sig=vs.map(x=>x.k+'='+x.tr+'='+x.p).join('|');if(sig&&sig===renderVerbs.sig&&$('vlist').children.length)return;renderVerbs.sig=sig;
   if(!all.length){$('vlist').innerHTML='<li class="empty">Here you see the verbs you marked green (✓). Open the Verben topic on Karten, flip a verb and press ✓.</li>';return}
   $('vlist').innerHTML=vs.length?vs.map(x=>{
     const {f,pf,refl}=conj(x.w,x.p),aux=pf&&pf.part&&{sein:['bin','bist','ist','sind','seid','sind'],haben:['habe','hast','hat','haben','habt','haben']}[pf.aux];
@@ -8244,6 +8245,8 @@ function sortIntro(){if(gHost!=='quiz')mountGame('quiz');document.body.classList
   if(!nounMix)nounMix=new Map();const g0=greenNouns();for(const x of g0)if(!nounMix.has(x.k))nounMix.set(x.k,Math.random());
   const g=g0.sort((a,b)=>nounMix.get(a.k)-nounMix.get(b.k));
   $('sCnt').textContent=g.length||'';
+  /* same cards as last time: keep them (no re-render, flipped cards stay) */
+  const sig=g.map(x=>x.k+'='+x.tr).join('|');if(sig&&sig===sortIntro.sig&&$('sGrid').children.length)return;sortIntro.sig=sig;
   $('sGrid').innerHTML=g.length?g.map(x=>`<li data-k="${esc(x.k)}"><button class="sfl" aria-label="${esc(x.w)} umdrehen"><span class="fr"><span class="w" lang="de">${esc(x.w)}</span></span><span class="bk ${x.a}"><span lang="de"><span class="a ${x.a}">${x.a}</span> <span class="w">${esc(x.w)}</span></span><span class="t" lang="${LANG}" data-mk="${esc(x.k)}">${esc(mean(x))}</span></span></button></li>`).join('')
     :`<li class="empty">Noch keine Nomen gelernt. Markiere Nomen auf der Karten-Seite grün, dann kannst du hier spielen.</li>`}
 function stopSort(){if(sg){clearInterval(sg.tm);sg.over=true}}
@@ -8871,7 +8874,7 @@ function slideTabs(v){
   moveInd();
   const reduce=!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(prevV!=null&&TAB_ORD[v]!==TAB_ORD[prevV]&&!reduce){const d=TAB_ORD[v]>TAB_ORD[prevV]?1:-1;
-    for(const id of TAB_EL[v]||[]){const el=$(id);if(el&&!el.hidden&&el.animate)el.animate([{transform:`translateX(${d*48}px)`,opacity:0},{transform:'none',opacity:1}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'})}}
+    for(const id of TAB_EL[v]||[]){const el=$(id);if(el&&!el.hidden&&el.animate)el.animate([{transform:`translateX(${d*40}px)`,opacity:.35},{transform:'none',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'})}}
   prevV=v;
   if(!$('segInd').classList.contains('go'))setTimeout(()=>$('segInd').classList.add('go'),60)}
 addEventListener('resize',moveInd);if(document.fonts)document.fonts.ready.then(moveInd);
